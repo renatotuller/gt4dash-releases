@@ -45,7 +45,7 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 <p align="center">
   <img src="screenshots/01-main.png" width="220" alt="Painel principal" />
   <img src="screenshots/02-language.png" width="220" alt="Idioma" />
-  <img src="screenshots/03-advanced.png" width="220" alt="Avançado" />
+  <img src="screenshots/11-advanced.png" width="220" alt="Avançado" />
 </p>
 <p align="center">
   <img src="screenshots/04-history.png" width="220" alt="Histórico" />

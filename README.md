@@ -1,4 +1,4 @@
-﻿# GT4 Dash - APK releases
+# GT4 Dash - APK releases
 
 **Language:** [Português (Brasil)](README.pt-BR.md) | [English](README.md)
 
@@ -45,7 +45,7 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 <p align="center">
   <img src="screenshots/01-main.png" width="220" alt="Main dashboard" />
   <img src="screenshots/02-language.png" width="220" alt="Language" />
-  <img src="screenshots/03-advanced.png" width="220" alt="Advanced" />
+  <img src="screenshots/11-advanced.png" width="220" alt="Advanced" />
 </p>
 <p align="center">
   <img src="screenshots/04-history.png" width="220" alt="History" />
