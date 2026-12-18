@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GT4 Dash</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      var langs = (navigator.languages && navigator.languages.length)
+        ? navigator.languages
+        : [navigator.language || navigator.userLanguage || "en"];
+      var preferPt = false;
+      for (var i = 0; i < langs.length; i++) {
+        if (String(langs[i]).toLowerCase().indexOf("pt") === 0) {
+          preferPt = true;
+          break;
+        }
+      }
+      location.replace(preferPt ? "pt.html" : "en.html");
+    })();
+  </script>
+</head>
+<body>
+  <noscript>
+    <div class="fallback panel">
+      <p class="brand">GT4<span>Dash</span></p>
+      <p><a class="cta cta-primary" href="pt.html">Português (Brasil)</a></p>
+      <p><a class="cta cta-secondary" href="en.html">English</a></p>
+    </div>
+  </noscript>
+</body>
+</html>

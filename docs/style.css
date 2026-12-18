@@ -1,0 +1,136 @@
+:root {
+  --bg: #05090f;
+  --bg2: #0a1a2c;
+  --text: #f0f8ff;
+  --muted: #b7c6d6;
+  --cyan: #19d3f0;
+  --orange: #ff7a00;
+  --line: #1a3348;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 40%);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+  min-height: 100%;
+}
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; color: #7ae8f8; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.lang {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.brand {
+  font-size: 2.4rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  margin: 0 0 6px;
+}
+.brand span { color: var(--cyan); }
+
+.tag {
+  color: var(--cyan);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin: 0 0 22px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: rgba(8, 18, 28, 0.72);
+  margin-bottom: 18px;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+
+.cta {
+  display: inline-block;
+  margin: 6px 10px 6px 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none !important;
+}
+
+.cta-primary {
+  background: var(--orange);
+  color: #120800 !important;
+}
+
+.cta-secondary {
+  border: 1px solid var(--cyan);
+  color: var(--cyan) !important;
+}
+
+ul { padding-left: 1.2rem; margin: 8px 0; }
+li { margin: 4px 0; color: var(--muted); }
+li strong { color: var(--text); }
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.shots img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-left: 3px solid var(--orange);
+  padding-left: 12px;
+  margin: 14px 0;
+}
+
+.footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+noscript .fallback {
+  margin: 24px auto;
+  max-width: 480px;
+  padding: 20px;
+  text-align: center;
+}
