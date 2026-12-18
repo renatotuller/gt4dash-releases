@@ -34,28 +34,43 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
   width: 98%;
   max-width: none;
   margin: 0 auto;
-  padding: clamp(16px, 3vw, 36px) clamp(14px, 1.5vw, 20px) 72px;
+  padding: 10px clamp(14px, 1.5vw, 20px) 64px;
+}
+
+.hero {
+  margin-bottom: 18px;
+}
+
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 10px;
+}
+
+.hero-brand {
+  min-width: 0;
 }
 
 .lang {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 12px;
-  font-size: 0.9rem;
+  gap: 4px 10px;
+  font-size: 0.84rem;
   color: var(--muted);
-  margin-bottom: 20px;
-}
-
-.hero {
-  margin-bottom: 28px;
+  margin: 4px 0 0;
+  line-height: 1.35;
 }
 
 .brand {
-  font-size: clamp(2.1rem, 6vw, 3rem);
+  font-size: clamp(1.85rem, 5vw, 2.65rem);
   font-weight: 800;
   font-style: italic;
   letter-spacing: 0.02em;
-  margin: 0 0 6px;
+  margin: 0;
+  line-height: 1.05;
   text-shadow: 0 0 28px rgba(25, 211, 240, 0.35);
 }
 .brand span { color: var(--cyan); }
@@ -64,31 +79,32 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
   color: var(--cyan);
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  margin: 0 0 14px;
+  margin: 4px 0 0;
 }
 
 .lead {
   color: var(--muted);
-  font-size: clamp(1rem, 2.4vw, 1.12rem);
-  margin: 0 0 20px;
+  font-size: clamp(0.95rem, 2.2vw, 1.06rem);
+  line-height: 1.45;
+  margin: 0 0 12px;
   max-width: 42rem;
 }
 
 .cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 12px 18px;
+  min-height: 44px;
+  padding: 10px 16px;
   border-radius: 8px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -108,15 +124,16 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
 }
 
 .note {
-  font-size: 0.9rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
   color: var(--muted);
   border-left: 3px solid var(--orange);
-  padding-left: 12px;
-  margin: 14px 0 0;
+  padding-left: 10px;
+  margin: 0;
 }
 
 .section {
-  margin: 36px 0;
+  margin: 28px 0;
 }
 
 .section > h2 {
