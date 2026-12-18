@@ -95,6 +95,7 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
 .cta-row {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
   margin-bottom: 12px;
 }
