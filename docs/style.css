@@ -31,9 +31,10 @@ a { color: var(--cyan); text-decoration: none; }
 a:hover { text-decoration: underline; color: #7ae8f8; }
 
 .wrap {
-  width: 100%;
+  width: 98%;
+  max-width: none;
   margin: 0 auto;
-  padding: clamp(16px, 3vw, 36px) clamp(14px, 3.5vw, 28px) 72px;
+  padding: clamp(16px, 3vw, 36px) clamp(14px, 1.5vw, 20px) 72px;
 }
 
 .lang {
@@ -442,11 +443,6 @@ noscript .fallback {
 }
 
 @media (min-width: 900px) {
-  .wrap {
-    width: 98%;
-    max-width: none;
-  }
-
   .carousel-item {
     width: 200px;
   }
