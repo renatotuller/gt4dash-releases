@@ -109,7 +109,7 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 
 ### Other models and brands
 
-Support today is for the **iSinwheel GT4 Dual**. The plan is to add **other models** and **other brands**, but each scooter needs its behavior **mapped first** (commands, telemetry, and quirks) before support can ship. Contact: [renatotuller.com](https://renatotuller.com).
+Support today is for the **iSinwheel GT4 Dual**. The plan is to add **other models** and **other brands**, but each scooter needs its behavior **mapped first** (commands, telemetry, and quirks) before support can ship. Contact: [renatotuller@gmail.com](mailto:renatotuller@gmail.com).
 
 ### What this app does **not** do
 
@@ -128,7 +128,8 @@ Support today is for the **iSinwheel GT4 Dual**. The plan is to add **other mode
 
 ## Contact
 
-Site / support: [renatotuller.com](https://renatotuller.com)
+Contact: [renatotuller@gmail.com](mailto:renatotuller@gmail.com)  
+Website: [renatotuller.com](https://renatotuller.com)
 
 ---
 
