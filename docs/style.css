@@ -119,9 +119,16 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
 }
 
 .section > h2 {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   font-size: clamp(1.15rem, 3vw, 1.35rem);
   letter-spacing: 0.04em;
+}
+
+.section-lead {
+  margin: 0 0 16px;
+  color: var(--muted);
+  max-width: 40rem;
+  font-size: 0.98rem;
 }
 
 .panel {
@@ -132,21 +139,158 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
   margin-bottom: 14px;
 }
 
-.panel h2 {
+.panel h2,
+.panel h3 {
   margin: 0 0 10px;
   font-size: 1.05rem;
   letter-spacing: 0.04em;
 }
+
+.panel h3 {
+  color: var(--cyan);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.panel p {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+.panel p:last-child { margin-bottom: 0; }
 
 ul.plain {
   padding-left: 1.2rem;
   margin: 8px 0;
 }
 ul.plain li {
-  margin: 4px 0;
+  margin: 6px 0;
   color: var(--muted);
 }
 ul.plain li strong { color: var(--text); }
+
+.catalog {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 720px) {
+  .catalog {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.catalog .panel {
+  margin-bottom: 0;
+  height: 100%;
+}
+
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.steps li {
+  position: relative;
+  padding: 10px 0 10px 48px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.steps li:last-child { border-bottom: 0; }
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compat {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px 24px;
+  margin: 0;
+}
+
+@media (min-width: 560px) {
+  .compat {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+.compat dt {
+  color: var(--cyan);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.compat dd {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .video-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.video-link {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  background: var(--panel);
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.video-link:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+.video-link .v-label {
+  display: block;
+  color: var(--cyan);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.video-link .v-title {
+  display: block;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+.video-link .v-hint {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: 4px;
+}
 
 /* ---- Carousel ---- */
 .carousel {
@@ -192,6 +336,12 @@ ul.plain li strong { color: var(--text); }
   font-size: 0.8rem;
   color: #7a8fa3;
   margin: -4px 0 8px;
+  animation: hint-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
 }
 
 /* ---- Feature blocks: image + text ---- */
@@ -236,10 +386,19 @@ ul.plain li strong { color: var(--text); }
 }
 
 .feature-copy p {
-  margin: 0;
+  margin: 0 0 8px;
   color: var(--muted);
   font-size: 0.98rem;
 }
+
+.feature-copy ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.feature-copy li { margin: 3px 0; }
+.feature-copy li strong { color: var(--text); }
 
 .footer {
   margin-top: 36px;
@@ -275,10 +434,21 @@ noscript .fallback {
   .feature-shot img {
     max-width: 220px;
   }
+
+  .feature-copy ul {
+    text-align: left;
+    display: inline-block;
+  }
 }
 
 @media (min-width: 900px) {
   .carousel-item {
     width: 200px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-hint { animation: none; }
+  .video-link { transition: none; }
+  .video-link:hover { transform: none; }
 }
