@@ -1,41 +1,36 @@
 (function () {
-  var btn = document.querySelector("[data-apk-cta]");
-  if (!btn) return;
+  var root = document.querySelector("[data-apk-cta]");
+  if (!root) return;
 
+  var link = root.querySelector("[data-apk-link]") || root;
+  var verEl = root.querySelector("[data-apk-version]");
   var lang = (document.documentElement.lang || "en").toLowerCase();
   var isPt = lang.indexOf("pt") === 0;
 
-  function label(version, build) {
+  function versionText(version, build) {
     var v = String(version || "").replace(/^v/i, "").trim();
     if (!v) return null;
-    if (build) {
-      return isPt
-        ? "Baixar APK " + v + " · b" + build
-        : "Download APK " + v + " · b" + build;
-    }
-    return isPt ? "Baixar APK " + v : "Download APK " + v;
+    var label = isPt ? "Versão: " : "Version: ";
+    if (build) return label + v + " (b" + build + ")";
+    return label + v;
   }
 
   function apply(version, build, apkUrl) {
-    var text = label(version, build);
+    var text = versionText(version, build);
     if (!text) return false;
-    btn.textContent = text;
-    if (apkUrl) btn.setAttribute("href", apkUrl);
-    btn.setAttribute("data-version", String(version).replace(/^v/i, ""));
-    if (build != null && build !== "") {
-      btn.setAttribute("data-build", String(build));
+    if (verEl) verEl.textContent = text;
+    if (apkUrl && link && link.setAttribute) {
+      link.setAttribute("href", apkUrl);
     }
     return true;
   }
 
-  // 1) Mostra na hora o que veio no HTML (não depende de rede)
   apply(
-    btn.getAttribute("data-fallback-version"),
-    btn.getAttribute("data-fallback-build"),
-    btn.getAttribute("data-fallback-apk")
+    link.getAttribute("data-fallback-version"),
+    link.getAttribute("data-fallback-build"),
+    link.getAttribute("data-fallback-apk")
   );
 
-  // 2) Atualiza com latest.json do próprio site
   fetch("latest.json?ts=" + Date.now(), { cache: "no-store" })
     .then(function (res) {
       if (!res.ok) throw new Error("local " + res.status);
@@ -45,7 +40,6 @@
       apply(data.version, data.code, data.apk);
     })
     .catch(function () {
-      // 3) Fallback GitHub API
       return fetch(
         "https://api.github.com/repos/renatotuller/gt4dash-releases/releases/latest"
       )
