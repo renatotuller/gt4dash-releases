@@ -107,6 +107,10 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 - Ajuda e manual do usuário
 - Interface em **5 idiomas**
 
+### Outros modelos e marcas
+
+Hoje o suporte é para o **iSinwheel GT4 Dual**. A intenção é incluir **outros modelos** e **outras marcas**, mas cada patinete exige **mapear o funcionamento** (comandos, telemetria e comportamento) antes de liberar o suporte. Contato: [renatotuller.com](https://renatotuller.com).
+
 ### O que este app **não** faz
 
 - Não modifica firmware do controlador
