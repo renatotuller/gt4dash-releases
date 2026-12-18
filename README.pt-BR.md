@@ -61,7 +61,7 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 |------|----------|
 | Painel principal | Velocidade do patinete + GPS, bateria, potência, marcha, inclinação, chips de controle |
 | Idioma | Português, English, Español, Français, 中文 |
-| Avançado | Automações (subida, descida, tela, farol, limite) |
+| Avançado | Automações (subida, descida, tela, farol), recuperação de energia, partida sem auxílio, limite |
 | Histórico | Hub de conexões e passeios |
 | Replay | Mapa + curva de velocidade + resumo |
 | Telemetria | Quadros recebidos, segurança, inspetor |
@@ -74,17 +74,20 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 ### Conexão e painel ao vivo
 
 - Conexão **Bluetooth Low Energy** com o patinete GT4 Dual
-- Velocidade do patinete, velocidade GPS, bateria, potência, marcha, temperatura do motor
+- Velocidade do patinete, velocidade GPS, bateria, potência (com zona de cor), marcha, temperatura do motor e da bateria
+- Indicador ao vivo de **regeneração** (setas no velocímetro + card de potência quando a energia volta à bateria)
 - Inclinômetros (inclinação / rolagem) e altitude, com **calibração** por eixo
 - Status BLE com qualidade de sinal e atalho para o app oficial quando necessário
 
 ### Controles no patinete
 
 - Farol (luz ambiente acompanha no GT4 Dual)
-- Motor único / duplo
+- Motor único / duplo (pode alternar **em movimento**)
 - Cruzeiro
 - Trava com PIN (salvo no aparelho) e opção de recuperação de PIN
-- Marcha e limitador de velocidade
+- Marcha (pode trocar **em movimento**) e limitador de velocidade
+- **Recuperação de energia** (Adaptativa / Fraca / Média / Forte) — com o patinete parado
+- **Partida sem auxílio** (zero start) — com o patinete parado
 
 ### Automações
 
@@ -103,9 +106,9 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 ### Diagnóstico e suporte
 
 - Telemetria e logs (quadros, eventos de segurança, inspetor de pacotes)
-- Painéis somente leitura do controlador e do aparelho (inclui nível de regeneração **lido**, sem alteração)
+- Painéis do controlador e do aparelho (nível de regeneração, partida sem auxílio, temperaturas, brilho do painel)
 - Ajuda e manual do usuário
-- Interface em **5 idiomas**
+- Interface em **5 idiomas** (Português, English, Español, Français, 中文)
 
 ### Outros modelos e marcas
 
@@ -114,7 +117,6 @@ Hoje o suporte é para o **iSinwheel GT4 Dual**. A intenção é incluir **outro
 ### O que este app **não** faz
 
 - Não modifica firmware do controlador
-- Não envia o comando oficial de alteração da regeneração - apenas **lê** o nível
 - Não substitui manutenção ou assistência técnica da iSinwheel
 - Não é o aplicativo oficial *isinwheel club*
 

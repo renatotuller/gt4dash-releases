@@ -61,7 +61,7 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 |------|----------|
 | Main dashboard | Scooter + GPS speed, battery, power, gear, tilt, control chips |
 | Language | Português, English, Español, Français, 中文 |
-| Advanced | Automations (hill, descent, display, headlight, speed limit) |
+| Advanced | Automations (hill, descent, display, headlight), energy recovery, zero start, speed limit |
 | History | Connections and rides hub |
 | Replay | Map + speed curve + summary |
 | Telemetry | Received frames, security, inspector |
@@ -74,17 +74,20 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 ### Connection and live panel
 
 - **Bluetooth Low Energy** connection to the GT4 Dual scooter
-- Scooter speed, GPS speed, battery, power, gear, motor temperature
+- Scooter speed, GPS speed, battery, power (color zones), gear, motor and battery temperature
+- Live **regeneration** indicator (speedometer arrows + power card when energy returns to the battery)
 - Tilt (pitch / roll) and altitude, with per-axis **calibration**
 - BLE status with signal quality and a shortcut to the official app when needed
 
 ### Scooter controls
 
 - Headlight (ambient light follows on GT4 Dual)
-- Single / dual motor
+- Single / dual motor (can switch **while riding**)
 - Cruise control
 - Lock with PIN (saved on device) and PIN recovery option
-- Gear and speed limiter
+- Gear (can change **while riding**) and speed limiter
+- **Energy recovery** (Adaptive / Weak / Medium / Strong) — while stopped
+- **Zero start** — while stopped
 
 ### Automations
 
@@ -103,9 +106,9 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 ### Diagnostics and support
 
 - Telemetry and logs (frames, security events, packet inspector)
-- Read-only controller and device panels (includes regeneration level **read**, not changed)
+- Controller and device panels (regeneration level, zero start, temperatures, panel brightness)
 - Help and user manual
-- UI in **5 languages**
+- UI in **5 languages** (Português, English, Español, Français, 中文)
 
 ### Other models and brands
 
@@ -114,7 +117,6 @@ Support today is for the **iSinwheel GT4 Dual**. The plan is to add **other mode
 ### What this app does **not** do
 
 - Does not modify controller firmware
-- Does not send the official regeneration change command - it only **reads** the level
 - Does not replace iSinwheel maintenance or support
 - Is not the official *isinwheel club* app
 
