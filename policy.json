@@ -6,6 +6,6 @@
   "message_es": "",
   "message_fr": "",
   "message_zh": "",
-  "disabled_features": ["cruise"],
+  "disabled_features": [],
   "apk_url_override": null
 }
