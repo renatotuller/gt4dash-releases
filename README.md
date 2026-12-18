@@ -22,6 +22,11 @@ O GT4 Dash **não substitui** o app oficial para todas as funções de fábrica,
 
 Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
+### Vídeos de divulgação
+
+- **Português (Brasil):** [YouTube](https://www.youtube.com/watch?v=U1q97cLfSyc)
+- **English:** [YouTube](https://www.youtube.com/watch?v=qX-Cspuhax8)
+
 ### Instalação (Android)
 
 1. Ative **Instalar apps desconhecidos** / origem do gerenciador de arquivos (ou Chrome).
@@ -114,6 +119,8 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 Compatible model: **GT4 Dual** (BLE name often `GT4DUAL`). Official app: *isinwheel club*. Close the official app while using GT4 Dash.
 
 Download the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
+
+Promo videos: **[Portuguese (Brazil)](https://www.youtube.com/watch?v=U1q97cLfSyc)** · **[English](https://www.youtube.com/watch?v=qX-Cspuhax8)**
 
 ---
 
