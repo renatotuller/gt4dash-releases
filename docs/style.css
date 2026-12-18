@@ -309,7 +309,7 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
 .section-head {
   position: relative;
   margin: 0 0 22px;
-  padding: 18px 20px 18px 22px;
+  padding: 20px 24px 22px;
   border-radius: 14px;
   border: 1px solid rgba(25, 211, 240, 0.18);
   background:
@@ -317,17 +317,19 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
     linear-gradient(180deg, rgba(255, 122, 0, 0.05) 0%, transparent 70%),
     var(--panel);
   overflow: hidden;
+  text-align: center;
 }
 
 .section-head::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 14px;
-  bottom: 14px;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: linear-gradient(180deg, var(--orange), var(--cyan));
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: min(120px, 40%);
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--orange), var(--cyan));
   box-shadow: 0 0 14px rgba(25, 211, 240, 0.35);
 }
 
@@ -349,7 +351,7 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
 }
 
 .section-head .section-lead {
-  margin: 0;
+  margin: 0 auto;
   max-width: 38rem;
   font-size: 1rem;
   line-height: 1.55;
