@@ -4,20 +4,29 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash</title>
-  <link rel="stylesheet" href="style.css?v=20261218q" />
+  <link rel="stylesheet" href="style.css?v=20261218r" />
   <script>
     (function () {
       var langs = (navigator.languages && navigator.languages.length)
         ? navigator.languages
         : [navigator.language || navigator.userLanguage || "en"];
-      var preferPt = false;
+      var map = [
+        { prefix: "pt", page: "pt.html" },
+        { prefix: "es", page: "es.html" },
+        { prefix: "fr", page: "fr.html" },
+        { prefix: "zh", page: "zh.html" },
+        { prefix: "en", page: "en.html" }
+      ];
       for (var i = 0; i < langs.length; i++) {
-        if (String(langs[i]).toLowerCase().indexOf("pt") === 0) {
-          preferPt = true;
-          break;
+        var code = String(langs[i] || "").toLowerCase();
+        for (var j = 0; j < map.length; j++) {
+          if (code.indexOf(map[j].prefix) === 0) {
+            location.replace(map[j].page);
+            return;
+          }
         }
       }
-      location.replace(preferPt ? "pt.html" : "en.html");
+      location.replace("en.html");
     })();
   </script>
 </head>
@@ -27,6 +36,9 @@
       <p class="brand">GT4<span>Dash</span></p>
       <p><a class="cta cta-primary" href="pt.html">Português (Brasil)</a></p>
       <p><a class="cta cta-secondary" href="en.html">English</a></p>
+      <p><a class="cta cta-secondary" href="es.html">Español</a></p>
+      <p><a class="cta cta-secondary" href="fr.html">Français</a></p>
+      <p><a class="cta cta-secondary" href="zh.html">中文</a></p>
     </div>
   </noscript>
 </body>

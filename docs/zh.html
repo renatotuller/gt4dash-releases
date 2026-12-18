@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GT4 Dash - GT4 Dual 安卓仪表盘</title>
+  <meta name="description" content="适用于 iSinwheel GT4 Dual 滑板车的非官方安卓仪表盘：实时遥测、自动化、GPS 行程、PIN 锁与免费 APK 下载。" />
+  <link rel="stylesheet" href="style.css?v=20261218r" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <h1 class="brand">GT4<span>Dash</span></h1>
+          <p class="tag">电动滑板车</p>
+        </div>
+        <p class="lang">
+          <a href="pt.html">PT</a>
+          <span>|</span>
+          <a href="en.html">EN</a>
+          <span>|</span>
+          <a href="es.html">ES</a>
+          <span>|</span>
+          <a href="fr.html">FR</a>
+          <span>|</span>
+          <strong>中文</strong>
+        </p>
+      </div>
+      <div class="hero-main">
+        <p class="lead">
+          面向 <strong>iSinwheel GT4 Dual</strong> 的
+          <strong>非官方 / 独立</strong> 安卓仪表盘。本站与公开仓库仅提供 APK（不含源代码）。
+        </p>
+        <div class="cta-row">
+          <div class="cta-wrap" data-apk-cta>
+            <a
+              class="cta cta-primary cta-hero"
+              data-apk-link
+              data-fallback-version="0.1.84"
+              data-fallback-build="85"
+              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.1.84/GT4Dash_0.1.84_b85.apk"
+              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.1.84/GT4Dash_0.1.84_b85.apk"
+            >下载最新 APK</a>
+            <p class="cta-version" data-apk-version>版本：0.1.84</p>
+          </div>
+        </div>
+        <p class="note">
+          与 iSinwheel 无关。使用 GT4 Dash 时请关闭官方应用（*isinwheel club*）。
+          Android 12+（API 31+）。免费。
+        </p>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>适配你的 GT4 Dual</h2>
+      <p class="section-lead">
+        专为 iSinwheel 双驱型号打造。通过与官方应用相同的蓝牙连接，
+        把关键信息显示在手机支架上。
+      </p>
+      <div class="panel">
+        <dl class="compat">
+          <dt>滑板车</dt>
+          <dd>iSinwheel <strong>GT4 Dual</strong>（常见 BLE 名称：<strong>GT4DUAL</strong>）</dd>
+          <dt>手机</dt>
+          <dd>Android 12 及以上，竖屏使用</dd>
+          <dt>连接</dt>
+          <dd>低功耗蓝牙 + 开启定位（Android 要求）</dd>
+          <dt>官方应用</dt>
+          <dd>*isinwheel club* — GT4 Dash 连接时请保持关闭</dd>
+          <dt>语言</dt>
+          <dd>Português, English, Español, Français, 中文</dd>
+          <dt>价格</dt>
+          <dd>个人使用免费</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>应用界面</h2>
+      <p class="section-lead">自动轮播各屏幕 — 鼠标悬停可暂停，也可用箭头切换。</p>
+      <div class="gallery" data-gallery aria-roledescription="carousel" aria-label="GT4 Dash 界面图库">
+        <div class="gallery-stage">
+          <div class="gallery-track" data-gallery-track>
+            <figure class="gallery-slide" data-caption="主面板">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/01-main.png" alt="主面板" width="220" height="476" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="专注模式">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/09-focus.jpg" alt="专注模式" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="语言">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/02-language.png" alt="语言" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="高级">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/03-advanced.png" alt="高级" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="历史">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/04-history.png" alt="历史" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="回放">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/05-replay.png" alt="回放" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="遥测">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/06-telemetry.png" alt="遥测" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="帮助">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/07-help.png" alt="帮助" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="手册">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/08-manual.png" alt="手册" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </div>
+        <p class="gallery-caption" data-gallery-caption>主面板</p>
+        <div class="gallery-controls">
+          <button type="button" class="gallery-nav" data-gallery-prev aria-label="上一屏">‹</button>
+          <div class="gallery-dots" data-gallery-dots></div>
+          <button type="button" class="gallery-nav" data-gallery-next aria-label="下一屏">›</button>
+        </div>
+        <p class="gallery-hint">每隔几秒自动切换</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="section-kicker">手机支架上</p>
+        <h2>亮点功能</h2>
+        <p class="section-lead">
+          从实时面板到自动化与行程历史 — 为日常骑行 GT4 Dual 而设计。
+        </p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-shot">
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/01-main.png" alt="主面板" width="200" height="433" loading="lazy" />
+          </div>
+          <div class="feature-copy">
+            <h3>实时面板</h3>
+            <p>支架上的清晰界面，关键信息突出，骑行中也能快速读取。</p>
+            <ul>
+              <li><strong>滑板车</strong>与 <strong>GPS</strong> 速度</li>
+              <li>电量、功率、档位与电机温度</li>
+              <li>倾角仪（俯仰 / 横滚）、海拔与按轴校准</li>
+              <li>蓝牙状态与信号质量</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature reverse">
+          <div class="feature-shot">
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/09-focus.jpg" alt="专注模式" width="200" height="433" loading="lazy" />
+          </div>
+          <div class="feature-copy">
+            <h3>专注模式</h3>
+            <p>当路况需要注意力时，专注模式会淡化其余界面，突出速度表与电量。</p>
+            <ul>
+              <li>在仪表上<strong>长按</strong>即可开关</li>
+              <li>突出滑板车与 GPS 速度</li>
+              <li>电量始终可见</li>
+              <li>骑行时更少干扰</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-shot">
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/03-advanced.png" alt="自动化" width="200" height="433" loading="lazy" />
+          </div>
+          <div class="feature-copy">
+            <h3>智能自动化</h3>
+            <p>应用会响应上坡、下坡、时段与速度 — 配置一次，少点几次。</p>
+            <ul>
+              <li><strong>上坡辅助</strong> — 缓坡时启用双驱</li>
+              <li><strong>下坡辅助</strong> — 电机刹车、临时限速与热缓解</li>
+              <li><strong>大灯</strong> — 按时间开关</li>
+              <li><strong>屏幕</strong> — 常亮 + 按速度调亮度（含手机电池保护）</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature reverse">
+          <div class="feature-shot">
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/01-main.png" alt="滑板车控制" width="200" height="433" loading="lazy" />
+          </div>
+          <div class="feature-copy">
+            <h3>滑板车控制</h3>
+            <p>日常指令一触即达，无需深入菜单。</p>
+            <ul>
+              <li>大灯（GT4 Dual 环境灯跟随）</li>
+              <li>单驱 / 双驱与巡航</li>
+              <li>档位与限速</li>
+              <li>设备保存的 PIN 锁与<strong>PIN 找回</strong></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-shot">
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/05-replay.png" alt="行程回放" width="200" height="433" loading="lazy" />
+          </div>
+          <div class="feature-copy">
+            <h3>行程、地图与回放</h3>
+            <p>记录路线，之后用地图、速度曲线与完整摘要重温。</p>
+            <ul>
+              <li>采样记录 + GPS 轨迹</li>
+              <li>同步回放（地图 + 指标）</li>
+              <li>连接与行程历史</li>
+              <li>会话对比</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature reverse">
+          <div class="feature-shot">
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/02-language.png" alt="语言选择" width="200" height="433" loading="lazy" />
+          </div>
+          <div class="feature-copy">
+            <h3>5 种语言</h3>
+            <p>完整界面支持葡萄牙语、英语、西班牙语、法语与中文 — 首次启动或稍后在设置中选择。</p>
+            <ul>
+              <li>Português (Brasil)、English、Español、Français、中文</li>
+              <li>首次打开时选择</li>
+              <li>之后可在设置中更改</li>
+              <li>应用内帮助与分步手册</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-shot">
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/06-telemetry.png" alt="遥测" width="200" height="433" loading="lazy" />
+          </div>
+          <div class="feature-copy">
+            <h3>高级诊断</h3>
+            <p>查看控制器发送的内容 — 适合支持、测试与技术探究。</p>
+            <ul>
+              <li>遥测与接收帧</li>
+              <li>安全事件与数据包检查器</li>
+              <li>控制器与设备只读面板</li>
+              <li>再生等级仅<strong>读取</strong>（不修改）</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>应用提供的全部能力</h2>
+      <p class="section-lead">按用途分组的完整功能一览。</p>
+      <div class="catalog">
+        <div class="panel">
+          <h3>连接与面板</h3>
+          <ul class="plain">
+            <li>与 GT4 Dual 稳定的 BLE 连接</li>
+            <li>滑板车 + GPS 速度并排显示</li>
+            <li>电量、功率、档位与温度</li>
+            <li>倾角仪按轴校准</li>
+            <li>需要时跳转官方应用</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>控制</h3>
+          <ul class="plain">
+            <li>大灯与环境灯</li>
+            <li>单驱 / 双驱</li>
+            <li>巡航</li>
+            <li>档位与限速</li>
+            <li>PIN 锁与 PIN 找回</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>自动化</h3>
+          <ul class="plain">
+            <li>上坡辅助（双驱）</li>
+            <li>下坡辅助（电机刹车 + 热管理）</li>
+            <li>按时间自动大灯</li>
+            <li>常亮屏幕与按速度调亮度</li>
+            <li>手机电池保护</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>行程与支持</h3>
+          <ul class="plain">
+            <li>带 GPS 轨迹的录制</li>
+            <li>历史、回放与对比</li>
+            <li>遥测与诊断</li>
+            <li>帮助 + 分步手册</li>
+            <li>通过网站 / Releases 更新</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>如何安装</h2>
+      <div class="panel">
+        <ol class="steps">
+          <li>在 <a href="https://github.com/renatotuller/gt4dash-releases/releases/latest">Releases</a> 下载最新 APK。</li>
+          <li>允许安装未知来源应用（文件 / Chrome）。</li>
+          <li>打开下载的文件并完成安装。</li>
+          <li>授予蓝牙与定位权限，并在系统中开启。</li>
+          <li>关闭 *isinwheel club*，打开滑板车，再启动 GT4 Dash。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>宣传视频</h2>
+      <p class="section-lead">安装前先看看面板实际效果。</p>
+      <div class="video-grid">
+        <a class="video-link" href="https://www.youtube.com/watch?v=U1q97cLfSyc" rel="noopener">
+          <span class="v-label">YouTube</span>
+          <span class="v-title">Português (Brasil)</span>
+          <span class="v-hint">完整应用演示</span>
+        </a>
+        <a class="video-link" href="https://www.youtube.com/watch?v=qX-Cspuhax8" rel="noopener">
+          <span class="v-label">YouTube</span>
+          <span class="v-title">English</span>
+          <span class="v-hint">Full app walkthrough</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>其他型号与品牌</h2>
+      <div class="panel">
+        <p>
+          目前 GT4 Dash 面向 <strong>iSinwheel GT4 Dual</strong>。
+          未来希望支持<strong>其他型号</strong>与<strong>其他品牌</strong> —
+          每台滑板车的蓝牙方式不同，需要先<strong>摸清工作方式</strong>
+          （指令、遥测与行为）再发布支持。
+        </p>
+        <p>
+          若你有其他型号并愿意协助梳理，请写信至
+          <a href="mailto:renatotuller@gmail.com">renatotuller@gmail.com</a>。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>本应用不会做什么</h2>
+      <div class="panel">
+        <ul class="plain">
+          <li>不修改控制器固件</li>
+          <li>不更改再生等级 — 仅<strong>读取</strong>当前值</li>
+          <li>不替代 iSinwheel 的维护或售后</li>
+          <li>不是官方应用 *isinwheel club*</li>
+          <li>不覆盖官方应用的全部出厂功能</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="panel">
+      <h2>使用与责任</h2>
+      <ul class="plain">
+        <li>二进制文件可免费用于个人设备</li>
+        <li>禁止商业再分发 APK 或声称与 iSinwheel 有关联</li>
+        <li>软件按“现状”提供，无担保 — 请遵守当地法规安全骑行</li>
+        <li>自动化只是辅助：机械刹车与骑手注意力优先</li>
+      </ul>
+    </div>
+
+    <p class="footer">
+      联系：<a href="mailto:renatotuller@gmail.com">renatotuller@gmail.com</a> ·
+      网站：<a href="https://renatotuller.com">renatotuller.com</a> ·
+      滑板车厂商：<a href="https://www.isinwheel.com/">iSinwheel</a>
+    </p>
+  </main>
+  <script src="version.js?v=20261218r" defer></script>
+  <script src="gallery.js?v=20261218c" defer></script>
+</body>
+</html>

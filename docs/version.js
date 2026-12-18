@@ -5,12 +5,19 @@
   var link = root.querySelector("[data-apk-link]") || root;
   var verEl = root.querySelector("[data-apk-version]");
   var lang = (document.documentElement.lang || "en").toLowerCase();
-  var isPt = lang.indexOf("pt") === 0;
+
+  function versionPrefix() {
+    if (lang.indexOf("pt") === 0) return "Versão: ";
+    if (lang.indexOf("es") === 0) return "Versión: ";
+    if (lang.indexOf("fr") === 0) return "Version : ";
+    if (lang.indexOf("zh") === 0) return "版本：";
+    return "Version: ";
+  }
 
   function versionText(version, build) {
     var v = String(version || "").replace(/^v/i, "").trim();
     if (!v) return null;
-    var label = isPt ? "Versão: " : "Version: ";
+    var label = versionPrefix();
     if (build) return label + v + " (b" + build + ")";
     return label + v;
   }
