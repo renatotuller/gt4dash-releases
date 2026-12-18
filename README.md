@@ -59,7 +59,7 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 
 | Screen | Content |
 |------|----------|
-| Main dashboard | BLE + GPS speed, battery, power, gear, tilt, control chips |
+| Main dashboard | Scooter + GPS speed, battery, power, gear, tilt, control chips |
 | Language | Português, English, Español, Français, 中文 |
 | Advanced | Automations (hill, descent, display, headlight, speed limit) |
 | History | Connections and rides hub |
@@ -74,7 +74,7 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 ### Connection and live panel
 
 - **Bluetooth Low Energy** connection to the GT4 Dual scooter
-- Speed (BLE), GPS speed, battery, power, gear, motor temperature
+- Scooter speed, GPS speed, battery, power, gear, motor temperature
 - Tilt (pitch / roll) and altitude, with per-axis **calibration**
 - BLE status with signal quality and a shortcut to the official app when needed
 

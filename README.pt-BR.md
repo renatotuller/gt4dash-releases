@@ -59,7 +59,7 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 
 | Tela | Conteúdo |
 |------|----------|
-| Painel principal | Velocidade BLE + GPS, bateria, potência, marcha, inclinação, chips de controle |
+| Painel principal | Velocidade do patinete + GPS, bateria, potência, marcha, inclinação, chips de controle |
 | Idioma | Português, English, Español, Français, 中文 |
 | Avançado | Automações (subida, descida, tela, farol, limite) |
 | Histórico | Hub de conexões e passeios |
@@ -74,7 +74,7 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 ### Conexão e painel ao vivo
 
 - Conexão **Bluetooth Low Energy** com o patinete GT4 Dual
-- Velocidade (BLE), velocidade GPS, bateria, potência, marcha, temperatura do motor
+- Velocidade do patinete, velocidade GPS, bateria, potência, marcha, temperatura do motor
 - Inclinômetros (pitch / roll) e altitude, com **calibração** por eixo
 - Status BLE com qualidade de sinal e atalho para o app oficial quando necessário
 
