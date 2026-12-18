@@ -1,4 +1,4 @@
-# GT4 Dash — APK releases
+﻿# GT4 Dash - APK releases
 
 **Painel Android alternativo** para o patinete elétrico **iSinwheel GT4 Dual**.
 
@@ -10,7 +10,7 @@
 | **Fabricante do patinete** | [iSinwheel](https://www.isinwheel.com/) |
 | **Modelo compatível** | **GT4 Dual** (nome BLE típico: `GT4DUAL`) |
 | **App oficial** | *isinwheel club* (`com.suwl.wheel`) |
-| **Este app** | **GT4 Dash** (`dev.gt4dash`) — aplicativo **alternativo / independente**, não afiliado ao fabricante |
+| **Este app** | **GT4 Dash** (`dev.gt4dash`) - aplicativo **alternativo / independente**, não afiliado ao fabricante |
 | **Plataforma** | Android 12+ (API 31+), retrato |
 | **Preço** | Gratuito |
 
@@ -84,11 +84,11 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 
 ### Automações
 
-- **Assistente de subida** — liga motor duplo em aclive lento
-- **Assistente de descida** — freio motor via limite temporário; alívio térmico
+- **Assistente de subida** - liga motor duplo em aclive lento
+- **Assistente de descida** - freio motor via limite temporário; alívio térmico
 - **Farol automático** por horário
-- **Automação de tela** — tela sempre ativa + brilho por velocidade (com proteção da bateria do celular)
-- **Modo foco** — destaca velocímetros e bateria
+- **Automação de tela** - tela sempre ativa + brilho por velocidade (com proteção da bateria do celular)
+- **Modo foco** - destaca velocímetros e bateria
 
 ### Passeios e histórico
 
@@ -106,7 +106,7 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 ### O que este app **não** faz
 
 - Não modifica firmware do controlador
-- Não envia o comando oficial de alteração da regeneração — apenas **lê** o nível
+- Não envia o comando oficial de alteração da regeneração - apenas **lê** o nível
 - Não substitui manutenção ou assistência técnica da iSinwheel
 - Não é o aplicativo oficial *isinwheel club*
 
@@ -128,7 +128,7 @@ Promo videos: **[Portuguese (Brazil)](https://www.youtube.com/watch?v=U1q97cLfSy
 
 - Licença de uso do **binário**: gratuito para uso pessoal no seu aparelho.
 - Proibida engenharia reversa, republicação comercial do APK ou alegação de afiliação à iSinwheel.
-- O software é oferecido “como está”, sem garantias. Andar de patinete exige atenção às leis locais e ao freio mecânico — automações são auxílio, não substituto de condução segura.
+- O software é oferecido “como está”, sem garantias. Andar de patinete exige atenção às leis locais e ao freio mecânico - automações são auxílio, não substituto de condução segura.
 
 ## Contato
 
