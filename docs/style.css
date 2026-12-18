@@ -97,7 +97,7 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
   color: var(--muted);
   font-size: clamp(0.95rem, 2.2vw, 1.06rem);
   line-height: 1.45;
-  margin: 0 0 28px;
+  margin: 0 0 48px;
   max-width: none;
 }
 
@@ -107,7 +107,7 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
   justify-content: center;
   width: 100%;
   gap: 8px;
-  margin: 0 0 28px;
+  margin: 0 0 48px;
 }
 
 .cta {
