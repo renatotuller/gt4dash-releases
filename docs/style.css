@@ -306,6 +306,56 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
   font-size: 0.98rem;
 }
 
+.section-head {
+  position: relative;
+  margin: 0 0 22px;
+  padding: 18px 20px 18px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(25, 211, 240, 0.18);
+  background:
+    linear-gradient(135deg, rgba(25, 211, 240, 0.08) 0%, transparent 42%),
+    linear-gradient(180deg, rgba(255, 122, 0, 0.05) 0%, transparent 70%),
+    var(--panel);
+  overflow: hidden;
+}
+
+.section-head::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--orange), var(--cyan));
+  box-shadow: 0 0 14px rgba(25, 211, 240, 0.35);
+}
+
+.section-kicker {
+  margin: 0 0 6px;
+  color: var(--cyan);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-head h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-shadow: 0 0 22px rgba(25, 211, 240, 0.18);
+}
+
+.section-head .section-lead {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #c5d3e2;
+}
+
 .panel {
   border: 1px solid var(--line);
   border-radius: var(--radius);
