@@ -115,6 +115,15 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
 .cta-primary {
   background: var(--orange);
   color: #120800 !important;
+  box-shadow: 0 8px 28px rgba(255, 122, 0, 0.35);
+}
+
+.cta-hero {
+  min-height: 54px;
+  padding: 14px 28px;
+  font-size: 1.08rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .cta-secondary {
