@@ -61,7 +61,7 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 |------|----------|
 | Painel principal | Velocidade do patinete + GPS, bateria, potência, marcha, inclinação, chips de controle |
 | Idioma | Português, English, Español, Français, 中文 |
-| Avançado | Automações (subida, descida, tela, farol), recuperação de energia, partida sem auxílio, limite |
+| Avançado | Automações (subida, descida, tela, farol), recuperação de energia, partida sem auxílio, trava por distância, limite |
 | Histórico | Hub de conexões e passeios |
 | Replay | Mapa + curva de velocidade + resumo |
 | Telemetria | Quadros recebidos, segurança, inspetor |
@@ -88,6 +88,7 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 - Marcha (pode trocar **em movimento**) e limitador de velocidade
 - **Recuperação de energia** (Adaptativa / Fraca / Média / Forte) — com o patinete parado
 - **Partida sem auxílio** (zero start) — com o patinete parado
+- **Trava por distância** (bloqueio inteligente) — o patinete trava ao afastar o telefone — com o patinete parado
 
 ### Automações
 

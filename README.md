@@ -61,7 +61,7 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 |------|----------|
 | Main dashboard | Scooter + GPS speed, battery, power, gear, tilt, control chips |
 | Language | Português, English, Español, Français, 中文 |
-| Advanced | Automations (hill, descent, display, headlight), energy recovery, zero start, speed limit |
+| Advanced | Automations (hill, descent, display, headlight), energy recovery, zero start, distance lock, speed limit |
 | History | Connections and rides hub |
 | Replay | Map + speed curve + summary |
 | Telemetry | Received frames, security, inspector |
@@ -88,6 +88,7 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 - Gear (can change **while riding**) and speed limiter
 - **Energy recovery** (Adaptive / Weak / Medium / Strong) — while stopped
 - **Zero start** — while stopped
+- **Distance smart lock** — the scooter locks when your phone moves away — while stopped
 
 ### Automations
 
