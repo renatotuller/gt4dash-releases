@@ -93,6 +93,11 @@
                 <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/09-focus.jpg" alt="Modo foco" width="220" height="476" loading="lazy" />
               </div>
             </figure>
+            <figure class="gallery-slide" data-caption="Regeneración">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Regeneración en el velocímetro" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
             <figure class="gallery-slide" data-caption="Idioma">
               <div class="gallery-phone">
                 <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/02-language.png" alt="Idioma" width="220" height="476" loading="lazy" />
@@ -160,6 +165,7 @@
             <ul>
               <li>Velocidad del <strong>patinete</strong> y del <strong>GPS</strong></li>
               <li>Batería, potencia, marcha y temperatura del motor</li>
+              <li>Indicador de <strong>regeneración</strong> en el velocímetro y en la tarjeta de potencia</li>
               <li>Inclinómetros (inclinación / balanceo), altitud y calibración por eje</li>
               <li>Estado Bluetooth con calidad de señal</li>
             </ul>
@@ -167,6 +173,26 @@
         </article>
 
         <article class="feature reverse">
+          <div class="feature-shot">
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Regeneración en el velocímetro" width="200" height="433" loading="lazy" />
+          </div>
+          <div class="feature-copy">
+            <h3>Regeneración en vivo</h3>
+            <p>
+              Cuando el freno regenerativo devuelve energía a la batería, el panel lo muestra al instante —
+              flechas verdes girando en el velocímetro y la tarjeta de potencia pasa a <strong>↻ REGENERANDO</strong>
+              con vatios negativos.
+            </p>
+            <ul>
+              <li>Tres flechas en círculo en el velocímetro (antihorario, semitransparentes)</li>
+              <li>Tarjeta de potencia en verde con vatios negativos (p. ej. −350 W)</li>
+              <li>Aparece al soltar el acelerador / frenar con recuperación activa</li>
+              <li>Nivel ajustable en la pantalla Avanzado (ver abajo)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature">
           <div class="feature-shot">
             <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/09-focus.jpg" alt="Modo foco" width="200" height="433" loading="lazy" />
           </div>
@@ -182,23 +208,23 @@
           </div>
         </article>
 
-        <article class="feature">
+        <article class="feature reverse">
           <div class="feature-shot">
-            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/03-advanced.png" alt="Automatizaciones" width="200" height="433" loading="lazy" />
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/03-advanced.png" alt="Pantalla Avanzado" width="200" height="433" loading="lazy" />
           </div>
           <div class="feature-copy">
-            <h3>Automatizaciones inteligentes</h3>
-            <p>La app reacciona a subidas, bajadas, horario y velocidad: configuras una vez y tocas menos.</p>
+            <h3>Pantalla Avanzado</h3>
+            <p>Automatizaciones y ajustes del patinete en una sola pantalla: configuras una vez y tocas menos.</p>
             <ul>
-              <li><strong>Subida</strong> - activa motor dual en pendiente lenta</li>
-              <li><strong>Bajada</strong> - freno motor con límite temporal y alivio térmico</li>
-              <li><strong>Faro</strong> - se enciende y apaga por horario</li>
-              <li><strong>Pantalla</strong> - siempre activa + brillo por velocidad (con protección de batería del móvil)</li>
+              <li><strong>Recuperación de energía</strong> — Adaptativa · Débil · Media · Fuerte (solo parado)</li>
+              <li><strong>Arranque sin impulso</strong> — solo con acelerador, sin empujar (solo parado)</li>
+              <li><strong>Bloqueo por distancia</strong> — bloquea al alejar el teléfono (solo parado)</li>
+              <li>Asistentes de <strong>subida</strong> y <strong>bajada</strong>, faro por horario, automatización de pantalla y velocidad máxima</li>
             </ul>
           </div>
         </article>
 
-        <article class="feature reverse">
+        <article class="feature">
           <div class="feature-shot">
             <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/01-main.png" alt="Controles del patinete" width="200" height="433" loading="lazy" />
           </div>
@@ -257,7 +283,7 @@
               <li>Telemetría y tramas recibidas</li>
               <li>Eventos de seguridad e inspector de paquetes</li>
               <li>Paneles de solo lectura del controlador y del dispositivo</li>
-              <li>Controles de regeneración, arranque sin impulso y bloqueo por distancia</li>
+              <li>Temperaturas, arranque sin impulso y bloqueo por distancia en el panel del controlador</li>
             </ul>
           </div>
         </article>
@@ -274,19 +300,19 @@
             <li>Enlace BLE estable con el GT4 Dual</li>
             <li>Velocidad del patinete + GPS lado a lado</li>
             <li>Batería, potencia, marcha y temperatura</li>
+            <li>Regeneración en vivo (flechas en el velocímetro + tarjeta ↻ REGENERANDO)</li>
             <li>Inclinómetros con calibración por eje</li>
             <li>Acceso a la app oficial cuando haga falta</li>
           </ul>
         </div>
         <div class="panel">
-          <h3>Controles</h3>
+          <h3>Controles y Avanzado</h3>
           <ul class="plain">
-            <li>Faro y luz ambiente</li>
-            <li>Motor simple / dual</li>
-            <li>Crucero</li>
-            <li>Marcha y limitador</li>
+            <li>Faro y luz ambiente · motor simple/dual · crucero</li>
+            <li>Marcha y limitador (también en movimiento)</li>
             <li>Bloqueo con PIN y recuperación de PIN</li>
-            <li>Bloqueo inteligente por distancia</li>
+            <li>Recuperación de energía: Adaptativa / Débil / Media / Fuerte</li>
+            <li>Arranque sin impulso · bloqueo por distancia</li>
           </ul>
         </div>
         <div class="panel">

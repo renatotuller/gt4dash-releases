@@ -75,20 +75,37 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 
 - **Bluetooth Low Energy** connection to the GT4 Dual scooter
 - Scooter speed, GPS speed, battery, power (color zones), gear, motor and battery temperature
-- Live **regeneration** indicator (speedometer arrows + power card when energy returns to the battery)
 - Tilt (pitch / roll) and altitude, with per-axis **calibration**
 - BLE status with signal quality and a shortcut to the official app when needed
 
-### Scooter controls
+### Live regeneration
+
+When regenerative braking returns energy to the battery:
+
+- Three green circular arrows on the **speedometer** (counter-clockwise, semi-transparent)
+- Power card becomes **↻ REGENERATING** in green, with negative watts (e.g. −350 W)
+- Shows when you release the throttle / brake with recovery on
+
+**Energy recovery** levels (Advanced screen, while stopped only):
+
+| Level | Effect |
+|------|--------|
+| Adaptive | Minimum (least aggressive) |
+| Weak | Light recovery |
+| Medium | Everyday balance |
+| Strong | Maximum return to the battery |
+
+### Controls and Advanced screen
 
 - Headlight (ambient light follows on GT4 Dual)
 - Single / dual motor (can switch **while riding**)
 - Cruise control
 - Lock with PIN (saved on device) and PIN recovery option
 - Gear (can change **while riding**) and speed limiter
-- **Energy recovery** (Adaptive / Weak / Medium / Strong) — while stopped
-- **Zero start** — while stopped
-- **Distance smart lock** — the scooter locks when your phone moves away — while stopped
+- **Energy recovery** — Adaptive / Weak / Medium / Strong (stopped)
+- **Zero start** — stopped
+- **Distance smart lock** — locks when the phone moves away — stopped
+- Hill/descent assists, scheduled headlight, display automation, and speed limit
 
 ### Automations
 

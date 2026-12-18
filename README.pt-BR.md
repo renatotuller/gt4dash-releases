@@ -75,20 +75,37 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 
 - Conexão **Bluetooth Low Energy** com o patinete GT4 Dual
 - Velocidade do patinete, velocidade GPS, bateria, potência (com zona de cor), marcha, temperatura do motor e da bateria
-- Indicador ao vivo de **regeneração** (setas no velocímetro + card de potência quando a energia volta à bateria)
 - Inclinômetros (inclinação / rolagem) e altitude, com **calibração** por eixo
 - Status BLE com qualidade de sinal e atalho para o app oficial quando necessário
 
-### Controles no patinete
+### Regeneração ao vivo
+
+Quando o freio regenerativo devolve energia à bateria:
+
+- Três setas verdes em círculo no **velocímetro** (anti-horário, semitransparentes)
+- Card de potência vira **↻ REGENERANDO** em verde, com watts negativos (ex.: −350 W)
+- Aparece ao soltar o acelerador / frear com recuperação ligada
+
+Níveis de **recuperação de energia** (tela Avançado, só com o patinete parado):
+
+| Nível | Efeito |
+|------|--------|
+| Adaptativa | Mínimo (o menos agressivo) |
+| Fraca | Recuperação leve |
+| Média | Equilíbrio usual |
+| Forte | Máxima devolução à bateria |
+
+### Controles e tela Avançado
 
 - Farol (luz ambiente acompanha no GT4 Dual)
 - Motor único / duplo (pode alternar **em movimento**)
 - Cruzeiro
 - Trava com PIN (salvo no aparelho) e opção de recuperação de PIN
 - Marcha (pode trocar **em movimento**) e limitador de velocidade
-- **Recuperação de energia** (Adaptativa / Fraca / Média / Forte) — com o patinete parado
-- **Partida sem auxílio** (zero start) — com o patinete parado
-- **Trava por distância** (bloqueio inteligente) — o patinete trava ao afastar o telefone — com o patinete parado
+- **Recuperação de energia** — Adaptativa / Fraca / Média / Forte (parado)
+- **Partida sem auxílio** (zero start) — parado
+- **Trava por distância** (bloqueio inteligente) — o patinete trava ao afastar o telefone — parado
+- Assistentes de subida/descida, farol por horário, automação de tela e velocidade máxima
 
 ### Automações
 

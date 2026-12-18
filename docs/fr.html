@@ -93,6 +93,11 @@
                 <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/09-focus.jpg" alt="Mode focus" width="220" height="476" loading="lazy" />
               </div>
             </figure>
+            <figure class="gallery-slide" data-caption="Régénération">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Régénération sur le compteur" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
             <figure class="gallery-slide" data-caption="Langue">
               <div class="gallery-phone">
                 <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/02-language.png" alt="Langue" width="220" height="476" loading="lazy" />
@@ -160,6 +165,7 @@
             <ul>
               <li>Vitesse de la <strong>trottinette</strong> et du <strong>GPS</strong></li>
               <li>Batterie, puissance, rapport et température moteur</li>
+              <li>Indicateur de <strong>régénération</strong> sur le compteur et la carte puissance</li>
               <li>Inclinomètres (tangage / roulis), altitude et calibration par axe</li>
               <li>État Bluetooth avec qualité du signal</li>
             </ul>
@@ -167,6 +173,26 @@
         </article>
 
         <article class="feature reverse">
+          <div class="feature-shot">
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Régénération sur le compteur" width="200" height="433" loading="lazy" />
+          </div>
+          <div class="feature-copy">
+            <h3>Régénération en direct</h3>
+            <p>
+              Quand le frein régénératif renvoie de l&apos;énergie à la batterie, le tableau l&apos;affiche aussitôt —
+              flèches vertes qui tournent sur le compteur et la carte puissance devient <strong>↻ RÉGÉNÉRATION</strong>
+              avec des watts négatifs.
+            </p>
+            <ul>
+              <li>Trois flèches en cercle sur le compteur (sens antihoraire, semi-transparentes)</li>
+              <li>Carte puissance en vert avec watts négatifs (ex. −350 W)</li>
+              <li>Apparaît en relâchant l&apos;accélérateur / freinant avec récupération active</li>
+              <li>Niveau réglable dans l&apos;écran Avancé (voir ci-dessous)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature">
           <div class="feature-shot">
             <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/09-focus.jpg" alt="Mode focus" width="200" height="433" loading="lazy" />
           </div>
@@ -182,23 +208,23 @@
           </div>
         </article>
 
-        <article class="feature">
+        <article class="feature reverse">
           <div class="feature-shot">
-            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/03-advanced.png" alt="Automatisations" width="200" height="433" loading="lazy" />
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/03-advanced.png" alt="Écran Avancé" width="200" height="433" loading="lazy" />
           </div>
           <div class="feature-copy">
-            <h3>Automatisations intelligentes</h3>
-            <p>L&apos;app réagit aux montées, descentes, horaires et vitesse : vous configurez une fois et touchez moins.</p>
+            <h3>Écran Avancé</h3>
+            <p>Automatisations et réglages de la trottinette sur un seul écran — configurez une fois et touchez moins.</p>
             <ul>
-              <li><strong>Montée</strong> - active le moteur dual en pente lente</li>
-              <li><strong>Descente</strong> - frein moteur avec limite temporaire et relief thermique</li>
-              <li><strong>Phare</strong> - allumage / extinction selon l&apos;horaire</li>
-              <li><strong>Écran</strong> - toujours allumé + luminosité selon la vitesse (avec protection batterie du téléphone)</li>
+              <li><strong>Récupération d&apos;énergie</strong> — Adaptative · Faible · Moyenne · Forte (à l&apos;arrêt)</li>
+              <li><strong>Démarrage sans aide</strong> — accélérateur seul, sans pousser (à l&apos;arrêt)</li>
+              <li><strong>Verrouillage par distance</strong> — se verrouille si le téléphone s&apos;éloigne (à l&apos;arrêt)</li>
+              <li>Aides à la <strong>montée</strong> et à la <strong>descente</strong>, phare horaire, automatisation d&apos;écran et vitesse max</li>
             </ul>
           </div>
         </article>
 
-        <article class="feature reverse">
+        <article class="feature">
           <div class="feature-shot">
             <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/01-main.png" alt="Commandes trottinette" width="200" height="433" loading="lazy" />
           </div>
@@ -257,7 +283,7 @@
               <li>Télémétrie et trames reçues</li>
               <li>Événements de sécurité et inspecteur de paquets</li>
               <li>Panneaux en lecture seule du contrôleur et de l&apos;appareil</li>
-              <li>Niveau de régénération <strong>lu</strong> (sans modification)</li>
+              <li>Températures, démarrage sans aide et verrouillage par distance sur le panneau contrôleur</li>
             </ul>
           </div>
         </article>
@@ -274,19 +300,19 @@
             <li>Lien BLE stable avec le GT4 Dual</li>
             <li>Vitesse trottinette + GPS côte à côte</li>
             <li>Batterie, puissance, rapport et température</li>
+            <li>Régénération en direct (flèches sur le compteur + carte ↻ RÉGÉNÉRATION)</li>
             <li>Inclinomètres avec calibration par axe</li>
             <li>Raccourci vers l&apos;app officielle si besoin</li>
           </ul>
         </div>
         <div class="panel">
-          <h3>Commandes</h3>
+          <h3>Commandes et Avancé</h3>
           <ul class="plain">
-            <li>Phare et lumière ambiante</li>
-            <li>Moteur simple / dual</li>
-            <li>Régulateur</li>
-            <li>Rapport et limiteur</li>
+            <li>Phare et lumière ambiante · moteur simple/dual · régulateur</li>
+            <li>Rapport et limiteur (aussi en mouvement)</li>
             <li>Verrou PIN et récupération de PIN</li>
-            <li>Verrouillage intelligent par distance</li>
+            <li>Récupération d&apos;énergie : Adaptative / Faible / Moyenne / Forte</li>
+            <li>Démarrage sans aide · verrouillage par distance</li>
           </ul>
         </div>
         <div class="panel">
@@ -364,7 +390,7 @@
       <div class="panel">
         <ul class="plain">
           <li>Ne modifie pas le firmware du contrôleur</li>
-          <li>Ne change pas la régénération : elle <strong>lit</strong> seulement le niveau actuel</li>
+          <li>Ne retire pas le limiteur d&apos;usine ni ne contourne les protections du contrôleur</li>
           <li>Ne remplace pas l&apos;entretien ni l&apos;assistance iSinwheel</li>
           <li>N&apos;est pas l&apos;application officielle *isinwheel club*</li>
           <li>Ne couvre pas toutes les fonctions d&apos;usine de l&apos;app officielle</li>
