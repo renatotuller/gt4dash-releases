@@ -6,6 +6,8 @@
   --cyan: #19d3f0;
   --orange: #ff7a00;
   --line: #1a3348;
+  --panel: rgba(8, 18, 28, 0.78);
+  --radius: 12px;
 }
 
 * { box-sizing: border-box; }
@@ -13,34 +15,47 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 40%);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(25, 211, 240, 0.12), transparent 55%),
+    linear-gradient(180deg, var(--bg2) 0%, var(--bg) 42%);
   color: var(--text);
   font-family: "Segoe UI", system-ui, sans-serif;
   line-height: 1.55;
   min-height: 100%;
+  -webkit-text-size-adjust: 100%;
 }
+
+img { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--cyan); text-decoration: none; }
 a:hover { text-decoration: underline; color: #7ae8f8; }
 
 .wrap {
-  max-width: 880px;
+  width: min(1080px, 100%);
   margin: 0 auto;
-  padding: 28px 20px 64px;
+  padding: clamp(16px, 3vw, 36px) clamp(14px, 3.5vw, 28px) 72px;
 }
 
 .lang {
-  font-size: 0.92rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.9rem;
   color: var(--muted);
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+}
+
+.hero {
+  margin-bottom: 28px;
 }
 
 .brand {
-  font-size: 2.4rem;
+  font-size: clamp(2.1rem, 6vw, 3rem);
   font-weight: 800;
   font-style: italic;
   letter-spacing: 0.02em;
   margin: 0 0 6px;
+  text-shadow: 0 0 28px rgba(25, 211, 240, 0.35);
 }
 .brand span { color: var(--cyan); }
 
@@ -48,40 +63,36 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
   color: var(--cyan);
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  margin-bottom: 18px;
+  margin: 0 0 14px;
 }
 
 .lead {
   color: var(--muted);
-  font-size: 1.05rem;
-  margin: 0 0 22px;
+  font-size: clamp(1rem, 2.4vw, 1.12rem);
+  margin: 0 0 20px;
+  max-width: 42rem;
 }
 
-.panel {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 16px 18px;
-  background: rgba(8, 18, 28, 0.72);
-  margin-bottom: 18px;
-}
-
-.panel h2 {
-  margin: 0 0 10px;
-  font-size: 1.05rem;
-  color: var(--text);
-  letter-spacing: 0.04em;
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .cta {
-  display: inline-block;
-  margin: 6px 10px 6px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
   padding: 12px 18px;
   border-radius: 8px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-decoration: none !important;
+  text-align: center;
 }
 
 .cta-primary {
@@ -92,24 +103,7 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
 .cta-secondary {
   border: 1px solid var(--cyan);
   color: var(--cyan) !important;
-}
-
-ul { padding-left: 1.2rem; margin: 8px 0; }
-li { margin: 4px 0; color: var(--muted); }
-li strong { color: var(--text); }
-
-.shots {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.shots img {
-  width: 100%;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: #000;
+  background: transparent;
 }
 
 .note {
@@ -117,11 +111,138 @@ li strong { color: var(--text); }
   color: var(--muted);
   border-left: 3px solid var(--orange);
   padding-left: 12px;
-  margin: 14px 0;
+  margin: 14px 0 0;
+}
+
+.section {
+  margin: 36px 0;
+}
+
+.section > h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.15rem, 3vw, 1.35rem);
+  letter-spacing: 0.04em;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(14px, 2.5vw, 20px);
+  background: var(--panel);
+  margin-bottom: 14px;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+ul.plain {
+  padding-left: 1.2rem;
+  margin: 8px 0;
+}
+ul.plain li {
+  margin: 4px 0;
+  color: var(--muted);
+}
+ul.plain li strong { color: var(--text); }
+
+/* ---- Carousel ---- */
+.carousel {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 14px;
+  margin: 0 -4px;
+}
+
+.carousel::-webkit-scrollbar {
+  height: 6px;
+}
+.carousel::-webkit-scrollbar-thumb {
+  background: #2a4a60;
+  border-radius: 4px;
+}
+
+.carousel-item {
+  flex: 0 0 auto;
+  width: min(220px, 58vw);
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.carousel-item img {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #000;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.carousel-item figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.carousel-hint {
+  font-size: 0.8rem;
+  color: #7a8fa3;
+  margin: -4px 0 8px;
+}
+
+/* ---- Feature blocks: image + text ---- */
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) 1fr;
+  gap: clamp(14px, 3vw, 28px);
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(12px, 2.2vw, 18px);
+  background: var(--panel);
+}
+
+.feature.reverse {
+  grid-template-columns: 1fr minmax(120px, 200px);
+}
+
+.feature.reverse .feature-shot { order: 2; }
+.feature.reverse .feature-copy { order: 1; }
+
+.feature-shot img {
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.feature-copy h3 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: var(--text);
+}
+
+.feature-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
 }
 
 .footer {
-  margin-top: 28px;
+  margin-top: 36px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -133,4 +254,31 @@ noscript .fallback {
   max-width: 480px;
   padding: 20px;
   text-align: center;
+}
+
+@media (max-width: 640px) {
+  .cta {
+    flex: 1 1 100%;
+  }
+
+  .feature,
+  .feature.reverse {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .feature.reverse .feature-shot,
+  .feature.reverse .feature-copy {
+    order: initial;
+  }
+
+  .feature-shot img {
+    max-width: 220px;
+  }
+}
+
+@media (min-width: 900px) {
+  .carousel-item {
+    width: 200px;
+  }
 }
