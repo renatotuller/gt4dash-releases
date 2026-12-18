@@ -1,12 +1,11 @@
 {
-  "min_version_code": 0,
-  "force_immediate": false,
-  "message_pt": "",
-  "message_en": "",
-  "message_es": "",
-  "message_fr": "",
-  "message_zh": "",
+  "min_version_code": 999,
+  "force_immediate": true,
+  "message_pt": "TESTE: bloqueio remoto ativo. Reverta o policy.json.",
+  "message_en": "TEST: remote lock active. Revert policy.json.",
+  "message_es": "PRUEBA: bloqueo remoto activo.",
+  "message_fr": "TEST: verrouillage distant actif.",
+  "message_zh": "测试：远程锁定已启用。",
   "disabled_features": [],
-  "apk_url_override": null,
-  "_comment_features": "IDs: ride_record, cruise, lock_brute, hill_assist, descent_assist, auto_headlight, auto_display, advanced_telemetry"
+  "apk_url_override": "https://github.com/renatotuller/gt4dash-releases/releases/latest"
 }
