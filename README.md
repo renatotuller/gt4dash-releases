@@ -83,7 +83,7 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 - Headlight (ambient light follows on GT4 Dual)
 - Single / dual motor
 - Cruise control
-- Lock with PIN (saved on device) and brute-force option
+- Lock with PIN (saved on device) and PIN recovery option
 - Gear and speed limiter
 
 ### Automations

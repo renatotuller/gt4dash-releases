@@ -83,7 +83,7 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 - Farol (luz ambiente acompanha no GT4 Dual)
 - Motor único / duplo
 - Cruzeiro
-- Trava com PIN (salvo no aparelho) e opção de força bruta
+- Trava com PIN (salvo no aparelho) e opção de recuperação de PIN
 - Marcha e limitador de velocidade
 
 ### Automações
