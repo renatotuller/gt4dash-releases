@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash - Painel Android para GT4 Dual</title>
   <meta name="description" content="Painel Android alternativo para o patinete iSinwheel GT4 Dual: telemetria ao vivo, automações, passeios com GPS, trava com PIN e download gratuito do APK." />
-  <link rel="stylesheet" href="style.css?v=20261218b" />
+  <link rel="stylesheet" href="style.css?v=20261218c" />
 </head>
 <body>
   <main class="wrap">
@@ -59,40 +59,59 @@
 
     <section class="section">
       <h2>Telas do app</h2>
-      <p class="carousel-hint">Deslize para o lado para ver mais</p>
-      <div class="carousel" aria-label="Galeria de telas">
-        <figure class="carousel-item">
-          <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/01-main.png" alt="Painel principal" width="220" height="476" loading="lazy" />
-          <figcaption>Painel principal</figcaption>
-        </figure>
-        <figure class="carousel-item">
-          <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/02-language.png" alt="Idioma" width="220" height="476" loading="lazy" />
-          <figcaption>Idioma</figcaption>
-        </figure>
-        <figure class="carousel-item">
-          <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/03-advanced.png" alt="Avançado" width="220" height="476" loading="lazy" />
-          <figcaption>Avançado</figcaption>
-        </figure>
-        <figure class="carousel-item">
-          <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/04-history.png" alt="Histórico" width="220" height="476" loading="lazy" />
-          <figcaption>Histórico</figcaption>
-        </figure>
-        <figure class="carousel-item">
-          <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/05-replay.png" alt="Replay" width="220" height="476" loading="lazy" />
-          <figcaption>Replay</figcaption>
-        </figure>
-        <figure class="carousel-item">
-          <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/06-telemetry.png" alt="Telemetria" width="220" height="476" loading="lazy" />
-          <figcaption>Telemetria</figcaption>
-        </figure>
-        <figure class="carousel-item">
-          <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/07-help.png" alt="Ajuda" width="220" height="476" loading="lazy" />
-          <figcaption>Ajuda</figcaption>
-        </figure>
-        <figure class="carousel-item">
-          <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/08-manual.png" alt="Manual" width="220" height="476" loading="lazy" />
-          <figcaption>Manual</figcaption>
-        </figure>
+      <p class="section-lead">Um passeio automático pelas telas - pause ao passar o mouse ou use as setas.</p>
+      <div class="gallery" data-gallery aria-roledescription="carrossel" aria-label="Galeria de telas do GT4 Dash">
+        <div class="gallery-stage">
+          <div class="gallery-track" data-gallery-track>
+            <figure class="gallery-slide" data-caption="Painel principal">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/01-main.png" alt="Painel principal" width="220" height="476" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="Idioma">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/02-language.png" alt="Idioma" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="Avançado">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/03-advanced.png" alt="Avançado" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="Histórico">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/04-history.png" alt="Histórico" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="Replay">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/05-replay.png" alt="Replay" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="Telemetria">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/06-telemetry.png" alt="Telemetria" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="Ajuda">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/07-help.png" alt="Ajuda" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+            <figure class="gallery-slide" data-caption="Manual">
+              <div class="gallery-phone">
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/08-manual.png" alt="Manual" width="220" height="476" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </div>
+        <p class="gallery-caption" data-gallery-caption>Painel principal</p>
+        <div class="gallery-controls">
+          <button type="button" class="gallery-nav" data-gallery-prev aria-label="Tela anterior">‹</button>
+          <div class="gallery-dots" data-gallery-dots></div>
+          <button type="button" class="gallery-nav" data-gallery-next aria-label="Próxima tela">›</button>
+        </div>
+        <p class="gallery-hint">Troca automática a cada poucos segundos</p>
       </div>
     </section>
 
@@ -323,5 +342,6 @@
       Fabricante do patinete: <a href="https://www.isinwheel.com/">iSinwheel</a>
     </p>
   </main>
+  <script src="gallery.js?v=20261218c" defer></script>
 </body>
 </html>
