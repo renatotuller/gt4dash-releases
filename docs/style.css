@@ -31,10 +31,10 @@ a { color: var(--cyan); text-decoration: none; }
 a:hover { text-decoration: underline; color: #7ae8f8; }
 
 .wrap {
-  width: min(1180px, 94%);
-  max-width: 1180px;
+  width: 99%;
+  max-width: none;
   margin: 0 auto;
-  padding: 10px clamp(16px, 2.2vw, 28px) 72px;
+  padding: 10px clamp(10px, 1.5vw, 20px) 72px;
 }
 
 .hero {
@@ -99,7 +99,7 @@ a:hover { text-decoration: underline; color: #7ae8f8; }
   font-size: clamp(1rem, 2.2vw, 1.14rem);
   line-height: 1.5;
   margin: 0 0 40px;
-  max-width: 52rem;
+  max-width: 56rem;
   width: 100%;
 }
 
@@ -894,6 +894,10 @@ noscript .fallback {
 }
 
 @media (min-width: 900px) {
+  .wrap {
+    width: 98%;
+  }
+
   html, body {
     font-size: 15px;
   }
