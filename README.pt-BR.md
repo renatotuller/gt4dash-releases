@@ -4,7 +4,7 @@
 
 Site com detecção automática: https://renatotuller.github.io/gt4dash-releases/
 
-**Painel Android alternativo** para patinetes da família **iSinwheel Club**, com o **GT4 Dual** validado em uso real.
+**Painel Android alternativo** para patinetes **iSinwheel Club** mapeados (**GT4 Dual**, **GT1 Dual**, **S8-US**, **D2 / D2+**, **S-Nova** e outros). Validação em uso real no **GT4 Dual**; demais com aviso.
 
 > Este repositório contém **apenas instaladores (APK)** e documentação de uso.  
 > **Não** inclui o código-fonte do aplicativo.
@@ -12,8 +12,9 @@ Site com detecção automática: https://renatotuller.github.io/gt4dash-releases
 | | |
 |---|---|
 | **Fabricante do patinete** | [iSinwheel](https://www.isinwheel.com/) |
+| **Modelos mapeados** | **GT4 Dual**, **GT1 Dual**, **S8-US**, **D2 / D2+**, **S-Nova**, outros Club (BLE `wheel`) |
 | **Testado / validado** | **GT4 Dual** (`GT4DUAL`) |
-| **Ainda não testados** | **GT1 Dual**; **S8-US**; **D2 / D2+**; **S-Nova**; outros iSinwheel Club (BLE `wheel`) |
+| **Ainda não testados neste app** | **GT1 Dual**; **S8-US**; **D2 / D2+**; **S-Nova**; outros iSinwheel Club (BLE `wheel`) |
 | **App oficial** | *isinwheel club* (`com.suwl.wheel`) |
 | **Este app** | **GT4 Dash** (`dev.gt4dash`) - aplicativo **alternativo / independente**, não afiliado ao fabricante |
 | **Plataforma** | Android 12+ (API 31+), retrato |
@@ -62,7 +63,7 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 |------|----------|
 | Painel principal | Velocidade do patinete + GPS, bateria, potência, marcha, inclinação, chips de controle |
 | Idioma | Português, English, Español, Français, 中文 |
-| Avançado | Automações (subida, tela, farol), partida sem auxílio, trava por distância, limite; recuperação e descida visíveis, sem ativação no Dual |
+| Avançado | Automações (subida, tela, farol), partida sem auxílio, trava por distância, limite; recuperação e descida visíveis (ativação conforme o modelo) |
 | Histórico | Hub de conexões e passeios |
 | Replay | Mapa + curva de velocidade + resumo |
 | Telemetria | Quadros recebidos, segurança, inspetor |
@@ -74,14 +75,14 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 
 ### Conexão e painel ao vivo
 
-- Conexão **Bluetooth Low Energy** com o patinete GT4 Dual
+- Conexão **Bluetooth Low Energy** com patinetes Club mapeados
 - Velocidade do patinete, velocidade GPS, bateria, potência (com zona de cor), marcha, temperatura do motor e da bateria
 - Inclinômetros (inclinação / rolagem) e altitude, com **calibração** por eixo
 - Status BLE com qualidade de sinal e atalho para o app oficial quando necessário
 
-### Regeneração, freio motor e descida no GT4 Dual
+### Regeneração, freio motor e descida
 
-Nos testes reais, o controlador do **GT4 Dual** não aplicou recuperação de energia configurável nem freio motor. Por isso:
+Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou recuperação de energia configurável nem freio motor. Por isso:
 
 - Os painéis de **recuperação de energia** e **assistente de descida** continuam visíveis na tela Avançado, com aviso, e **não podem ser ativados**
 - O **assistente de subida** continua disponível
@@ -90,7 +91,7 @@ Nos testes reais, o controlador do **GT4 Dual** não aplicou recuperação de en
 
 ### Controles e tela Avançado
 
-- Farol (luz ambiente acompanha no GT4 Dual)
+- Farol (luz ambiente acompanha quando o modelo tiver)
 - Motor único / duplo (pode alternar **em movimento**)
 - Cruzeiro
 - Trava com PIN (salvo no aparelho) e opção de recuperação de PIN
@@ -104,7 +105,7 @@ Nos testes reais, o controlador do **GT4 Dual** não aplicou recuperação de en
 ### Automações
 
 - **Assistente de subida** - liga motor duplo em aclive lento
-- **Assistente de descida** - visível com aviso; no GT4 Dual o freio motor não atua
+- **Assistente de descida** - visível com aviso; ativação conforme o modelo (no GT4 Dual o freio motor não atua)
 - **Farol automático** por horário
 - **Automação de tela** - tela sempre ativa + brilho por velocidade (com proteção da bateria do celular)
 - **Modo foco** - destaca velocímetros e bateria
@@ -122,14 +123,14 @@ Nos testes reais, o controlador do **GT4 Dual** não aplicou recuperação de en
 - Ajuda e manual do usuário
 - Interface em **5 idiomas** (Português, English, Español, Français, 中文)
 
-### Outros modelos e marcas
+### Outras marcas
 
-A família **iSinwheel Club** já entra na lista acima (só o **GT4 Dual** foi validado em uso real; os marcados com \* ainda não foram testados neste app). A intenção é incluir **outras marcas** no futuro, mas cada patinete exige **mapear o funcionamento** (comandos, telemetria e comportamento) antes de liberar o suporte. Contato: [renatotuller@gmail.com](mailto:renatotuller@gmail.com).
+Os modelos **iSinwheel Club** da lista acima já entram no app. Só o **GT4 Dual** foi validado em uso real; nos demais o uso é por conta e risco. A intenção é incluir **outras marcas** no futuro, mas cada patinete exige **mapear o funcionamento** (comandos, telemetria e comportamento) antes de liberar o suporte. Contato: [renatotuller@gmail.com](mailto:renatotuller@gmail.com).
 
 ### O que este app **não** faz
 
 - Não modifica firmware do controlador
-- Não aplica recuperação de energia nem freio motor no GT4 Dual (painéis só informativos)
+- Não garante recuperação de energia nem freio motor em todos os modelos (no GT4 Dual esses recursos não atuam; painéis informativos)
 - Não substitui manutenção ou assistência técnica da iSinwheel
 - Não é o aplicativo oficial *isinwheel club*
 

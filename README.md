@@ -4,7 +4,7 @@
 
 Site with automatic language detection: https://renatotuller.github.io/gt4dash-releases/
 
-**Alternative Android dashboard** for the **iSinwheel Club** scooter family, with **GT4 Dual** validated in real use.
+**Alternative Android dashboard** for mapped **iSinwheel Club** scooters (**GT4 Dual**, **GT1 Dual**, **S8-US**, **D2 / D2+**, **S-Nova** and others). Real-world validation on **GT4 Dual**; others with a warning.
 
 > This repository hosts **APK installers only** and usage docs.  
 > It does **not** include the application source code.
@@ -12,8 +12,9 @@ Site with automatic language detection: https://renatotuller.github.io/gt4dash-r
 | | |
 |---|---|
 | **Scooter manufacturer** | [iSinwheel](https://www.isinwheel.com/) |
+| **Mapped models** | **GT4 Dual**, **GT1 Dual**, **S8-US**, **D2 / D2+**, **S-Nova**, other Club (BLE `wheel`) |
 | **Tested / validated** | **GT4 Dual** (`GT4DUAL`) |
-| **Not yet tested** | **GT1 Dual**; **S8-US**; **D2 / D2+**; **S-Nova**; other iSinwheel Club (BLE `wheel`) |
+| **Not yet tested in this app** | **GT1 Dual**; **S8-US**; **D2 / D2+**; **S-Nova**; other iSinwheel Club (BLE `wheel`) |
 | **Official app** | *isinwheel club* (`com.suwl.wheel`) |
 | **This app** | **GT4 Dash** (`dev.gt4dash`) - **unofficial / independent** alternative, not affiliated with the manufacturer |
 | **Platform** | Android 12+ (API 31+), portrait |
@@ -62,7 +63,7 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 |------|----------|
 | Main dashboard | Scooter + GPS speed, battery, power, gear, tilt, control chips |
 | Language | Português, English, Español, Français, 中文 |
-| Advanced | Automations (hill, display, headlight), zero start, distance lock, speed limit; energy recovery and descent stay visible but cannot be enabled on Dual |
+| Advanced | Automations (hill, display, headlight), zero start, distance lock, speed limit; energy recovery and descent stay visible (enablement depends on the model) |
 | History | Connections and rides hub |
 | Replay | Map + speed curve + summary |
 | Telemetry | Received frames, security, inspector |
@@ -74,14 +75,14 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 
 ### Connection and live panel
 
-- **Bluetooth Low Energy** connection to the GT4 Dual scooter
+- **Bluetooth Low Energy** connection to mapped Club scooters
 - Scooter speed, GPS speed, battery, power (color zones), gear, motor and battery temperature
 - Tilt (pitch / roll) and altitude, with per-axis **calibration**
 - BLE status with signal quality and a shortcut to the official app when needed
 
-### Regeneration, motor brake, and descent on GT4 Dual
+### Regeneration, motor brake, and descent
 
-In real rides, the **GT4 Dual** controller did not apply configurable energy recovery or motor braking. Because of that:
+In real rides (validated model: **GT4 Dual**), the controller did not apply configurable energy recovery or motor braking. Because of that:
 
 - **Energy recovery** and **descent assist** stay visible on the Advanced screen, with a warning, and **cannot be enabled**
 - **Hill assist** remains available
@@ -90,7 +91,7 @@ In real rides, the **GT4 Dual** controller did not apply configurable energy rec
 
 ### Controls and Advanced screen
 
-- Headlight (ambient light follows on GT4 Dual)
+- Headlight (ambient light follows when the model has it)
 - Single / dual motor (can switch **while riding**)
 - Cruise control
 - Lock with PIN (saved on device) and PIN recovery option
@@ -104,7 +105,7 @@ In real rides, the **GT4 Dual** controller did not apply configurable energy rec
 ### Automations
 
 - **Hill assist** - enables dual motor on a slow climb
-- **Descent assist** - visible with a warning; on GT4 Dual motor braking does not act
+- **Descent assist** - visible with a warning; enablement depends on the model (on GT4 Dual motor braking does not act)
 - **Scheduled headlight** by time of day
 - **Display automation** - keep screen on + brightness by speed (with phone battery guard)
 - **Focus mode** - highlights speedometers and battery
@@ -124,12 +125,12 @@ In real rides, the **GT4 Dual** controller did not apply configurable energy rec
 
 ### Other models and brands
 
-The **iSinwheel Club** family is listed above (**GT4 Dual** validated in real use; models marked with \* are not yet tested in this app). The plan is to add **other brands** over time, but each scooter needs its behavior **mapped first** (commands, telemetry, and quirks) before support can ship. Contact: [renatotuller@gmail.com](mailto:renatotuller@gmail.com).
+The **iSinwheel Club** models listed above already connect in the app. Only **GT4 Dual** is validated in real use; other listed models are at your own risk. The plan is to add **other brands** over time, but each scooter needs its behavior **mapped first** (commands, telemetry, and quirks) before support can ship. Contact: [renatotuller@gmail.com](mailto:renatotuller@gmail.com).
 
 ### What this app does **not** do
 
 - Does not modify controller firmware
-- Does not apply energy recovery or motor braking on GT4 Dual (panels are informational only)
+- Does not guarantee energy recovery or motor braking on every model (on GT4 Dual those features do not act; panels are informational)
 - Does not replace iSinwheel maintenance or support
 - Is not the official *isinwheel club* app
 

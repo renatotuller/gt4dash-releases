@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash - Android dashboard for iSinwheel Club</title>
-  <meta name="description" content="Unofficial Android dashboard for iSinwheel Club scooters (GT4 Dual validated): live telemetry, automations, GPS rides, PIN lock, and free APK download." />
-  <link rel="stylesheet" href="site.css?v=20261219b" />
+  <meta name="description" content="Unofficial Android dashboard for mapped iSinwheel Club scooters (GT4 Dual, GT1 Dual, S8-US, D2, S-Nova and others): live telemetry, automations, GPS rides, PIN lock, and free APK download." />
+  <link rel="stylesheet" href="site.css?v=20261219c" />
 </head>
 <body>
   <main class="wrap">
@@ -29,10 +29,12 @@
       </div>
       <div class="hero-main">
         <p class="lead">
-          <strong>Unofficial / independent</strong> Android dashboard for the
-          <strong>iSinwheel Club</strong> family, with <strong>GT4 Dual</strong>
-          validated in real use. This site and the public repository host APK
-          builds only (no source code).
+          <strong>Unofficial / independent</strong> Android dashboard for mapped
+          <strong>iSinwheel Club</strong> scooters: <strong>GT4 Dual</strong>,
+          <strong>GT1 Dual</strong>, <strong>S8-US</strong>, <strong>D2 / D2+</strong>,
+          <strong>S-Nova</strong> and others advertising BLE <strong>wheel</strong>.
+          Real-world validation on GT4 Dual; first-run warning on the others.
+          This site and the public repository host APK builds only (no source code).
         </p>
         <div class="cta-row">
           <div class="cta-wrap" data-apk-cta>
@@ -171,7 +173,7 @@
         <h2>Featured highlights</h2>
         <p class="section-lead">
           From the live dashboard to automations and ride history - built for everyday
-          GT4 Dual riding.
+          riding on the iSinwheel Club family.
         </p>
       </div>
       <div class="features">
@@ -199,9 +201,10 @@
           <div class="feature-copy">
             <h3>Regeneration and motor brake</h3>
             <p>
-              In real rides with the GT4 Dual, the controller did not apply energy recovery
-              or motor braking. The dash still shows the live indicator, and on Advanced
-              those controls stay visible for reference only, with a warning.
+              In real rides (validated model: GT4 Dual), the controller did not apply energy
+              recovery or motor braking. The dash still shows the live indicator, and on Advanced
+              those controls stay visible for reference only, with a warning, until each model
+              is proven.
             </p>
             <ul>
               <li>Energy recovery visible, cannot be enabled on this model</li>
@@ -236,11 +239,11 @@
             <h3>Advanced screen</h3>
             <p>Automations and scooter settings on one screen: configure once and tap less while riding.</p>
             <ul>
-              <li><strong>Energy recovery</strong>: panel visible, cannot be enabled on GT4 Dual</li>
+              <li><strong>Energy recovery</strong>: panel visible; enable only if the model allows it</li>
               <li><strong>Zero start</strong>: throttle-only start, no kick (while stopped)</li>
               <li><strong>Distance smart lock</strong>: locks when the phone moves away (while stopped)</li>
               <li><strong>Hill assist</strong>, scheduled headlight, display automation, and speed limit</li>
-              <li><strong>Descent assist</strong>: panel visible, cannot be enabled on GT4 Dual</li>
+              <li><strong>Descent assist</strong>: panel visible; enable only if the model allows it</li>
             </ul>
           </div>
         </article>
@@ -253,7 +256,7 @@
             <h3>Scooter controls</h3>
             <p>Everyday commands stay one tap away - no deep menus while riding.</p>
             <ul>
-              <li>Headlight (ambient light follows on GT4 Dual)</li>
+              <li>Headlight (ambient light follows when the model has it)</li>
               <li>Single / dual motor and cruise</li>
               <li>Gear and speed limiter</li>
               <li>PIN lock saved on device plus <strong>PIN recovery</strong></li>
@@ -318,7 +321,7 @@
         <div class="panel">
           <h3>Connection and dash</h3>
           <ul class="plain">
-            <li>Stable BLE link to the GT4 Dual</li>
+            <li>Stable BLE link to mapped Club scooters</li>
             <li>Scooter + GPS speed side by side</li>
             <li>Battery, power, gear, and temperature</li>
             <li>Dash indicator if the controller reports negative current</li>
@@ -332,7 +335,7 @@
             <li>Headlight and ambient light · single/dual motor · cruise</li>
             <li>Gear and limiter (also while riding)</li>
             <li>PIN lock and PIN recovery</li>
-            <li>Energy recovery: visible, cannot be enabled on GT4 Dual</li>
+            <li>Energy recovery: visible; enablement depends on the model</li>
             <li>Zero start · distance smart lock</li>
           </ul>
         </div>
@@ -340,7 +343,7 @@
           <h3>Automations</h3>
           <ul class="plain">
             <li>Hill assist (dual motor)</li>
-            <li>Descent assist: visible, cannot be enabled (motor brake does not act on Dual)</li>
+            <li>Descent assist: visible; enablement depends on the model</li>
             <li>Scheduled headlight</li>
             <li>Keep screen on and brightness by speed</li>
             <li>Phone battery protection</li>
@@ -390,14 +393,14 @@
     </section>
 
     <section class="section">
-      <h2>Other models and brands</h2>
+      <h2>Other brands</h2>
       <div class="panel">
         <p>
-          The <strong>iSinwheel Club</strong> family is already in the compatibility list
-          (<strong>GT4 Dual</strong> validated in real use; the others not yet tested).
-          The goal is to support <strong>other brands</strong> over time - each scooter speaks
-          Bluetooth differently, so its behavior (commands, telemetry, and quirks) has to be
-          <strong>mapped first</strong> before support can ship.
+          The <strong>iSinwheel Club</strong> models listed above already connect in the app.
+          Only <strong>GT4 Dual</strong> is validated in real use; other listed models are at
+          your own risk. The goal is to support <strong>other brands</strong> over time - each
+          scooter speaks Bluetooth differently, so its behavior (commands, telemetry, and quirks)
+          has to be <strong>mapped first</strong> before support can ship.
         </p>
         <p>
           If you have another model and want to help with that mapping, email
@@ -411,7 +414,7 @@
       <div class="panel">
         <ul class="plain">
           <li>Does not modify controller firmware</li>
-          <li>Does not apply energy recovery or motor braking on GT4 Dual</li>
+          <li>Does not guarantee energy recovery or motor braking on every model (on GT4 Dual those features do not act)</li>
           <li>Does not remove the factory limiter or bypass controller protections</li>
           <li>Does not replace iSinwheel maintenance or support</li>
           <li>Is not the official *isinwheel club* app</li>
