@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash - Panel Android para iSinwheel Club</title>
-  <meta name="description" content="Panel Android alternativo para patinetes iSinwheel Club mapeados (GT4 Dual, GT1 Dual, S8-US, D2, S-Nova y otros): telemetría en vivo, automatizaciones, paseos con GPS, bloqueo con PIN y descarga gratuita del APK." />
+  <meta name="description" content="Panel Android alternativo para patinetes iSinwheel Club mapeados (GT4 Dual, GT4, GT1 Dual, D2 Pro, S8-US, D2, S-Nova y otros): telemetría en vivo, automatizaciones, paseos con GPS, bloqueo con PIN y descarga gratuita del APK." />
   <link rel="stylesheet" href="site.css?v=20261219g" />
 </head>
 <body>
@@ -31,7 +31,8 @@
         <p class="lead">
           Panel Android <strong>alternativo / independiente</strong> para patinetes
           <strong>iSinwheel Club</strong> mapeados: <strong>GT4 Dual</strong>,
-          <strong>GT1 Dual</strong>, <strong>S8-US</strong>, <strong>D2 / D2+</strong>,
+          <strong>GT4</strong>, <strong>GT1 Dual</strong>, <strong>D2 Pro</strong>,
+          <strong>S8-US</strong>, <strong>D2 / D2+</strong>,
           <strong>S-Nova</strong> y otros con anuncio BLE <strong>wheel</strong>.
           Validación en uso real en el GT4 Dual; en los demás, aviso al primer inicio.
         </p>
@@ -40,12 +41,12 @@
             <a
               class="cta cta-primary cta-hero"
               data-apk-link
-              data-fallback-version="0.2.18"
-              data-fallback-build="119"
-              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.18/GT4Dash_0.2.18_b119.apk"
-              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.18/GT4Dash_0.2.18_b119.apk"
+              data-fallback-version="0.2.24"
+              data-fallback-build="125"
+              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.24/GT4Dash_0.2.24_b125.apk"
+              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.24/GT4Dash_0.2.24_b125.apk"
             >Descargar APK más reciente</a>
-            <p class="cta-version" data-apk-version>Versión: 0.2.18</p>
+            <p class="cta-version" data-apk-version>Versión: 0.2.24</p>
           </div>
         </div>
         <p class="note">
@@ -75,7 +76,9 @@
               <div class="model-group model-group-pending">
                 <span class="model-group-label">Aún no probados en esta app</span>
                 <div class="model-chips">
+                  <span class="model-chip">GT4</span>
                   <span class="model-chip">GT1 Dual</span>
+                  <span class="model-chip">D2 Pro</span>
                   <span class="model-chip">S8-US</span>
                   <span class="model-chip">D2 / D2+</span>
                   <span class="model-chip">S-Nova</span>
@@ -208,7 +211,7 @@
             <ul>
               <li>En el GT4 Dual, recuperación y bajada siguen bloqueadas</li>
               <li>En otros Club, la liberación depende de la regeneración real</li>
-              <li>El asistente de subida sigue disponible</li>
+              <li>El asistente de subida sigue disponible en modelos de dos motores; en el modelo de un motor no está disponible</li>
               <li>En las bajadas, usa siempre el freno mecánico</li>
             </ul>
           </div>
@@ -256,7 +259,10 @@
             <p>Los comandos del día a día quedan a un toque, sin menús profundos.</p>
             <ul>
               <li>Faro (la luz ambiente sigue cuando el modelo la tenga)</li>
-              <li>Motor simple / dual y crucero</li>
+              <li>Motor simple / dual en modelos de dos motores y crucero</li>
+              <li>En el modelo de un motor, la tarjeta MOTOR muestra la corriente; el cambio de motor y la subida quedan indisponibles</li>
+              <li>En un modelo sin recuento, la interfaz empieza en un motor y libera el motor dual cuando el segundo motor permanece activo</li>
+              <li>Un nombre de emparejamiento largo se desplaza arriba, sin tapar los indicadores</li>
               <li>Marcha y limitador de velocidad</li>
               <li>Bloqueo con PIN guardado en el dispositivo y <strong>recuperación de PIN</strong></li>
             </ul>
@@ -331,7 +337,8 @@
         <div class="panel">
           <h3>Controles y Avanzado</h3>
           <ul class="plain">
-            <li>Faro y luz ambiente · motor simple/dual · crucero</li>
+            <li>Faro y luz ambiente · motor simple/dual en modelos de dos motores · crucero</li>
+            <li>En el modelo de un motor la tarjeta MOTOR muestra la corriente</li>
             <li>Marcha y limitador (también en movimiento)</li>
             <li>Bloqueo con PIN y recuperación de PIN</li>
             <li>Recuperación de energía: visible; activación según el modelo</li>
@@ -341,7 +348,7 @@
         <div class="panel">
           <h3>Automatizaciones</h3>
           <ul class="plain">
-            <li>Asistente de subida (motor dual)</li>
+            <li>Asistente de subida (motor dual; no disponible en el modelo de un motor)</li>
             <li>Asistente de bajada: visible; activación según el modelo</li>
             <li>Faro automático por horario</li>
             <li>Pantalla siempre activa y brillo por velocidad</li>
@@ -416,7 +423,7 @@
           En modelos aún no validados en uso real, la app puede enviar automáticamente
           (con red) datos técnicos anónimos para mejorar el soporte: nombre BLE, perfil,
           versiones de firmware, idioma y país del sistema (códigos, sin GPS), evidencias
-          como regeneración o freno, una muestra mínima de telemetría y, si hay, el conteo
+          como regeneración, freno o reconocimiento del segundo motor, una muestra mínima de telemetría y, si hay, el conteo
           de tipos de trama aún no catalogados. No incluye cuenta, ubicación GPS, PIN ni
           trayecto. Los datos permanecen en el dispositivo hasta la transmisión. El aviso
           en la primera apertura lo describe antes de continuar.
@@ -454,7 +461,7 @@
       Fabricante del patinete: <a href="https://www.isinwheel.com/">iSinwheel</a>
     </p>
   </main>
-  <script src="version.js?v=20261218r" defer></script>
+  <script src="version.js?v=20261219" defer></script>
   <script src="gallery.js?v=20261219a" defer></script>
 </body>
 </html>

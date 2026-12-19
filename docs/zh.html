@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash - iSinwheel Club 安卓仪表盘</title>
-  <meta name="description" content="适用于已收录的 iSinwheel Club 滑板车（GT4 Dual、GT1 Dual、S8-US、D2、S-Nova 等）的非官方安卓仪表盘：实时遥测、自动化、GPS 行程、PIN 锁与免费 APK 下载。" />
+  <meta name="description" content="适用于已收录的 iSinwheel Club 滑板车（GT4 Dual、GT4、GT1 Dual、D2 Pro、S8-US、D2、S-Nova 等）的非官方安卓仪表盘：实时遥测、自动化、GPS 行程、PIN 锁与免费 APK 下载。" />
   <link rel="stylesheet" href="site.css?v=20261219g" />
 </head>
 <body>
@@ -30,8 +30,8 @@
       <div class="hero-main">
         <p class="lead">
           面向已收录的 <strong>iSinwheel Club</strong> 滑板车：
-          <strong>GT4 Dual</strong>、<strong>GT1 Dual</strong>、<strong>S8-US</strong>、
-          <strong>D2 / D2+</strong>、<strong>S-Nova</strong> 及其他带 BLE
+          <strong>GT4 Dual</strong>、<strong>GT4</strong>、<strong>GT1 Dual</strong>、<strong>D2 Pro</strong>、
+          <strong>S8-US</strong>、<strong>D2 / D2+</strong>、<strong>S-Nova</strong> 及其他带 BLE
           <strong>wheel</strong> 广播的型号的<strong>非官方 / 独立</strong>安卓仪表盘。
           GT4 Dual 已实车验证；其余型号首次启动会有提示。
         </p>
@@ -40,12 +40,12 @@
             <a
               class="cta cta-primary cta-hero"
               data-apk-link
-              data-fallback-version="0.2.18"
-              data-fallback-build="119"
-              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.18/GT4Dash_0.2.18_b119.apk"
-              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.18/GT4Dash_0.2.18_b119.apk"
+              data-fallback-version="0.2.24"
+              data-fallback-build="125"
+              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.24/GT4Dash_0.2.24_b125.apk"
+              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.24/GT4Dash_0.2.24_b125.apk"
             >下载最新 APK</a>
-            <p class="cta-version" data-apk-version>版本：0.2.18</p>
+            <p class="cta-version" data-apk-version>版本：0.2.24</p>
           </div>
         </div>
         <p class="note">
@@ -75,7 +75,9 @@
               <div class="model-group model-group-pending">
                 <span class="model-group-label">尚未在本应用中测试</span>
                 <div class="model-chips">
+                  <span class="model-chip">GT4</span>
                   <span class="model-chip">GT1 Dual</span>
+                  <span class="model-chip">D2 Pro</span>
                   <span class="model-chip">S8-US</span>
                   <span class="model-chip">D2 / D2+</span>
                   <span class="model-chip">S-Nova</span>
@@ -205,7 +207,7 @@
             <ul>
               <li>GT4 Dual 上能量回收和下坡辅助仍锁定</li>
               <li>其他 Club 车型需检测到真实再生后才解锁</li>
-              <li>上坡辅助仍可使用</li>
+              <li>双电机型号的上坡辅助仍可使用；单电机型号不可用</li>
               <li>下坡时请始终使用机械刹车</li>
             </ul>
           </div>
@@ -253,7 +255,10 @@
             <p>日常指令一触即达，无需深入菜单。</p>
             <ul>
               <li>大灯（若型号具备环境灯则跟随）</li>
-              <li>单驱 / 双驱与巡航</li>
+              <li>双电机型号的单驱 / 双驱与巡航</li>
+              <li>单电机型号的 MOTOR 卡片显示电流；电机切换和上坡辅助不可用</li>
+              <li>无电机数量的型号先使用单电机界面，第二电机持续工作后解锁双电机</li>
+              <li>过长的配对名称在顶部滚动，不会挡住指示灯</li>
               <li>档位与限速</li>
               <li>设备保存的 PIN 锁与<strong>PIN 找回</strong></li>
             </ul>
@@ -328,7 +333,8 @@
         <div class="panel">
           <h3>控制与高级</h3>
           <ul class="plain">
-            <li>大灯与环境灯 · 单驱/双驱 · 巡航</li>
+            <li>大灯与环境灯 · 双电机型号的单驱/双驱 · 巡航</li>
+            <li>单电机型号的 MOTOR 卡片显示电流</li>
             <li>档位与限速（骑行中也可切换）</li>
             <li>PIN 锁与 PIN 找回</li>
             <li>能量回收：可见；是否可启用取决于型号</li>
@@ -338,7 +344,7 @@
         <div class="panel">
           <h3>自动化</h3>
           <ul class="plain">
-            <li>上坡辅助（双驱）</li>
+            <li>上坡辅助（双驱；单电机型号不可用）</li>
             <li>下坡辅助：可见；是否可启用取决于型号</li>
             <li>按时间自动大灯</li>
             <li>常亮屏幕与按速度调亮度</li>
@@ -409,7 +415,7 @@
       <div class="panel">
         <p>
           在尚未实车验证的型号上，应用可能在有网络时自动发送匿名技术数据以改进支持：
-          BLE 名称、配置文件、固件版本、系统语言与国家/地区代码（非 GPS）、再生或刹车等
+          BLE 名称、配置文件、固件版本、系统语言与国家/地区代码（非 GPS）、再生、刹车或第二电机识别等
           证据、最小遥测样本，以及（如有）尚未编入目录的帧类型计数。不包含账号、GPS 位置、
           PIN 或行程轨迹。数据会保留在本机直至成功发送。首次打开时的提示会在继续前说明这一点。
         </p>
@@ -446,7 +452,7 @@
       滑板车厂商：<a href="https://www.isinwheel.com/">iSinwheel</a>
     </p>
   </main>
-  <script src="version.js?v=20261218r" defer></script>
+  <script src="version.js?v=20261219" defer></script>
   <script src="gallery.js?v=20261219a" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash - Tableau de bord Android pour iSinwheel Club</title>
-  <meta name="description" content="Tableau de bord Android alternatif pour les trottinettes iSinwheel Club cartographiées (GT4 Dual, GT1 Dual, S8-US, D2, S-Nova et autres) : télémétrie en direct, automatisations, trajets GPS, verrou PIN et téléchargement gratuit de l'APK." />
+  <meta name="description" content="Tableau de bord Android alternatif pour les trottinettes iSinwheel Club cartographiées (GT4 Dual, GT4, GT1 Dual, D2 Pro, S8-US, D2, S-Nova et autres) : télémétrie en direct, automatisations, trajets GPS, verrou PIN et téléchargement gratuit de l'APK." />
   <link rel="stylesheet" href="site.css?v=20261219g" />
 </head>
 <body>
@@ -31,7 +31,8 @@
         <p class="lead">
           Tableau de bord Android <strong>alternatif / indépendant</strong> pour les
           trottinettes <strong>iSinwheel Club</strong> cartographiées :
-          <strong>GT4 Dual</strong>, <strong>GT1 Dual</strong>, <strong>S8-US</strong>,
+          <strong>GT4 Dual</strong>, <strong>GT4</strong>, <strong>GT1 Dual</strong>,
+          <strong>D2 Pro</strong>, <strong>S8-US</strong>,
           <strong>D2 / D2+</strong>, <strong>S-Nova</strong> et autres avec BLE
           <strong>wheel</strong>. Validation en usage réel sur GT4 Dual ; avertissement
           au premier lancement pour les autres.
@@ -41,12 +42,12 @@
             <a
               class="cta cta-primary cta-hero"
               data-apk-link
-              data-fallback-version="0.2.18"
-              data-fallback-build="119"
-              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.18/GT4Dash_0.2.18_b119.apk"
-              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.18/GT4Dash_0.2.18_b119.apk"
+              data-fallback-version="0.2.24"
+              data-fallback-build="125"
+              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.24/GT4Dash_0.2.24_b125.apk"
+              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.24/GT4Dash_0.2.24_b125.apk"
             >Télécharger l&apos;APK le plus récent</a>
-            <p class="cta-version" data-apk-version>Version : 0.2.18</p>
+            <p class="cta-version" data-apk-version>Version : 0.2.24</p>
           </div>
         </div>
         <p class="note">
@@ -76,7 +77,9 @@
               <div class="model-group model-group-pending">
                 <span class="model-group-label">Pas encore testés dans cette app</span>
                 <div class="model-chips">
+                  <span class="model-chip">GT4</span>
                   <span class="model-chip">GT1 Dual</span>
+                  <span class="model-chip">D2 Pro</span>
                   <span class="model-chip">S8-US</span>
                   <span class="model-chip">D2 / D2+</span>
                   <span class="model-chip">S-Nova</span>
@@ -209,7 +212,7 @@
             <ul>
               <li>Sur GT4 Dual, récupération et descente restent verrouillées</li>
               <li>Sur les autres Club, le déblocage dépend de la régénération réelle</li>
-              <li>L&apos;aide à la montée reste disponible</li>
+              <li>L&apos;aide à la montée reste disponible sur les modèles à deux moteurs ; indisponible sur le modèle à un moteur</li>
               <li>En descente, utilisez toujours le frein mécanique</li>
             </ul>
           </div>
@@ -257,7 +260,10 @@
             <p>Les commandes du quotidien restent à un toucher, sans menus profonds.</p>
             <ul>
               <li>Phare (la lumière ambiante suit quand le modèle l&apos;a)</li>
-              <li>Moteur simple / dual et régulateur</li>
+              <li>Moteur simple / dual sur les modèles à deux moteurs et régulateur</li>
+              <li>Sur le modèle à un moteur, la carte MOTOR affiche le courant ; le changement de moteur et la montée restent indisponibles</li>
+              <li>Sur un modèle sans décompte, l&apos;interface commence à un moteur et débloque le moteur dual quand le second moteur reste actif</li>
+              <li>Un nom d&apos;appairage long défile en haut, sans recouvrir les indicateurs</li>
               <li>Rapport et limiteur de vitesse</li>
               <li>Verrouillage PIN enregistré sur l&apos;appareil et <strong>récupération de PIN</strong></li>
             </ul>
@@ -332,7 +338,8 @@
         <div class="panel">
           <h3>Commandes et Avancé</h3>
           <ul class="plain">
-            <li>Phare et lumière ambiante · moteur simple/dual · régulateur</li>
+            <li>Phare et lumière ambiante · moteur simple/dual sur les modèles à deux moteurs · régulateur</li>
+            <li>Sur le modèle à un moteur, la carte MOTOR affiche le courant</li>
             <li>Rapport et limiteur (aussi en mouvement)</li>
             <li>Verrou PIN et récupération de PIN</li>
             <li>Récupération d&apos;énergie : visible ; activation selon le modèle</li>
@@ -342,7 +349,7 @@
         <div class="panel">
           <h3>Automatisations</h3>
           <ul class="plain">
-            <li>Aide à la montée (moteur dual)</li>
+            <li>Aide à la montée (moteur dual ; indisponible sur le modèle à un moteur)</li>
             <li>Aide à la descente : visible ; activation selon le modèle</li>
             <li>Phare automatique selon l&apos;horaire</li>
             <li>Écran toujours allumé et luminosité selon la vitesse</li>
@@ -417,7 +424,7 @@
           Sur les modèles pas encore validés en usage réel, l&apos;app peut envoyer
           automatiquement (avec réseau) des données techniques anonymes pour améliorer le
           support : nom BLE, profil, versions firmware, langue et pays système (codes, sans
-          GPS), preuves comme régénération ou frein, un échantillon minimal de télémétrie et,
+          GPS), preuves comme régénération, frein ou reconnaissance du second moteur, un échantillon minimal de télémétrie et,
           le cas échéant, le décompte des types de trames pas encore catalogués. Pas de
           compte, localisation GPS, PIN ni trajet. Les données restent sur l&apos;appareil
           jusqu&apos;à la transmission. L&apos;avis au premier lancement le décrit avant de
@@ -456,7 +463,7 @@
       Fabricant de la trottinette : <a href="https://www.isinwheel.com/">iSinwheel</a>
     </p>
   </main>
-  <script src="version.js?v=20261218r" defer></script>
+  <script src="version.js?v=20261219" defer></script>
   <script src="gallery.js?v=20261219a" defer></script>
 </body>
 </html>

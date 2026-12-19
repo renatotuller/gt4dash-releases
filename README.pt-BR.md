@@ -4,7 +4,7 @@
 
 Site com detecção automática: https://renatotuller.github.io/gt4dash-releases/
 
-**Painel Android alternativo** para patinetes **iSinwheel Club** mapeados (**GT4 Dual**, **GT1 Dual**, **S8-US**, **D2 / D2+**, **S-Nova** e outros). Validação em uso real no **GT4 Dual**; demais com aviso.
+**Painel Android alternativo** para patinetes **iSinwheel Club** mapeados (**GT4 Dual**, **GT4**, **GT1 Dual**, **D2 Pro**, **S8-US**, **D2 / D2+**, **S-Nova** e outros). Validação em uso real no **GT4 Dual**; demais com aviso.
 
 > Este repositório contém **apenas instaladores (APK)** e documentação de uso.  
 > **Não** inclui o código-fonte do aplicativo.
@@ -12,9 +12,9 @@ Site com detecção automática: https://renatotuller.github.io/gt4dash-releases
 | | |
 |---|---|
 | **Fabricante do patinete** | [iSinwheel](https://www.isinwheel.com/) |
-| **Modelos mapeados** | **GT4 Dual**, **GT1 Dual**, **S8-US**, **D2 / D2+**, **S-Nova**, outros Club (BLE `wheel`) |
+| **Modelos mapeados** | **GT4 Dual**, **GT4**, **GT1 Dual**, **D2 Pro**, **S8-US**, **D2 / D2+**, **S-Nova**, outros Club (BLE `wheel`) |
 | **Testado / validado** | **GT4 Dual** (`GT4DUAL`) |
-| **Ainda não testados neste app** | **GT1 Dual**; **S8-US**; **D2 / D2+**; **S-Nova**; outros iSinwheel Club (BLE `wheel`) |
+| **Ainda não testados neste app** | **GT4**; **GT1 Dual**; **D2 Pro**; **S8-US**; **D2 / D2+**; **S-Nova**; outros iSinwheel Club (BLE `wheel`) |
 | **App oficial** | *isinwheel club* (`com.suwl.wheel`) |
 | **Este app** | **GT4 Dash** (`dev.gt4dash`) - aplicativo **alternativo / independente**, não afiliado ao fabricante |
 | **Plataforma** | Android 12+ (API 31+), retrato |
@@ -28,7 +28,7 @@ O GT4 Dash **não substitui** o app oficial para todas as funções de fábrica,
 
 Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Versão atual: **0.2.18** (build 119).
+Versão atual: **0.2.24** (build 125).
 
 ### Vídeos de divulgação
 
@@ -88,7 +88,7 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 
 - No **GT4 Dual**, os painéis de **recuperação de energia** e **assistente de descida** continuam visíveis na tela Avançado, com aviso, e **não podem ser ativados**
 - Em outros Club, esses painéis liberam depois que o app detecta potência negativa sustentada, e continuam desligados até você ativar
-- O **assistente de subida** continua disponível
+- O **assistente de subida** continua disponível nos modelos de dois motores; no modelo de um motor fica indisponível
 - O indicador ao vivo (setas no velocímetro e card **↻ REGENERANDO**) permanece no painel, caso o controlador reporte corrente negativa
 - No site, a seção **Regeneração e freio motor** mostra um vídeo curto de um passeio simulado com esse indicador no painel
 - Nas descidas, use sempre o **freio mecânico**
@@ -96,7 +96,10 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 ### Controles e tela Avançado
 
 - Farol (luz ambiente acompanha quando o modelo tiver)
-- Motor único / duplo (pode alternar **em movimento**)
+- Motor único / duplo nos modelos de dois motores (pode alternar **em movimento**)
+- No modelo de um motor, o card MOTOR mostra a corrente, e os controles de motor duplo ficam indisponíveis
+- Modelo sem contagem de motores começa na interface de um motor; os controles de motor duplo liberam quando o segundo motor permanece ativo
+- Nome de pareamento longo desliza no topo do painel, sem cobrir os indicadores
 - Cruzeiro
 - Trava com PIN (salvo no aparelho) e opção de recuperação de PIN
 - Marcha (pode trocar **em movimento**) e limitador de velocidade
@@ -108,7 +111,7 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 
 ### Automações
 
-- **Assistente de subida** - liga motor duplo em aclive lento
+- **Assistente de subida** - liga motor duplo em aclive lento; indisponível no modelo de um motor
 - **Assistente de descida** - visível com aviso; no GT4 Dual o freio motor não atua; noutros Club libera após potência negativa sustentada, sem ligar sozinho
 - **Farol automático** por horário
 - **Automação de tela** - tela sempre ativa + brilho por velocidade (com proteção da bateria do celular)
@@ -129,7 +132,7 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 
 ### Privacidade e melhoria de compatibilidade
 
-Nos modelos ainda não validados em uso real, o app pode enviar automaticamente (quando houver rede) dados técnicos anônimos: nome BLE, perfil, versões de firmware, idioma e país do sistema (códigos, sem GPS), evidências como regeneração ou freio, amostra mínima de telemetria e, se houver, contagem de tipos de quadro ainda não catalogados. No GT4 Dual, só a observação de potência negativa sustentada pode ir à planilha, sem liberar os painéis. Não inclui conta, localização GPS, PIN nem trajeto. Os dados ficam no aparelho até a transmissão. O aviso na primeira abertura descreve isso antes de continuar.
+Nos modelos ainda não validados em uso real, o app pode enviar automaticamente (quando houver rede) dados técnicos anônimos: nome BLE, perfil, versões de firmware, idioma e país do sistema (códigos, sem GPS), evidências como regeneração, freio ou reconhecimento do segundo motor, amostra mínima de telemetria e, se houver, contagem de tipos de quadro ainda não catalogados. No GT4 Dual, só a observação de potência negativa sustentada pode ir à planilha, sem liberar os painéis. Não inclui conta, localização GPS, PIN nem trajeto. Os dados ficam no aparelho até a transmissão. O aviso na primeira abertura descreve isso antes de continuar.
 
 ### Outras marcas
 

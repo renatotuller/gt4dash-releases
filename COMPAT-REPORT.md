@@ -11,7 +11,8 @@ Kill-switch remoto: `"compat_report_url": ""` ou `"off"`.
 ## Quando o app envia
 
 - Perfis **diferentes de** `gt4_dual` (inclui `club_generic` / nomes não catalogados).
-- Evidências: `regen_live`, `regen_unlock`, `energy_recovery_level`, `brake_on`, `fingerprint`, `unmapped_types`.
+- Evidências: `regen_live`, `regen_unlock`, `dual_motor_unlock`, `energy_recovery_level`, `brake_on`, `fingerprint`, `unmapped_types`.
+- `dual_motor_unlock`: modelo sem contagem de motores reportou modo duplo contínuo; aquele MAC passa a usar a interface de motor duplo.
 - No `gt4_dual`, só `regen_observed_dual` (potência negativa sustentada). Não libera recuperação nem descida.
 - `regen_live` exige potência ≤ −20 W, corrente negativa, velocidade > 3 km/h e patinete sem carga.
 - Fila local no aparelho até HTTP OK; dedupe por instalação + perfil + evidência.

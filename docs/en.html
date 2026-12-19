@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash - Android dashboard for iSinwheel Club</title>
-  <meta name="description" content="Unofficial Android dashboard for mapped iSinwheel Club scooters (GT4 Dual, GT1 Dual, S8-US, D2, S-Nova and others): live telemetry, automations, GPS rides, PIN lock, and free APK download." />
+  <meta name="description" content="Unofficial Android dashboard for mapped iSinwheel Club scooters (GT4 Dual, GT4, GT1 Dual, D2 Pro, S8-US, D2, S-Nova and others): live telemetry, automations, GPS rides, PIN lock, and free APK download." />
   <link rel="stylesheet" href="site.css?v=20261219g" />
 </head>
 <body>
@@ -31,7 +31,8 @@
         <p class="lead">
           <strong>Unofficial / independent</strong> Android dashboard for mapped
           <strong>iSinwheel Club</strong> scooters: <strong>GT4 Dual</strong>,
-          <strong>GT1 Dual</strong>, <strong>S8-US</strong>, <strong>D2 / D2+</strong>,
+          <strong>GT4</strong>, <strong>GT1 Dual</strong>, <strong>D2 Pro</strong>,
+          <strong>S8-US</strong>, <strong>D2 / D2+</strong>,
           <strong>S-Nova</strong> and others advertising BLE <strong>wheel</strong>.
           Real-world validation on GT4 Dual; first-run warning on the others.
         </p>
@@ -40,12 +41,12 @@
             <a
               class="cta cta-primary cta-hero"
               data-apk-link
-              data-fallback-version="0.2.18"
-              data-fallback-build="119"
-              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.18/GT4Dash_0.2.18_b119.apk"
-              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.18/GT4Dash_0.2.18_b119.apk"
+              data-fallback-version="0.2.24"
+              data-fallback-build="125"
+              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.24/GT4Dash_0.2.24_b125.apk"
+              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.24/GT4Dash_0.2.24_b125.apk"
             >Download latest APK</a>
-            <p class="cta-version" data-apk-version>Version: 0.2.18</p>
+            <p class="cta-version" data-apk-version>Version: 0.2.24</p>
           </div>
         </div>
         <p class="note">
@@ -75,7 +76,9 @@
               <div class="model-group model-group-pending">
                 <span class="model-group-label">Not yet tested in this app</span>
                 <div class="model-chips">
+                  <span class="model-chip">GT4</span>
                   <span class="model-chip">GT1 Dual</span>
+                  <span class="model-chip">D2 Pro</span>
                   <span class="model-chip">S8-US</span>
                   <span class="model-chip">D2 / D2+</span>
                   <span class="model-chip">S-Nova</span>
@@ -208,7 +211,7 @@
             <ul>
               <li>On GT4 Dual, recovery and descent stay locked</li>
               <li>On other Club models, unlock depends on real regeneration</li>
-              <li>Hill assist remains available</li>
+              <li>Hill assist remains available on two-motor models; on a one-motor model it stays unavailable</li>
               <li>On descents, always use the mechanical brake</li>
             </ul>
           </div>
@@ -256,7 +259,10 @@
             <p>Everyday commands stay one tap away - no deep menus while riding.</p>
             <ul>
               <li>Headlight (ambient light follows when the model has it)</li>
-              <li>Single / dual motor and cruise</li>
+              <li>Single / dual motor on two-motor models, and cruise</li>
+              <li>On a one-motor model, the MOTOR card shows current; motor switch and hill assist stay unavailable</li>
+              <li>On a model without a motor count, the interface starts on one motor and unlocks dual motor after the second motor stays active</li>
+              <li>A long pairing name scrolls at the top without covering the indicators</li>
               <li>Gear and speed limiter</li>
               <li>PIN lock saved on device plus <strong>PIN recovery</strong></li>
             </ul>
@@ -331,7 +337,8 @@
         <div class="panel">
           <h3>Controls and Advanced</h3>
           <ul class="plain">
-            <li>Headlight and ambient light · single/dual motor · cruise</li>
+            <li>Headlight and ambient light · single/dual motor on two-motor models · cruise</li>
+            <li>On a one-motor model the MOTOR card shows current</li>
             <li>Gear and limiter (also while riding)</li>
             <li>PIN lock and PIN recovery</li>
             <li>Energy recovery: visible; enablement depends on the model</li>
@@ -341,7 +348,7 @@
         <div class="panel">
           <h3>Automations</h3>
           <ul class="plain">
-            <li>Hill assist (dual motor)</li>
+            <li>Hill assist (dual motor; unavailable on a one-motor model)</li>
             <li>Descent assist: visible; enablement depends on the model</li>
             <li>Scheduled headlight</li>
             <li>Keep screen on and brightness by speed</li>
@@ -415,7 +422,7 @@
           On models not yet validated in real use, the app may automatically send
           (when online) anonymous technical data to improve support: BLE name, profile,
           firmware versions, system language and country (codes, no GPS), evidence such as
-          regen or brake, a minimal telemetry sample, and if present a count of frame types
+          regen, brake, or second-motor recognition, a minimal telemetry sample, and if present a count of frame types
           not yet catalogued. This does not include account, GPS location, PIN, or trip path.
           Data stays on the device until transmission. The first-launch notice describes
           this before you continue.
@@ -453,7 +460,7 @@
       Scooter manufacturer: <a href="https://www.isinwheel.com/">iSinwheel</a>
     </p>
   </main>
-  <script src="version.js?v=20261218r" defer></script>
+  <script src="version.js?v=20261219" defer></script>
   <script src="gallery.js?v=20261219a" defer></script>
 </body>
 </html>

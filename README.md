@@ -4,7 +4,7 @@
 
 Site with automatic language detection: https://renatotuller.github.io/gt4dash-releases/
 
-**Alternative Android dashboard** for mapped **iSinwheel Club** scooters (**GT4 Dual**, **GT1 Dual**, **S8-US**, **D2 / D2+**, **S-Nova** and others). Real-world validation on **GT4 Dual**; others with a warning.
+**Alternative Android dashboard** for mapped **iSinwheel Club** scooters (**GT4 Dual**, **GT4**, **GT1 Dual**, **D2 Pro**, **S8-US**, **D2 / D2+**, **S-Nova** and others). Real-world validation on **GT4 Dual**; others with a warning.
 
 > This repository hosts **APK installers only** and usage docs.  
 > It does **not** include the application source code.
@@ -12,9 +12,9 @@ Site with automatic language detection: https://renatotuller.github.io/gt4dash-r
 | | |
 |---|---|
 | **Scooter manufacturer** | [iSinwheel](https://www.isinwheel.com/) |
-| **Mapped models** | **GT4 Dual**, **GT1 Dual**, **S8-US**, **D2 / D2+**, **S-Nova**, other Club (BLE `wheel`) |
+| **Mapped models** | **GT4 Dual**, **GT4**, **GT1 Dual**, **D2 Pro**, **S8-US**, **D2 / D2+**, **S-Nova**, other Club (BLE `wheel`) |
 | **Tested / validated** | **GT4 Dual** (`GT4DUAL`) |
-| **Not yet tested in this app** | **GT1 Dual**; **S8-US**; **D2 / D2+**; **S-Nova**; other iSinwheel Club (BLE `wheel`) |
+| **Not yet tested in this app** | **GT4**; **GT1 Dual**; **D2 Pro**; **S8-US**; **D2 / D2+**; **S-Nova**; other iSinwheel Club (BLE `wheel`) |
 | **Official app** | *isinwheel club* (`com.suwl.wheel`) |
 | **This app** | **GT4 Dash** (`dev.gt4dash`) - **unofficial / independent** alternative, not affiliated with the manufacturer |
 | **Platform** | Android 12+ (API 31+), portrait |
@@ -28,7 +28,7 @@ GT4 Dash does **not** replace every factory feature of the official app, does **
 
 Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Current version: **0.2.18** (build 119).
+Current version: **0.2.24** (build 125).
 
 ### Promo videos
 
@@ -88,7 +88,7 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 
 - On **GT4 Dual**, **energy recovery** and **descent assist** stay visible on the Advanced screen, with a warning, and **cannot be enabled**
 - On other Club scooters, those panels unlock after the app detects sustained negative power, and stay off until you turn them on
-- **Hill assist** remains available
+- **Hill assist** remains available on two-motor models; on a one-motor model it stays unavailable
 - The live indicator (speedometer arrows and **↻ REGENERATING** card) stays on the dash in case the controller reports negative current
 - The site section **Regeneration and motor brake** shows a short video of a simulated ride with that indicator on the dashboard
 - On descents, always use the **mechanical brake**
@@ -96,7 +96,10 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 ### Controls and Advanced screen
 
 - Headlight (ambient light follows when the model has it)
-- Single / dual motor (can switch **while riding**)
+- Single / dual motor on two-motor models (can switch **while riding**)
+- On a one-motor model, the MOTOR card shows current, and dual-motor controls stay unavailable
+- A model without a motor count starts on the one-motor interface; dual-motor controls unlock after the second motor stays active
+- A long pairing name scrolls at the top of the dash without covering the indicators
 - Cruise control
 - Lock with PIN (saved on device) and PIN recovery option
 - Gear (can change **while riding**) and speed limiter
@@ -108,7 +111,7 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 
 ### Automations
 
-- **Hill assist** - enables dual motor on a slow climb
+- **Hill assist** - enables dual motor on a slow climb; unavailable on a one-motor model
 - **Descent assist** - visible with a warning; on GT4 Dual motor braking does not act; on other Club models it unlocks after sustained negative power and does not turn on by itself
 - **Scheduled headlight** by time of day
 - **Display automation** - keep screen on + brightness by speed (with phone battery guard)
@@ -129,7 +132,7 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 
 ### Privacy and compatibility improvement
 
-On models not yet validated in real use, the app may automatically send (when online) anonymous technical data: BLE name, profile, firmware versions, system language and country (codes, no GPS), evidence such as regen or brake, a minimal telemetry sample, and if present a count of frame types not yet catalogued. On GT4 Dual, only a sustained negative-power observation may go to the sheet, without unlocking the panels. This does not include account, GPS location, PIN, or trip path. Data stays on the device until transmission. The first-launch notice describes this before you continue.
+On models not yet validated in real use, the app may automatically send (when online) anonymous technical data: BLE name, profile, firmware versions, system language and country (codes, no GPS), evidence such as regen, brake, or second-motor recognition, a minimal telemetry sample, and if present a count of frame types not yet catalogued. On GT4 Dual, only a sustained negative-power observation may go to the sheet, without unlocking the panels. This does not include account, GPS location, PIN, or trip path. Data stays on the device until transmission. The first-launch notice describes this before you continue.
 
 ### Other models and brands
 
