@@ -11,7 +11,9 @@ Kill-switch remoto: `"compat_report_url": ""` ou `"off"`.
 ## Quando o app envia
 
 - Perfis **diferentes de** `gt4_dual` (inclui `club_generic` / nomes não catalogados).
-- Evidências: `regen_live`, `energy_recovery_level`, `brake_on`, `fingerprint`, `unmapped_types`.
+- Evidências: `regen_live`, `regen_unlock`, `energy_recovery_level`, `brake_on`, `fingerprint`, `unmapped_types`.
+- No `gt4_dual`, só `regen_observed_dual` (potência negativa sustentada). Não libera recuperação nem descida.
+- `regen_live` exige potência ≤ −20 W, corrente negativa, velocidade > 3 km/h e patinete sem carga.
 - Fila local no aparelho até HTTP OK; dedupe por instalação + perfil + evidência.
 
 ## Payload (JSON POST)

@@ -40,12 +40,12 @@
             <a
               class="cta cta-primary cta-hero"
               data-apk-link
-              data-fallback-version="0.2.3"
-              data-fallback-build="101"
-              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.3/GT4Dash_0.2.3_b104.apk"
-              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.3/GT4Dash_0.2.3_b104.apk"
+              data-fallback-version="0.2.16"
+              data-fallback-build="117"
+              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.16/GT4Dash_0.2.16_b117.apk"
+              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.16/GT4Dash_0.2.16_b117.apk"
             >Download latest APK</a>
-            <p class="cta-version" data-apk-version>Version: 0.2.3</p>
+            <p class="cta-version" data-apk-version>Version: 0.2.16</p>
           </div>
         </div>
         <p class="note">
@@ -201,13 +201,13 @@
             <h3>Regeneration and motor brake</h3>
             <p>
               In real rides (validated model: GT4 Dual), the controller did not apply energy
-              recovery or motor braking. The dash still shows the live indicator, and on Advanced
-              those controls stay visible for reference only, with a warning, until each model
-              is proven.
+              recovery or motor braking. On that model those controls stay visible for reference
+              only. On other Club scooters the app unlocks the panels after detecting sustained
+              negative power, without turning the features on by itself.
             </p>
             <ul>
-              <li>Energy recovery visible, cannot be enabled on this model</li>
-              <li>Descent assist visible, cannot be enabled on this model</li>
+              <li>On GT4 Dual, recovery and descent stay locked</li>
+              <li>On other Club models, unlock depends on real regeneration</li>
               <li>Hill assist remains available</li>
               <li>On descents, always use the mechanical brake</li>
             </ul>
@@ -428,7 +428,7 @@
       <div class="panel">
         <ul class="plain">
           <li>Does not modify controller firmware</li>
-          <li>Does not guarantee energy recovery or motor braking on every model (on GT4 Dual those features do not act)</li>
+          <li>Does not guarantee energy recovery or motor braking on every model (on GT4 Dual those features do not act; on other Club models they unlock only after real regeneration)</li>
           <li>Does not remove the factory limiter or bypass controller protections</li>
           <li>Does not replace iSinwheel maintenance or support</li>
           <li>Is not the official *isinwheel club* app</li>

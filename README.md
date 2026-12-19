@@ -84,7 +84,8 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 
 In real rides (validated model: **GT4 Dual**), the controller did not apply configurable energy recovery or motor braking. Because of that:
 
-- **Energy recovery** and **descent assist** stay visible on the Advanced screen, with a warning, and **cannot be enabled**
+- On **GT4 Dual**, **energy recovery** and **descent assist** stay visible on the Advanced screen, with a warning, and **cannot be enabled**
+- On other Club scooters, those panels unlock after the app detects sustained negative power, and stay off until you turn them on
 - **Hill assist** remains available
 - The live indicator (speedometer arrows and **↻ REGENERATING** card) stays on the dash in case the controller reports negative current
 - On descents, always use the **mechanical brake**
@@ -96,16 +97,16 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 - Cruise control
 - Lock with PIN (saved on device) and PIN recovery option
 - Gear (can change **while riding**) and speed limiter
-- **Energy recovery**: panel visible, cannot be enabled on this model
+- **Energy recovery**: panel visible; locked on GT4 Dual; on other Club models it unlocks after real regeneration
 - **Zero start**, stopped only
 - **Distance smart lock**: locks when the phone moves away, stopped only
 - **Hill assist**, scheduled headlight, display automation, and speed limit
-- **Descent assist**: panel visible, cannot be enabled on this model
+- **Descent assist**: panel visible; locked on GT4 Dual; on other Club models it unlocks after real regeneration
 
 ### Automations
 
 - **Hill assist** - enables dual motor on a slow climb
-- **Descent assist** - visible with a warning; enablement depends on the model (on GT4 Dual motor braking does not act)
+- **Descent assist** - visible with a warning; on GT4 Dual motor braking does not act; on other Club models it unlocks after sustained negative power and does not turn on by itself
 - **Scheduled headlight** by time of day
 - **Display automation** - keep screen on + brightness by speed (with phone battery guard)
 - **Focus mode** - highlights speedometers and battery
@@ -125,7 +126,7 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 
 ### Privacy and compatibility improvement
 
-On models not yet validated in real use, the app may automatically send (when online) anonymous technical data: BLE name, profile, firmware versions, system language and country (codes, no GPS), evidence such as regen or brake, a minimal telemetry sample, and if present a count of frame types not yet catalogued. This does not include account, GPS location, PIN, or trip path. Data stays on the device until transmission. The first-launch notice describes this before you continue.
+On models not yet validated in real use, the app may automatically send (when online) anonymous technical data: BLE name, profile, firmware versions, system language and country (codes, no GPS), evidence such as regen or brake, a minimal telemetry sample, and if present a count of frame types not yet catalogued. On GT4 Dual, only a sustained negative-power observation may go to the sheet, without unlocking the panels. This does not include account, GPS location, PIN, or trip path. Data stays on the device until transmission. The first-launch notice describes this before you continue.
 
 ### Other models and brands
 
@@ -134,7 +135,7 @@ The **iSinwheel Club** models listed above already connect in the app. Only **GT
 ### What this app does **not** do
 
 - Does not modify controller firmware
-- Does not guarantee energy recovery or motor braking on every model (on GT4 Dual those features do not act; panels are informational)
+- Does not guarantee energy recovery or motor braking on every model (on GT4 Dual those features do not act; on other Club models they unlock only after real regeneration)
 - Does not replace iSinwheel maintenance or support
 - Is not the official *isinwheel club* app
 

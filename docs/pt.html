@@ -40,12 +40,12 @@
             <a
               class="cta cta-primary cta-hero"
               data-apk-link
-              data-fallback-version="0.2.3"
-              data-fallback-build="101"
-              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.3/GT4Dash_0.2.3_b104.apk"
-              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.3/GT4Dash_0.2.3_b104.apk"
+              data-fallback-version="0.2.16"
+              data-fallback-build="117"
+              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.16/GT4Dash_0.2.16_b117.apk"
+              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.16/GT4Dash_0.2.16_b117.apk"
             >Baixar APK mais recente</a>
-            <p class="cta-version" data-apk-version>Versão: 0.2.3</p>
+            <p class="cta-version" data-apk-version>Versão: 0.2.16</p>
           </div>
         </div>
         <p class="note">
@@ -201,13 +201,13 @@
             <h3>Regeneração e freio motor</h3>
             <p>
               Nos testes reais (modelo validado: GT4 Dual), o controlador não aplicou
-              recuperação de energia nem freio motor. O painel continua mostrando o indicador
-              ao vivo, e em Avançado os controles ficam visíveis só para consulta, com aviso,
-              até haver prova em cada modelo.
+              recuperação de energia nem freio motor. Nesses casos os controles ficam
+              visíveis só para consulta. Em outros Club, o app libera os painéis depois
+              de detectar potência negativa sustentada, sem ligar os recursos sozinho.
             </p>
             <ul>
-              <li>Recuperação de energia visível, sem ativação neste modelo</li>
-              <li>Assistente de descida visível, sem ativação neste modelo</li>
+              <li>No GT4 Dual, recuperação e descida continuam bloqueadas</li>
+              <li>Em outros Club, a liberação depende da regeneração real</li>
               <li>Assistente de subida continua disponível</li>
               <li>Nas descidas, use sempre o freio mecânico</li>
             </ul>
@@ -429,7 +429,7 @@
       <div class="panel">
         <ul class="plain">
           <li>Não altera o firmware do controlador</li>
-          <li>Não garante recuperação de energia nem freio motor em todos os modelos (no GT4 Dual esses recursos não atuam)</li>
+          <li>Não garante recuperação de energia nem freio motor em todos os modelos (no GT4 Dual esses recursos não atuam; noutros Club só liberam após regeneração real)</li>
           <li>Não remove o limitador de fábrica nem burla proteções do controlador</li>
           <li>Não substitui manutenção ou assistência da iSinwheel</li>
           <li>Não é o aplicativo oficial *isinwheel club*</li>

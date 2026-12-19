@@ -84,7 +84,8 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 
 Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou recuperação de energia configurável nem freio motor. Por isso:
 
-- Os painéis de **recuperação de energia** e **assistente de descida** continuam visíveis na tela Avançado, com aviso, e **não podem ser ativados**
+- No **GT4 Dual**, os painéis de **recuperação de energia** e **assistente de descida** continuam visíveis na tela Avançado, com aviso, e **não podem ser ativados**
+- Em outros Club, esses painéis liberam depois que o app detecta potência negativa sustentada, e continuam desligados até você ativar
 - O **assistente de subida** continua disponível
 - O indicador ao vivo (setas no velocímetro e card **↻ REGENERANDO**) permanece no painel, caso o controlador reporte corrente negativa
 - Nas descidas, use sempre o **freio mecânico**
@@ -96,16 +97,16 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 - Cruzeiro
 - Trava com PIN (salvo no aparelho) e opção de recuperação de PIN
 - Marcha (pode trocar **em movimento**) e limitador de velocidade
-- **Recuperação de energia**: painel visível, sem ativação neste modelo
+- **Recuperação de energia**: painel visível; bloqueado no GT4 Dual; noutros Club libera após regeneração real
 - **Partida sem auxílio** (zero start), só parado
 - **Trava por distância** (bloqueio inteligente): o patinete trava ao afastar o telefone, só parado
 - Assistente de **subida**, farol por horário, automação de tela e velocidade máxima
-- Assistente de **descida**: painel visível, sem ativação neste modelo
+- Assistente de **descida**: painel visível; bloqueado no GT4 Dual; noutros Club libera após regeneração real
 
 ### Automações
 
 - **Assistente de subida** - liga motor duplo em aclive lento
-- **Assistente de descida** - visível com aviso; ativação conforme o modelo (no GT4 Dual o freio motor não atua)
+- **Assistente de descida** - visível com aviso; no GT4 Dual o freio motor não atua; noutros Club libera após potência negativa sustentada, sem ligar sozinho
 - **Farol automático** por horário
 - **Automação de tela** - tela sempre ativa + brilho por velocidade (com proteção da bateria do celular)
 - **Modo foco** - destaca velocímetros e bateria
@@ -125,7 +126,7 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 
 ### Privacidade e melhoria de compatibilidade
 
-Nos modelos ainda não validados em uso real, o app pode enviar automaticamente (quando houver rede) dados técnicos anônimos: nome BLE, perfil, versões de firmware, idioma e país do sistema (códigos, sem GPS), evidências como regeneração ou freio, amostra mínima de telemetria e, se houver, contagem de tipos de quadro ainda não catalogados. Não inclui conta, localização GPS, PIN nem trajeto. Os dados ficam no aparelho até a transmissão. O aviso na primeira abertura descreve isso antes de continuar.
+Nos modelos ainda não validados em uso real, o app pode enviar automaticamente (quando houver rede) dados técnicos anônimos: nome BLE, perfil, versões de firmware, idioma e país do sistema (códigos, sem GPS), evidências como regeneração ou freio, amostra mínima de telemetria e, se houver, contagem de tipos de quadro ainda não catalogados. No GT4 Dual, só a observação de potência negativa sustentada pode ir à planilha, sem liberar os painéis. Não inclui conta, localização GPS, PIN nem trajeto. Os dados ficam no aparelho até a transmissão. O aviso na primeira abertura descreve isso antes de continuar.
 
 ### Outras marcas
 
@@ -134,7 +135,7 @@ Os modelos **iSinwheel Club** da lista acima já entram no app. Só o **GT4 Dual
 ### O que este app **não** faz
 
 - Não modifica firmware do controlador
-- Não garante recuperação de energia nem freio motor em todos os modelos (no GT4 Dual esses recursos não atuam; painéis informativos)
+- Não garante recuperação de energia nem freio motor em todos os modelos (no GT4 Dual esses recursos não atuam; noutros Club só liberam após regeneração real)
 - Não substitui manutenção ou assistência técnica da iSinwheel
 - Não é o aplicativo oficial *isinwheel club*
 
