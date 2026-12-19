@@ -8,5 +8,6 @@
   "message_zh": "",
   "disabled_features": [],
   "apk_url_override": null,
-  "unmapped_password_sha256": "2c4e6419aa4c5973124c8022e1aedc87b8796b6620743c66787f4b91eca7eaed"
+  "unmapped_password_sha256": "2c4e6419aa4c5973124c8022e1aedc87b8796b6620743c66787f4b91eca7eaed",
+  "compat_report_url": "https://script.google.com/macros/s/AKfycby9UDIbiDTvGDMSoZudU0zxvNkX_-v8qblgxU26pytyj-yclKJHcsyc2D3JLpGDFWMdzw/exec"
 }
