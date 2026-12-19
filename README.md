@@ -28,6 +28,8 @@ GT4 Dash does **not** replace every factory feature of the official app, does **
 
 Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
+Current version: **0.2.18** (build 119).
+
 ### Promo videos
 
 - **Portuguese (Brazil):** [YouTube](https://www.youtube.com/watch?v=U1q97cLfSyc)
@@ -88,6 +90,7 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 - On other Club scooters, those panels unlock after the app detects sustained negative power, and stay off until you turn them on
 - **Hill assist** remains available
 - The live indicator (speedometer arrows and **↻ REGENERATING** card) stays on the dash in case the controller reports negative current
+- The site section **Regeneration and motor brake** shows a short video of a simulated ride with that indicator on the dashboard
 - On descents, always use the **mechanical brake**
 
 ### Controls and Advanced screen

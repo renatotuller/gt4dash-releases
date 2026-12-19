@@ -25,7 +25,7 @@ html, body {
   -webkit-text-size-adjust: 100%;
 }
 
-img { max-width: 100%; height: auto; display: block; }
+img, video { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--cyan); text-decoration: none; }
 a:hover { text-decoration: underline; color: #7ae8f8; }
@@ -821,9 +821,13 @@ ul.plain li strong { color: var(--text); }
 .feature.reverse .feature-shot { order: 2; }
 .feature.reverse .feature-copy { order: 1; }
 
-.feature-shot img {
+.feature-shot img,
+.feature-shot video {
   width: 100%;
   max-width: 200px;
+  height: auto;
+  aspect-ratio: 1440 / 3088;
+  object-fit: contain;
   margin: 0 auto;
   border-radius: 14px;
   border: 1px solid var(--line);
@@ -883,7 +887,8 @@ noscript .fallback {
     order: initial;
   }
 
-  .feature-shot img {
+  .feature-shot img,
+  .feature-shot video {
     max-width: 220px;
   }
 

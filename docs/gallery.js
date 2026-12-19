@@ -85,3 +85,11 @@
   go(0);
   start();
 })();
+
+(function () {
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll("video[autoplay]").forEach(function (video) {
+    video.removeAttribute("autoplay");
+    video.pause();
+  });
+})();

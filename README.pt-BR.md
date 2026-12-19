@@ -28,6 +28,8 @@ O GT4 Dash **não substitui** o app oficial para todas as funções de fábrica,
 
 Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
+Versão atual: **0.2.18** (build 119).
+
 ### Vídeos de divulgação
 
 - **Português (Brasil):** [YouTube](https://www.youtube.com/watch?v=U1q97cLfSyc)
@@ -88,6 +90,7 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 - Em outros Club, esses painéis liberam depois que o app detecta potência negativa sustentada, e continuam desligados até você ativar
 - O **assistente de subida** continua disponível
 - O indicador ao vivo (setas no velocímetro e card **↻ REGENERANDO**) permanece no painel, caso o controlador reporte corrente negativa
+- No site, a seção **Regeneração e freio motor** mostra um vídeo curto de um passeio simulado com esse indicador no painel
 - Nas descidas, use sempre o **freio mecânico**
 
 ### Controles e tela Avançado
