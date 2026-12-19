@@ -125,7 +125,7 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 
 ### Privacidade e melhoria de compatibilidade
 
-Nos modelos ainda não validados em uso real, o app pode enviar automaticamente (quando houver rede) dados técnicos anônimos: nome BLE, perfil, versões de firmware, evidências como regeneração ou freio, amostra mínima de telemetria e, se houver, contagem de tipos de quadro ainda não catalogados. Não inclui conta, localização, PIN nem trajeto. Os dados ficam no aparelho até a transmissão. O aviso na primeira abertura descreve isso antes de continuar.
+Nos modelos ainda não validados em uso real, o app pode enviar automaticamente (quando houver rede) dados técnicos anônimos: nome BLE, perfil, versões de firmware, idioma e país do sistema (códigos, sem GPS), evidências como regeneração ou freio, amostra mínima de telemetria e, se houver, contagem de tipos de quadro ainda não catalogados. Não inclui conta, localização GPS, PIN nem trajeto. Os dados ficam no aparelho até a transmissão. O aviso na primeira abertura descreve isso antes de continuar.
 
 ### Outras marcas
 

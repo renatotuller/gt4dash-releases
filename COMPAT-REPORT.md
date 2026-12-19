@@ -25,5 +25,11 @@ Kill-switch remoto: `"compat_report_url": ""` ou `"off"`.
 | `sample` | telemetria mínima (strings) |
 | `unmappedTypes` | opcional, contagens `0xNN` |
 | `installId` | UUID anônimo persistente |
+| `language` | tag BCP-47 do locale (ex.: `pt-BR`) |
+| `country` | país ISO do locale (ex.: `BR`; pode ficar vazio) |
 
 Não envia: conta, GPS, PIN, trajeto, MAC em claro.
+
+## Script (Apps Script)
+
+Fonte de manutenção: [`compat-report.gs`](compat-report.gs). Após editar: colar no projeto Apps Script e **Nova implantação** (ou nova versão da implantação Web app).

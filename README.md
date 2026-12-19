@@ -125,7 +125,7 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 
 ### Privacy and compatibility improvement
 
-On models not yet validated in real use, the app may automatically send (when online) anonymous technical data: BLE name, profile, firmware versions, evidence such as regen or brake, a minimal telemetry sample, and if present a count of frame types not yet catalogued. This does not include account, location, PIN, or trip path. Data stays on the device until transmission. The first-launch notice describes this before you continue.
+On models not yet validated in real use, the app may automatically send (when online) anonymous technical data: BLE name, profile, firmware versions, system language and country (codes, no GPS), evidence such as regen or brake, a minimal telemetry sample, and if present a count of frame types not yet catalogued. This does not include account, GPS location, PIN, or trip path. Data stays on the device until transmission. The first-launch notice describes this before you continue.
 
 ### Other models and brands
 
