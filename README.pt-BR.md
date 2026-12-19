@@ -12,7 +12,7 @@ Site com detecção automática: https://renatotuller.github.io/gt4dash-releases
 | | |
 |---|---|
 | **Fabricante do patinete** | [iSinwheel](https://www.isinwheel.com/) |
-| **Modelos suportados** | **GT4 Dual** (`GT4DUAL`); **GT1 Dual**\*; **S8-US**\*; **D2 / D2+**\*; **S-Nova**\*; outros Club com anúncio BLE `wheel`\* |
+| **Modelos suportados** | **GT4 Dual** (`GT4DUAL`); **GT1 Dual**\*; **S8-US**\*; **D2 / D2+**\*; **S-Nova**\*; outros iSinwheel Club com anúncio BLE `wheel`\* |
 | **Nota** | \* ainda não testados neste app |
 | **App oficial** | *isinwheel club* (`com.suwl.wheel`) |
 | **Este app** | **GT4 Dash** (`dev.gt4dash`) - aplicativo **alternativo / independente**, não afiliado ao fabricante |

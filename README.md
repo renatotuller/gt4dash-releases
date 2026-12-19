@@ -12,7 +12,7 @@ Site with automatic language detection: https://renatotuller.github.io/gt4dash-r
 | | |
 |---|---|
 | **Scooter manufacturer** | [iSinwheel](https://www.isinwheel.com/) |
-| **Supported models** | **GT4 Dual** (`GT4DUAL`); **GT1 Dual**\*; **S8-US**\*; **D2 / D2+**\*; **S-Nova**\*; other Club scooters advertising BLE `wheel`\* |
+| **Supported models** | **GT4 Dual** (`GT4DUAL`); **GT1 Dual**\*; **S8-US**\*; **D2 / D2+**\*; **S-Nova**\*; other iSinwheel Club scooters advertising BLE `wheel`\* |
 | **Note** | \* not yet tested in this app |
 | **Official app** | *isinwheel club* (`com.suwl.wheel`) |
 | **This app** | **GT4 Dash** (`dev.gt4dash`) - **unofficial / independent** alternative, not affiliated with the manufacturer |
