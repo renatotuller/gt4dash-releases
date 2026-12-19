@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash - Tableau de bord Android pour iSinwheel Club</title>
   <meta name="description" content="Tableau de bord Android alternatif pour les trottinettes iSinwheel Club (GT4 Dual validée) : télémétrie en direct, automatisations, trajets GPS, verrou PIN et téléchargement gratuit de l'APK." />
-  <link rel="stylesheet" href="style.css?v=20261218w" />
+  <link rel="stylesheet" href="style.css?v=20261218x" />
 </head>
 <body>
   <main class="wrap">
@@ -58,19 +58,30 @@
       <h2>Compatible avec la famille Club</h2>
       <p class="section-lead">
         Conçu pour les trottinettes iSinwheel Club (même Bluetooth que l&apos;app officielle).
-        La <strong>GT4 Dual</strong> est validée en usage réel ; les modèles marqués d&apos;un * ne sont pas encore testés dans cette app.
+        Ci-dessous : ce qui est validé en usage réel et ce qui n&apos;est pas encore testé dans cette app.
       </p>
       <div class="panel">
         <dl class="compat">
           <dt>Trottinettes</dt>
           <dd>
-            <strong>GT4 Dual</strong> (<strong>GT4DUAL</strong>) ;
-            <strong>GT1 Dual</strong>* ;
-            <strong>S8-US</strong>* ;
-            <strong>D2 / D2+</strong>* ;
-            <strong>S-Nova</strong>* ;
-            autres iSinwheel Club avec publicité BLE <strong>wheel</strong>*
-            <br /><small>* pas encore testés dans cette app</small>
+            <div class="model-groups">
+              <div class="model-group model-group-ok">
+                <span class="model-group-label">Testé / validé</span>
+                <div class="model-chips">
+                  <span class="model-chip model-chip-ok">GT4 Dual (GT4DUAL)</span>
+                </div>
+              </div>
+              <div class="model-group model-group-pending">
+                <span class="model-group-label">Pas encore testés dans cette app</span>
+                <div class="model-chips">
+                  <span class="model-chip">GT1 Dual</span>
+                  <span class="model-chip">S8-US</span>
+                  <span class="model-chip">D2 / D2+</span>
+                  <span class="model-chip">S-Nova</span>
+                  <span class="model-chip model-chip-soft">autres iSinwheel Club (BLE wheel)</span>
+                </div>
+              </div>
+            </div>
           </dd>
           <dt>Téléphone</dt>
           <dd>Android 12 ou plus, usage en portrait</dd>
@@ -383,7 +394,7 @@
       <div class="panel">
         <p>
           La famille <strong>iSinwheel Club</strong> figure déjà dans la liste de compatibilité
-          (seule la <strong>GT4 Dual</strong> est validée en usage réel ; les modèles marqués d&apos;un * pas encore).
+          (seule la <strong>GT4 Dual</strong> est validée en usage réel ; les autres pas encore).
           L&apos;intention est, à l&apos;avenir, de couvrir aussi <strong>d&apos;autres marques</strong> :
           chaque trottinette parle Bluetooth à sa façon, il faut donc
           <strong>cartographier le fonctionnement</strong> (commandes, télémétrie et comportement)

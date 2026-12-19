@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash - iSinwheel Club 安卓仪表盘</title>
   <meta name="description" content="适用于 iSinwheel Club 系列滑板车的非官方安卓仪表盘（GT4 Dual 已验证）：实时遥测、自动化、GPS 行程、PIN 锁与免费 APK 下载。" />
-  <link rel="stylesheet" href="style.css?v=20261218w" />
+  <link rel="stylesheet" href="style.css?v=20261218x" />
 </head>
 <body>
   <main class="wrap">
@@ -57,19 +57,30 @@
       <h2>适配 Club 系列</h2>
       <p class="section-lead">
         面向 iSinwheel Club 系列滑板车（与官方应用相同的蓝牙）。
-        <strong>GT4 Dual</strong> 已在实车验证；标有 * 的型号尚未在本应用中测试。
+        下方区分：已在实车验证的型号，以及尚未在本应用中测试的型号。
       </p>
       <div class="panel">
         <dl class="compat">
           <dt>滑板车</dt>
           <dd>
-            <strong>GT4 Dual</strong>（<strong>GT4DUAL</strong>）；
-            <strong>GT1 Dual</strong>*；
-            <strong>S8-US</strong>*；
-            <strong>D2 / D2+</strong>*；
-            <strong>S-Nova</strong>*；
-            其他带 BLE <strong>wheel</strong> 广播的 iSinwheel Club*
-            <br /><small>* 尚未在本应用中测试</small>
+            <div class="model-groups">
+              <div class="model-group model-group-ok">
+                <span class="model-group-label">已测试 / 已验证</span>
+                <div class="model-chips">
+                  <span class="model-chip model-chip-ok">GT4 Dual (GT4DUAL)</span>
+                </div>
+              </div>
+              <div class="model-group model-group-pending">
+                <span class="model-group-label">尚未在本应用中测试</span>
+                <div class="model-chips">
+                  <span class="model-chip">GT1 Dual</span>
+                  <span class="model-chip">S8-US</span>
+                  <span class="model-chip">D2 / D2+</span>
+                  <span class="model-chip">S-Nova</span>
+                  <span class="model-chip model-chip-soft">其他 iSinwheel Club（BLE wheel）</span>
+                </div>
+              </div>
+            </div>
           </dd>
           <dt>手机</dt>
           <dd>Android 12 及以上，竖屏使用</dd>
@@ -380,7 +391,7 @@
       <div class="panel">
         <p>
           <strong>iSinwheel Club</strong> 系列已列入兼容列表
-          （仅 <strong>GT4 Dual</strong> 已实车验证；标 * 的尚未测试）。
+          （仅 <strong>GT4 Dual</strong> 已实车验证；其余尚未测试）。
           未来还希望支持<strong>其他品牌</strong>：
           每台滑板车的蓝牙方式不同，需要先<strong>摸清工作方式</strong>
           （指令、遥测与行为）再发布支持。

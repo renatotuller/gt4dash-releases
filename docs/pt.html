@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash - Painel Android para iSinwheel Club</title>
   <meta name="description" content="Painel Android alternativo para patinetes iSinwheel Club (GT4 Dual validado): telemetria ao vivo, automações, passeios com GPS, trava com PIN e download gratuito do APK." />
-  <link rel="stylesheet" href="style.css?v=20261218w" />
+  <link rel="stylesheet" href="style.css?v=20261218x" />
 </head>
 <body>
   <main class="wrap">
@@ -58,19 +58,30 @@
       <h2>Compatível com a família Club</h2>
       <p class="section-lead">
         Feito para patinetes iSinwheel Club (mesmo Bluetooth do app oficial).
-        O <strong>GT4 Dual</strong> foi validado em uso real; os demais marcados com * ainda não foram testados neste app.
+        Abaixo: o que já foi validado em uso real e o que ainda não foi testado neste app.
       </p>
       <div class="panel">
         <dl class="compat">
           <dt>Patinetes</dt>
           <dd>
-            <strong>GT4 Dual</strong> (<strong>GT4DUAL</strong>);
-            <strong>GT1 Dual</strong>*;
-            <strong>S8-US</strong>*;
-            <strong>D2 / D2+</strong>*;
-            <strong>S-Nova</strong>*;
-            outros iSinwheel Club com anúncio BLE <strong>wheel</strong>*
-            <br /><small>* ainda não testados neste app</small>
+            <div class="model-groups">
+              <div class="model-group model-group-ok">
+                <span class="model-group-label">Testado / validado</span>
+                <div class="model-chips">
+                  <span class="model-chip model-chip-ok">GT4 Dual (GT4DUAL)</span>
+                </div>
+              </div>
+              <div class="model-group model-group-pending">
+                <span class="model-group-label">Ainda não testados neste app</span>
+                <div class="model-chips">
+                  <span class="model-chip">GT1 Dual</span>
+                  <span class="model-chip">S8-US</span>
+                  <span class="model-chip">D2 / D2+</span>
+                  <span class="model-chip">S-Nova</span>
+                  <span class="model-chip model-chip-soft">outros iSinwheel Club (BLE wheel)</span>
+                </div>
+              </div>
+            </div>
           </dd>
           <dt>Celular</dt>
           <dd>Android 12 ou superior, uso em retrato</dd>
@@ -383,7 +394,7 @@
       <div class="panel">
         <p>
           A família <strong>iSinwheel Club</strong> já aparece na lista de compatibilidade
-          (só o <strong>GT4 Dual</strong> foi validado em uso real; os marcados com * ainda não).
+          (só o <strong>GT4 Dual</strong> foi validado em uso real; os demais ainda não).
           A intenção é, no futuro, atender também <strong>outras marcas</strong> - cada patinete
           fala Bluetooth de um jeito, então é preciso <strong>mapear o funcionamento</strong>
           (comandos, telemetria e comportamento) antes de liberar suporte.

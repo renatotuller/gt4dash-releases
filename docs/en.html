@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash - Android dashboard for iSinwheel Club</title>
   <meta name="description" content="Unofficial Android dashboard for iSinwheel Club scooters (GT4 Dual validated): live telemetry, automations, GPS rides, PIN lock, and free APK download." />
-  <link rel="stylesheet" href="style.css?v=20261218w" />
+  <link rel="stylesheet" href="style.css?v=20261218x" />
 </head>
 <body>
   <main class="wrap">
@@ -58,19 +58,30 @@
       <h2>Built for the Club family</h2>
       <p class="section-lead">
         Made for iSinwheel Club scooters (same Bluetooth as the official app).
-        <strong>GT4 Dual</strong> is validated in real use; models marked with * are not yet tested in this app.
+        Below: what is validated in real use and what is not yet tested in this app.
       </p>
       <div class="panel">
         <dl class="compat">
           <dt>Scooters</dt>
           <dd>
-            <strong>GT4 Dual</strong> (<strong>GT4DUAL</strong>);
-            <strong>GT1 Dual</strong>*;
-            <strong>S8-US</strong>*;
-            <strong>D2 / D2+</strong>*;
-            <strong>S-Nova</strong>*;
-            other iSinwheel Club scooters advertising BLE <strong>wheel</strong>*
-            <br /><small>* not yet tested in this app</small>
+            <div class="model-groups">
+              <div class="model-group model-group-ok">
+                <span class="model-group-label">Tested / validated</span>
+                <div class="model-chips">
+                  <span class="model-chip model-chip-ok">GT4 Dual (GT4DUAL)</span>
+                </div>
+              </div>
+              <div class="model-group model-group-pending">
+                <span class="model-group-label">Not yet tested in this app</span>
+                <div class="model-chips">
+                  <span class="model-chip">GT1 Dual</span>
+                  <span class="model-chip">S8-US</span>
+                  <span class="model-chip">D2 / D2+</span>
+                  <span class="model-chip">S-Nova</span>
+                  <span class="model-chip model-chip-soft">other iSinwheel Club (BLE wheel)</span>
+                </div>
+              </div>
+            </div>
           </dd>
           <dt>Phone</dt>
           <dd>Android 12 or newer, portrait use</dd>
@@ -383,7 +394,7 @@
       <div class="panel">
         <p>
           The <strong>iSinwheel Club</strong> family is already in the compatibility list
-          (<strong>GT4 Dual</strong> validated in real use; models marked with * not yet tested).
+          (<strong>GT4 Dual</strong> validated in real use; the others not yet tested).
           The goal is to support <strong>other brands</strong> over time - each scooter speaks
           Bluetooth differently, so its behavior (commands, telemetry, and quirks) has to be
           <strong>mapped first</strong> before support can ship.
