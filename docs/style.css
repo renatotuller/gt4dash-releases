@@ -894,6 +894,98 @@ noscript .fallback {
 }
 
 @media (min-width: 900px) {
+  html, body {
+    font-size: 15px;
+  }
+
+  .brand {
+    font-size: 2.1rem;
+  }
+
+  .lead {
+    font-size: 1.02rem;
+    margin-bottom: 28px;
+  }
+
+  .cta-hero {
+    min-height: 48px;
+    padding: 12px 28px;
+    font-size: 0.95rem;
+  }
+
+  .cta-row {
+    margin-bottom: 32px;
+  }
+
+  .note {
+    font-size: 0.84rem;
+  }
+
+  .section {
+    margin: 28px 0;
+  }
+
+  .section > h2 {
+    font-size: 1.22rem;
+  }
+
+  .section-lead {
+    font-size: 0.95rem;
+  }
+
+  .section-head h2 {
+    font-size: 1.25rem;
+  }
+
+  .section-head .section-lead {
+    font-size: 0.95rem;
+  }
+
+  .panel h2 {
+    font-size: 0.98rem;
+  }
+
+  .panel h3 {
+    font-size: 0.88rem;
+  }
+
+  .compat dd {
+    font-size: 0.95rem;
+  }
+
+  .model-group-label {
+    font-size: 0.72rem;
+  }
+
+  .model-chip {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+  }
+
+  .gallery-caption {
+    font-size: 0.95rem;
+  }
+
+  .feature-copy h3 {
+    font-size: 1.02rem;
+  }
+
+  .feature-copy p {
+    font-size: 0.92rem;
+  }
+
+  .feature-copy ul {
+    font-size: 0.88rem;
+  }
+
+  .video-link .v-title {
+    font-size: 0.95rem;
+  }
+
+  .footer {
+    font-size: 0.84rem;
+  }
+
   .carousel-item {
     width: 200px;
   }
