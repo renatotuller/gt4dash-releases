@@ -123,6 +123,10 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 - Ajuda e manual do usuário
 - Interface em **5 idiomas** (Português, English, Español, Français, 中文)
 
+### Privacidade e melhoria de compatibilidade
+
+Nos modelos ainda não validados em uso real, o app pode enviar automaticamente (quando houver rede) dados técnicos anônimos: nome BLE, perfil, versões de firmware, evidências como regeneração ou freio, amostra mínima de telemetria e, se houver, contagem de tipos de quadro ainda não catalogados. Não inclui conta, localização, PIN nem trajeto. Os dados ficam no aparelho até a transmissão. O aviso na primeira abertura descreve isso antes de continuar.
+
 ### Outras marcas
 
 Os modelos **iSinwheel Club** da lista acima já entram no app. Só o **GT4 Dual** foi validado em uso real; nos demais o uso é por conta e risco. A intenção é incluir **outras marcas** no futuro, mas cada patinete exige **mapear o funcionamento** (comandos, telemetria e comportamento) antes de liberar o suporte. Contato: [renatotuller@gmail.com](mailto:renatotuller@gmail.com).
@@ -150,6 +154,8 @@ Site: [renatotuller.com](https://renatotuller.com)
 ---
 
 ## Para quem mantém o projeto (releases)
+
+Receptor de evidências de compatibilidade: [`COMPAT-REPORT.md`](COMPAT-REPORT.md) · URL em [`policy.json`](policy.json).
 
 ```bash
 # Contagem de downloads por asset

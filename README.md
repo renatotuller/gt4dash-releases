@@ -123,6 +123,10 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 - Help and user manual
 - UI in **5 languages** (Português, English, Español, Français, 中文)
 
+### Privacy and compatibility improvement
+
+On models not yet validated in real use, the app may automatically send (when online) anonymous technical data: BLE name, profile, firmware versions, evidence such as regen or brake, a minimal telemetry sample, and if present a count of frame types not yet catalogued. This does not include account, location, PIN, or trip path. Data stays on the device until transmission. The first-launch notice describes this before you continue.
+
 ### Other models and brands
 
 The **iSinwheel Club** models listed above already connect in the app. Only **GT4 Dual** is validated in real use; other listed models are at your own risk. The plan is to add **other brands** over time, but each scooter needs its behavior **mapped first** (commands, telemetry, and quirks) before support can ship. Contact: [renatotuller@gmail.com](mailto:renatotuller@gmail.com).
@@ -150,6 +154,8 @@ Website: [renatotuller.com](https://renatotuller.com)
 ---
 
 ## For maintainers (releases)
+
+Compatibility evidence receptor: [`COMPAT-REPORT.md`](COMPAT-REPORT.md) · URL in [`policy.json`](policy.json).
 
 ```bash
 # Download counts per asset
