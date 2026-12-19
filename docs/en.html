@@ -54,15 +54,23 @@
     </header>
 
     <section class="section">
-      <h2>Built for your GT4 Dual</h2>
+      <h2>Built for the Club family</h2>
       <p class="section-lead">
-        Tailored to iSinwheel’s dual model. Connects over the same Bluetooth as the
-        official app and puts the essentials on a phone-mount layout.
+        Made for iSinwheel Club scooters (same Bluetooth as the official app).
+        <strong>GT4 Dual</strong> is validated in real use; models marked with * are not yet tested in this app.
       </p>
       <div class="panel">
         <dl class="compat">
-          <dt>Scooter</dt>
-          <dd>iSinwheel <strong>GT4 Dual</strong> (typical BLE name: <strong>GT4DUAL</strong>)</dd>
+          <dt>Scooters</dt>
+          <dd>
+            <strong>GT4 Dual</strong> (<strong>GT4DUAL</strong>);
+            <strong>GT1 Dual</strong>*;
+            <strong>S8-US</strong>*;
+            <strong>D2 / D2+</strong>*;
+            <strong>S-Nova</strong>*;
+            other Club scooters advertising BLE <strong>wheel</strong>*
+            <br /><small>* not yet tested in this app</small>
+          </dd>
           <dt>Phone</dt>
           <dd>Android 12 or newer, portrait use</dd>
           <dt>Connection</dt>
@@ -93,9 +101,9 @@
                 <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/09-focus.jpg" alt="Focus mode" width="220" height="476" loading="lazy" />
               </div>
             </figure>
-            <figure class="gallery-slide" data-caption="Regeneration">
+            <figure class="gallery-slide" data-caption="Dash indicator">
               <div class="gallery-phone">
-                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Regeneration on the speedometer" width="220" height="476" loading="lazy" />
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Indicator on the speedometer" width="220" height="476" loading="lazy" />
               </div>
             </figure>
             <figure class="gallery-slide" data-caption="Language">
@@ -165,7 +173,7 @@
             <ul>
               <li><strong>Scooter</strong> and <strong>GPS</strong> speed</li>
               <li>Battery, power, gear, and motor temperature</li>
-              <li>Live <strong>regeneration</strong> on the speedometer and power card</li>
+              <li>Dash indicator on the speedometer and power card, if the controller reports it</li>
               <li>Tilt (pitch / roll), altitude, and per-axis calibration</li>
               <li>Bluetooth status with signal quality</li>
             </ul>
@@ -174,20 +182,20 @@
 
         <article class="feature reverse">
           <div class="feature-shot">
-            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Regeneration on the speedometer" width="200" height="433" loading="lazy" />
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Indicator on the speedometer" width="200" height="433" loading="lazy" />
           </div>
           <div class="feature-copy">
-            <h3>Live regeneration</h3>
+            <h3>Regeneration and motor brake</h3>
             <p>
-              When regenerative braking returns energy to the battery, the dash shows it immediately.
-              Green arrows spinning on the speedometer and the power card becomes <strong>↻ REGENERATING</strong>
-              with negative watts.
+              In real rides with the GT4 Dual, the controller did not apply energy recovery
+              or motor braking. The dash still shows the live indicator, and on Advanced
+              those controls stay visible for reference only, with a warning.
             </p>
             <ul>
-              <li>Three circular arrows on the speedometer (counter-clockwise, semi-transparent)</li>
-              <li>Power card in green with negative watts (e.g. −350 W)</li>
-              <li>Shows when you release the throttle / brake with recovery on</li>
-              <li>Level adjustable on the Advanced screen (see below)</li>
+              <li>Energy recovery visible, cannot be enabled on this model</li>
+              <li>Descent assist visible, cannot be enabled on this model</li>
+              <li>Hill assist remains available</li>
+              <li>On descents, always use the mechanical brake</li>
             </ul>
           </div>
         </article>
@@ -216,10 +224,11 @@
             <h3>Advanced screen</h3>
             <p>Automations and scooter settings on one screen: configure once and tap less while riding.</p>
             <ul>
-              <li><strong>Energy recovery</strong>: Adaptive · Weak · Medium · Strong (while stopped)</li>
+              <li><strong>Energy recovery</strong>: panel visible, cannot be enabled on GT4 Dual</li>
               <li><strong>Zero start</strong>: throttle-only start, no kick (while stopped)</li>
               <li><strong>Distance smart lock</strong>: locks when the phone moves away (while stopped)</li>
-              <li><strong>Hill</strong> and <strong>descent</strong> assists, scheduled headlight, display automation, and speed limit</li>
+              <li><strong>Hill assist</strong>, scheduled headlight, display automation, and speed limit</li>
+              <li><strong>Descent assist</strong>: panel visible, cannot be enabled on GT4 Dual</li>
             </ul>
           </div>
         </article>
@@ -300,7 +309,7 @@
             <li>Stable BLE link to the GT4 Dual</li>
             <li>Scooter + GPS speed side by side</li>
             <li>Battery, power, gear, and temperature</li>
-            <li>Live regeneration (speedometer arrows + ↻ REGENERATING card)</li>
+            <li>Dash indicator if the controller reports negative current</li>
             <li>Tilt sensors with per-axis calibration</li>
             <li>Shortcut to the official app when needed</li>
           </ul>
@@ -311,7 +320,7 @@
             <li>Headlight and ambient light · single/dual motor · cruise</li>
             <li>Gear and limiter (also while riding)</li>
             <li>PIN lock and PIN recovery</li>
-            <li>Energy recovery: Adaptive / Weak / Medium / Strong</li>
+            <li>Energy recovery: visible, cannot be enabled on GT4 Dual</li>
             <li>Zero start · distance smart lock</li>
           </ul>
         </div>
@@ -319,7 +328,7 @@
           <h3>Automations</h3>
           <ul class="plain">
             <li>Hill assist (dual motor)</li>
-            <li>Descent assist (motor brake + thermal)</li>
+            <li>Descent assist: visible, cannot be enabled (motor brake does not act on Dual)</li>
             <li>Scheduled headlight</li>
             <li>Keep screen on and brightness by speed</li>
             <li>Phone battery protection</li>
@@ -372,10 +381,10 @@
       <h2>Other models and brands</h2>
       <div class="panel">
         <p>
-          Today GT4 Dash is built for the <strong>iSinwheel GT4 Dual</strong>.
-          The goal is to support <strong>other models</strong> and
-          <strong>other brands</strong> over time - each scooter speaks Bluetooth
-          differently, so its behavior (commands, telemetry, and quirks) has to be
+          The <strong>iSinwheel Club</strong> family is already in the compatibility list
+          (<strong>GT4 Dual</strong> validated in real use; models marked with * not yet tested).
+          The goal is to support <strong>other brands</strong> over time - each scooter speaks
+          Bluetooth differently, so its behavior (commands, telemetry, and quirks) has to be
           <strong>mapped first</strong> before support can ship.
         </p>
         <p>
@@ -390,6 +399,7 @@
       <div class="panel">
         <ul class="plain">
           <li>Does not modify controller firmware</li>
+          <li>Does not apply energy recovery or motor braking on GT4 Dual</li>
           <li>Does not remove the factory limiter or bypass controller protections</li>
           <li>Does not replace iSinwheel maintenance or support</li>
           <li>Is not the official *isinwheel club* app</li>

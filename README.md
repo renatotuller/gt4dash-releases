@@ -4,7 +4,7 @@
 
 Site with automatic language detection: https://renatotuller.github.io/gt4dash-releases/
 
-**Alternative Android dashboard** for the **iSinwheel GT4 Dual** electric scooter.
+**Alternative Android dashboard** for the **iSinwheel Club** scooter family, with **GT4 Dual** validated in real use.
 
 > This repository hosts **APK installers only** and usage docs.  
 > It does **not** include the application source code.
@@ -12,7 +12,8 @@ Site with automatic language detection: https://renatotuller.github.io/gt4dash-r
 | | |
 |---|---|
 | **Scooter manufacturer** | [iSinwheel](https://www.isinwheel.com/) |
-| **Compatible model** | **GT4 Dual** (typical BLE name: `GT4DUAL`) |
+| **Supported models** | **GT4 Dual** (`GT4DUAL`); **GT1 Dual**\*; **S8-US**\*; **D2 / D2+**\*; **S-Nova**\*; other Club scooters advertising BLE `wheel`\* |
+| **Note** | \* not yet tested in this app |
 | **Official app** | *isinwheel club* (`com.suwl.wheel`) |
 | **This app** | **GT4 Dash** (`dev.gt4dash`) - **unofficial / independent** alternative, not affiliated with the manufacturer |
 | **Platform** | Android 12+ (API 31+), portrait |
@@ -61,7 +62,7 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 |------|----------|
 | Main dashboard | Scooter + GPS speed, battery, power, gear, tilt, control chips |
 | Language | Português, English, Español, Français, 中文 |
-| Advanced | Automations (hill, descent, display, headlight), energy recovery, zero start, distance lock, speed limit |
+| Advanced | Automations (hill, display, headlight), zero start, distance lock, speed limit; energy recovery and descent stay visible but cannot be enabled on Dual |
 | History | Connections and rides hub |
 | Replay | Map + speed curve + summary |
 | Telemetry | Received frames, security, inspector |
@@ -78,22 +79,14 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 - Tilt (pitch / roll) and altitude, with per-axis **calibration**
 - BLE status with signal quality and a shortcut to the official app when needed
 
-### Live regeneration
+### Regeneration, motor brake, and descent on GT4 Dual
 
-When regenerative braking returns energy to the battery:
+In real rides, the **GT4 Dual** controller did not apply configurable energy recovery or motor braking. Because of that:
 
-- Three green circular arrows on the **speedometer** (counter-clockwise, semi-transparent)
-- Power card becomes **↻ REGENERATING** in green, with negative watts (e.g. −350 W)
-- Shows when you release the throttle / brake with recovery on
-
-**Energy recovery** levels (Advanced screen, while stopped only):
-
-| Level | Effect |
-|------|--------|
-| Adaptive | Minimum (least aggressive) |
-| Weak | Light recovery |
-| Medium | Everyday balance |
-| Strong | Maximum return to the battery |
+- **Energy recovery** and **descent assist** stay visible on the Advanced screen, with a warning, and **cannot be enabled**
+- **Hill assist** remains available
+- The live indicator (speedometer arrows and **↻ REGENERATING** card) stays on the dash in case the controller reports negative current
+- On descents, always use the **mechanical brake**
 
 ### Controls and Advanced screen
 
@@ -102,15 +95,16 @@ When regenerative braking returns energy to the battery:
 - Cruise control
 - Lock with PIN (saved on device) and PIN recovery option
 - Gear (can change **while riding**) and speed limiter
-- **Energy recovery** — Adaptive / Weak / Medium / Strong (stopped)
-- **Zero start** — stopped
-- **Distance smart lock** — locks when the phone moves away — stopped
-- Hill/descent assists, scheduled headlight, display automation, and speed limit
+- **Energy recovery**: panel visible, cannot be enabled on this model
+- **Zero start**, stopped only
+- **Distance smart lock**: locks when the phone moves away, stopped only
+- **Hill assist**, scheduled headlight, display automation, and speed limit
+- **Descent assist**: panel visible, cannot be enabled on this model
 
 ### Automations
 
 - **Hill assist** - enables dual motor on a slow climb
-- **Descent assist** - motor brake via temporary limit; thermal relief
+- **Descent assist** - visible with a warning; on GT4 Dual motor braking does not act
 - **Scheduled headlight** by time of day
 - **Display automation** - keep screen on + brightness by speed (with phone battery guard)
 - **Focus mode** - highlights speedometers and battery
@@ -124,17 +118,18 @@ When regenerative braking returns energy to the battery:
 ### Diagnostics and support
 
 - Telemetry and logs (frames, security events, packet inspector)
-- Controller and device panels (regeneration level, zero start, temperatures, panel brightness)
+- Controller and device panels (reported recovery level, zero start, temperatures, panel brightness)
 - Help and user manual
 - UI in **5 languages** (Português, English, Español, Français, 中文)
 
 ### Other models and brands
 
-Support today is for the **iSinwheel GT4 Dual**. The plan is to add **other models** and **other brands**, but each scooter needs its behavior **mapped first** (commands, telemetry, and quirks) before support can ship. Contact: [renatotuller@gmail.com](mailto:renatotuller@gmail.com).
+The **iSinwheel Club** family is listed above (**GT4 Dual** validated in real use; models marked with \* are not yet tested in this app). The plan is to add **other brands** over time, but each scooter needs its behavior **mapped first** (commands, telemetry, and quirks) before support can ship. Contact: [renatotuller@gmail.com](mailto:renatotuller@gmail.com).
 
 ### What this app does **not** do
 
 - Does not modify controller firmware
+- Does not apply energy recovery or motor braking on GT4 Dual (panels are informational only)
 - Does not replace iSinwheel maintenance or support
 - Is not the official *isinwheel club* app
 

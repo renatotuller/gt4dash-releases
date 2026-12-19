@@ -54,15 +54,23 @@
     </header>
 
     <section class="section">
-      <h2>Compatible avec votre GT4 Dual</h2>
+      <h2>Compatible avec la famille Club</h2>
       <p class="section-lead">
-        Conçu pour le modèle dual iSinwheel. Se connecte via le même Bluetooth
-        que l&apos;app officielle et affiche l&apos;essentiel sur le support téléphone.
+        Conçu pour les trottinettes iSinwheel Club (même Bluetooth que l&apos;app officielle).
+        La <strong>GT4 Dual</strong> est validée en usage réel ; les modèles marqués d&apos;un * ne sont pas encore testés dans cette app.
       </p>
       <div class="panel">
         <dl class="compat">
-          <dt>Trottinette</dt>
-          <dd>iSinwheel <strong>GT4 Dual</strong> (nom BLE typique : <strong>GT4DUAL</strong>)</dd>
+          <dt>Trottinettes</dt>
+          <dd>
+            <strong>GT4 Dual</strong> (<strong>GT4DUAL</strong>) ;
+            <strong>GT1 Dual</strong>* ;
+            <strong>S8-US</strong>* ;
+            <strong>D2 / D2+</strong>* ;
+            <strong>S-Nova</strong>* ;
+            autres Club avec publicité BLE <strong>wheel</strong>*
+            <br /><small>* pas encore testés dans cette app</small>
+          </dd>
           <dt>Téléphone</dt>
           <dd>Android 12 ou plus, usage en portrait</dd>
           <dt>Connexion</dt>
@@ -93,9 +101,9 @@
                 <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/09-focus.jpg" alt="Mode focus" width="220" height="476" loading="lazy" />
               </div>
             </figure>
-            <figure class="gallery-slide" data-caption="Régénération">
+            <figure class="gallery-slide" data-caption="Indicateur au tableau">
               <div class="gallery-phone">
-                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Régénération sur le compteur" width="220" height="476" loading="lazy" />
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Indicateur sur le compteur" width="220" height="476" loading="lazy" />
               </div>
             </figure>
             <figure class="gallery-slide" data-caption="Langue">
@@ -165,7 +173,7 @@
             <ul>
               <li>Vitesse de la <strong>trottinette</strong> et du <strong>GPS</strong></li>
               <li>Batterie, puissance, rapport et température moteur</li>
-              <li>Indicateur de <strong>régénération</strong> sur le compteur et la carte puissance</li>
+              <li>Indicateur sur le compteur et la carte puissance, si le contrôleur le signale</li>
               <li>Inclinomètres (tangage / roulis), altitude et calibration par axe</li>
               <li>État Bluetooth avec qualité du signal</li>
             </ul>
@@ -174,20 +182,20 @@
 
         <article class="feature reverse">
           <div class="feature-shot">
-            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Régénération sur le compteur" width="200" height="433" loading="lazy" />
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Indicateur sur le compteur" width="200" height="433" loading="lazy" />
           </div>
           <div class="feature-copy">
-            <h3>Régénération en direct</h3>
+            <h3>Régénération et frein moteur</h3>
             <p>
-              Quand le frein régénératif renvoie de l&apos;énergie à la batterie, le tableau l&apos;affiche aussitôt.
-              Flèches vertes qui tournent sur le compteur et la carte puissance devient <strong>↻ RÉGÉNÉRATION</strong>
-              avec des watts négatifs.
+              Lors des essais réels avec le GT4 Dual, le contrôleur n&apos;a pas appliqué la récupération d&apos;énergie
+              ni le frein moteur. Le tableau continue d&apos;afficher l&apos;indicateur en direct, et dans Avancé
+              ces commandes restent visibles pour consultation seulement, avec un avertissement.
             </p>
             <ul>
-              <li>Trois flèches en cercle sur le compteur (sens antihoraire, semi-transparentes)</li>
-              <li>Carte puissance en vert avec watts négatifs (ex. −350 W)</li>
-              <li>Apparaît en relâchant l&apos;accélérateur / freinant avec récupération active</li>
-              <li>Niveau réglable dans l&apos;écran Avancé (voir ci-dessous)</li>
+              <li>Récupération d&apos;énergie visible, sans activation sur ce modèle</li>
+              <li>Aide à la descente visible, sans activation sur ce modèle</li>
+              <li>L&apos;aide à la montée reste disponible</li>
+              <li>En descente, utilisez toujours le frein mécanique</li>
             </ul>
           </div>
         </article>
@@ -216,10 +224,11 @@
             <h3>Écran Avancé</h3>
             <p>Automatisations et réglages de la trottinette sur un seul écran: configurez une fois et touchez moins.</p>
             <ul>
-              <li><strong>Récupération d&apos;énergie</strong>: Adaptative · Faible · Moyenne · Forte (à l&apos;arrêt)</li>
+              <li><strong>Récupération d&apos;énergie</strong>: panneau visible, sans activation sur le GT4 Dual</li>
               <li><strong>Démarrage sans aide</strong>: accélérateur seul, sans pousser (à l&apos;arrêt)</li>
               <li><strong>Verrouillage par distance</strong>: se verrouille si le téléphone s&apos;éloigne (à l&apos;arrêt)</li>
-              <li>Aides à la <strong>montée</strong> et à la <strong>descente</strong>, phare horaire, automatisation d&apos;écran et vitesse max</li>
+              <li>Aide à la <strong>montée</strong>, phare horaire, automatisation d&apos;écran et vitesse max</li>
+              <li>Aide à la <strong>descente</strong>: panneau visible, sans activation sur le GT4 Dual</li>
             </ul>
           </div>
         </article>
@@ -300,7 +309,7 @@
             <li>Lien BLE stable avec le GT4 Dual</li>
             <li>Vitesse trottinette + GPS côte à côte</li>
             <li>Batterie, puissance, rapport et température</li>
-            <li>Régénération en direct (flèches sur le compteur + carte ↻ RÉGÉNÉRATION)</li>
+            <li>Indicateur au tableau si le contrôleur signale un courant négatif</li>
             <li>Inclinomètres avec calibration par axe</li>
             <li>Raccourci vers l&apos;app officielle si besoin</li>
           </ul>
@@ -311,7 +320,7 @@
             <li>Phare et lumière ambiante · moteur simple/dual · régulateur</li>
             <li>Rapport et limiteur (aussi en mouvement)</li>
             <li>Verrou PIN et récupération de PIN</li>
-            <li>Récupération d&apos;énergie : Adaptative / Faible / Moyenne / Forte</li>
+            <li>Récupération d&apos;énergie : visible, sans activation sur le GT4 Dual</li>
             <li>Démarrage sans aide · verrouillage par distance</li>
           </ul>
         </div>
@@ -319,7 +328,7 @@
           <h3>Automatisations</h3>
           <ul class="plain">
             <li>Aide à la montée (moteur dual)</li>
-            <li>Aide à la descente (frein moteur + thermique)</li>
+            <li>Aide à la descente : visible, sans activation (le frein moteur n&apos;agit pas sur le Dual)</li>
             <li>Phare automatique selon l&apos;horaire</li>
             <li>Écran toujours allumé et luminosité selon la vitesse</li>
             <li>Protection de la batterie du téléphone</li>
@@ -372,11 +381,12 @@
       <h2>Autres modèles et marques</h2>
       <div class="panel">
         <p>
-          Aujourd&apos;hui GT4 Dash est conçu pour la <strong>iSinwheel GT4 Dual</strong>.
-          L&apos;intention est, à l&apos;avenir, de couvrir <strong>d&apos;autres modèles</strong> et
-          <strong>d&apos;autres marques</strong> : chaque trottinette parle Bluetooth à sa façon,
-          il faut donc <strong>cartographier le fonctionnement</strong> (commandes, télémétrie
-          et comportement) avant de publier le support.
+          La famille <strong>iSinwheel Club</strong> figure déjà dans la liste de compatibilité
+          (seule la <strong>GT4 Dual</strong> est validée en usage réel ; les modèles marqués d&apos;un * pas encore).
+          L&apos;intention est, à l&apos;avenir, de couvrir aussi <strong>d&apos;autres marques</strong> :
+          chaque trottinette parle Bluetooth à sa façon, il faut donc
+          <strong>cartographier le fonctionnement</strong> (commandes, télémétrie et comportement)
+          avant de publier le support.
         </p>
         <p>
           Si vous avez un autre modèle et souhaitez aider à cette cartographie, écrivez à
@@ -390,6 +400,7 @@
       <div class="panel">
         <ul class="plain">
           <li>Ne modifie pas le firmware du contrôleur</li>
+          <li>N&apos;applique pas la récupération d&apos;énergie ni le frein moteur sur le GT4 Dual</li>
           <li>Ne retire pas le limiteur d&apos;usine ni ne contourne les protections du contrôleur</li>
           <li>Ne remplace pas l&apos;entretien ni l&apos;assistance iSinwheel</li>
           <li>N&apos;est pas l&apos;application officielle *isinwheel club*</li>

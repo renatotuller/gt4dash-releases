@@ -4,7 +4,7 @@
 
 Site com detecção automática: https://renatotuller.github.io/gt4dash-releases/
 
-**Painel Android alternativo** para o patinete elétrico **iSinwheel GT4 Dual**.
+**Painel Android alternativo** para patinetes da família **iSinwheel Club**, com o **GT4 Dual** validado em uso real.
 
 > Este repositório contém **apenas instaladores (APK)** e documentação de uso.  
 > **Não** inclui o código-fonte do aplicativo.
@@ -12,7 +12,8 @@ Site com detecção automática: https://renatotuller.github.io/gt4dash-releases
 | | |
 |---|---|
 | **Fabricante do patinete** | [iSinwheel](https://www.isinwheel.com/) |
-| **Modelo compatível** | **GT4 Dual** (nome BLE típico: `GT4DUAL`) |
+| **Modelos suportados** | **GT4 Dual** (`GT4DUAL`); **GT1 Dual**\*; **S8-US**\*; **D2 / D2+**\*; **S-Nova**\*; outros Club com anúncio BLE `wheel`\* |
+| **Nota** | \* ainda não testados neste app |
 | **App oficial** | *isinwheel club* (`com.suwl.wheel`) |
 | **Este app** | **GT4 Dash** (`dev.gt4dash`) - aplicativo **alternativo / independente**, não afiliado ao fabricante |
 | **Plataforma** | Android 12+ (API 31+), retrato |
@@ -61,7 +62,7 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 |------|----------|
 | Painel principal | Velocidade do patinete + GPS, bateria, potência, marcha, inclinação, chips de controle |
 | Idioma | Português, English, Español, Français, 中文 |
-| Avançado | Automações (subida, descida, tela, farol), recuperação de energia, partida sem auxílio, trava por distância, limite |
+| Avançado | Automações (subida, tela, farol), partida sem auxílio, trava por distância, limite; recuperação e descida visíveis, sem ativação no Dual |
 | Histórico | Hub de conexões e passeios |
 | Replay | Mapa + curva de velocidade + resumo |
 | Telemetria | Quadros recebidos, segurança, inspetor |
@@ -78,22 +79,14 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 - Inclinômetros (inclinação / rolagem) e altitude, com **calibração** por eixo
 - Status BLE com qualidade de sinal e atalho para o app oficial quando necessário
 
-### Regeneração ao vivo
+### Regeneração, freio motor e descida no GT4 Dual
 
-Quando o freio regenerativo devolve energia à bateria:
+Nos testes reais, o controlador do **GT4 Dual** não aplicou recuperação de energia configurável nem freio motor. Por isso:
 
-- Três setas verdes em círculo no **velocímetro** (anti-horário, semitransparentes)
-- Card de potência vira **↻ REGENERANDO** em verde, com watts negativos (ex.: −350 W)
-- Aparece ao soltar o acelerador / frear com recuperação ligada
-
-Níveis de **recuperação de energia** (tela Avançado, só com o patinete parado):
-
-| Nível | Efeito |
-|------|--------|
-| Adaptativa | Mínimo (o menos agressivo) |
-| Fraca | Recuperação leve |
-| Média | Equilíbrio usual |
-| Forte | Máxima devolução à bateria |
+- Os painéis de **recuperação de energia** e **assistente de descida** continuam visíveis na tela Avançado, com aviso, e **não podem ser ativados**
+- O **assistente de subida** continua disponível
+- O indicador ao vivo (setas no velocímetro e card **↻ REGENERANDO**) permanece no painel, caso o controlador reporte corrente negativa
+- Nas descidas, use sempre o **freio mecânico**
 
 ### Controles e tela Avançado
 
@@ -102,15 +95,16 @@ Níveis de **recuperação de energia** (tela Avançado, só com o patinete para
 - Cruzeiro
 - Trava com PIN (salvo no aparelho) e opção de recuperação de PIN
 - Marcha (pode trocar **em movimento**) e limitador de velocidade
-- **Recuperação de energia** — Adaptativa / Fraca / Média / Forte (parado)
-- **Partida sem auxílio** (zero start) — parado
-- **Trava por distância** (bloqueio inteligente) — o patinete trava ao afastar o telefone — parado
-- Assistentes de subida/descida, farol por horário, automação de tela e velocidade máxima
+- **Recuperação de energia**: painel visível, sem ativação neste modelo
+- **Partida sem auxílio** (zero start), só parado
+- **Trava por distância** (bloqueio inteligente): o patinete trava ao afastar o telefone, só parado
+- Assistente de **subida**, farol por horário, automação de tela e velocidade máxima
+- Assistente de **descida**: painel visível, sem ativação neste modelo
 
 ### Automações
 
 - **Assistente de subida** - liga motor duplo em aclive lento
-- **Assistente de descida** - freio motor via limite temporário; alívio térmico
+- **Assistente de descida** - visível com aviso; no GT4 Dual o freio motor não atua
 - **Farol automático** por horário
 - **Automação de tela** - tela sempre ativa + brilho por velocidade (com proteção da bateria do celular)
 - **Modo foco** - destaca velocímetros e bateria
@@ -124,17 +118,18 @@ Níveis de **recuperação de energia** (tela Avançado, só com o patinete para
 ### Diagnóstico e suporte
 
 - Telemetria e logs (quadros, eventos de segurança, inspetor de pacotes)
-- Painéis do controlador e do aparelho (nível de regeneração, partida sem auxílio, temperaturas, brilho do painel)
+- Painéis do controlador e do aparelho (nível reportado de recuperação, partida sem auxílio, temperaturas, brilho do painel)
 - Ajuda e manual do usuário
 - Interface em **5 idiomas** (Português, English, Español, Français, 中文)
 
 ### Outros modelos e marcas
 
-Hoje o suporte é para o **iSinwheel GT4 Dual**. A intenção é incluir **outros modelos** e **outras marcas**, mas cada patinete exige **mapear o funcionamento** (comandos, telemetria e comportamento) antes de liberar o suporte. Contato: [renatotuller@gmail.com](mailto:renatotuller@gmail.com).
+A família **iSinwheel Club** já entra na lista acima (só o **GT4 Dual** foi validado em uso real; os marcados com \* ainda não foram testados neste app). A intenção é incluir **outras marcas** no futuro, mas cada patinete exige **mapear o funcionamento** (comandos, telemetria e comportamento) antes de liberar o suporte. Contato: [renatotuller@gmail.com](mailto:renatotuller@gmail.com).
 
 ### O que este app **não** faz
 
 - Não modifica firmware do controlador
+- Não aplica recuperação de energia nem freio motor no GT4 Dual (painéis só informativos)
 - Não substitui manutenção ou assistência técnica da iSinwheel
 - Não é o aplicativo oficial *isinwheel club*
 

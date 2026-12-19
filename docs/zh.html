@@ -53,15 +53,23 @@
     </header>
 
     <section class="section">
-      <h2>适配你的 GT4 Dual</h2>
+      <h2>适配 Club 系列</h2>
       <p class="section-lead">
-        专为 iSinwheel 双驱型号打造。通过与官方应用相同的蓝牙连接，
-        把关键信息显示在手机支架上。
+        面向 iSinwheel Club 系列滑板车（与官方应用相同的蓝牙）。
+        <strong>GT4 Dual</strong> 已在实车验证；标有 * 的型号尚未在本应用中测试。
       </p>
       <div class="panel">
         <dl class="compat">
           <dt>滑板车</dt>
-          <dd>iSinwheel <strong>GT4 Dual</strong>（常见 BLE 名称：<strong>GT4DUAL</strong>）</dd>
+          <dd>
+            <strong>GT4 Dual</strong>（<strong>GT4DUAL</strong>）；
+            <strong>GT1 Dual</strong>*；
+            <strong>S8-US</strong>*；
+            <strong>D2 / D2+</strong>*；
+            <strong>S-Nova</strong>*；
+            其他带 BLE <strong>wheel</strong> 广播的 Club*
+            <br /><small>* 尚未在本应用中测试</small>
+          </dd>
           <dt>手机</dt>
           <dd>Android 12 及以上，竖屏使用</dd>
           <dt>连接</dt>
@@ -92,9 +100,9 @@
                 <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/09-focus.jpg" alt="专注模式" width="220" height="476" loading="lazy" />
               </div>
             </figure>
-            <figure class="gallery-slide" data-caption="再生">
+            <figure class="gallery-slide" data-caption="面板指示">
               <div class="gallery-phone">
-                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="速度表上的再生指示" width="220" height="476" loading="lazy" />
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="速度表上的指示" width="220" height="476" loading="lazy" />
               </div>
             </figure>
             <figure class="gallery-slide" data-caption="语言">
@@ -163,7 +171,7 @@
             <ul>
               <li><strong>滑板车</strong>与 <strong>GPS</strong> 速度</li>
               <li>电量、功率、档位与电机温度</li>
-              <li>速度表与功率卡片上的<strong>再生</strong>指示</li>
+              <li>速度表与功率卡片上的指示（若控制器上报）</li>
               <li>倾角仪（俯仰 / 横滚）、海拔与按轴校准</li>
               <li>蓝牙状态与信号质量</li>
             </ul>
@@ -172,19 +180,19 @@
 
         <article class="feature reverse">
           <div class="feature-shot">
-            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="速度表上的再生指示" width="200" height="433" loading="lazy" />
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="速度表上的指示" width="200" height="433" loading="lazy" />
           </div>
           <div class="feature-copy">
-            <h3>实时再生</h3>
+            <h3>再生与电机刹车</h3>
             <p>
-              当再生制动把能量送回电池时，面板会立刻显示。
-              速度表上绿色箭头旋转，功率卡片变为 <strong>↻ 再生中</strong> 并显示负瓦数。
+              在 GT4 Dual 的实车测试中，控制器没有执行可调能量回收，也没有电机刹车。
+              面板仍显示实时指示；在“高级”中这些控件保持可见，仅供查看，并带有提示。
             </p>
             <ul>
-              <li>速度表上三支环形箭头（逆时针、半透明）</li>
-              <li>绿色功率卡片显示负瓦数（如 −350 W）</li>
-              <li>松开油门 / 带回收制动时出现</li>
-              <li>可在“高级”中调节等级（见下）</li>
+              <li>能量回收可见，本车型不可启用</li>
+              <li>下坡辅助可见，本车型不可启用</li>
+              <li>上坡辅助仍可使用</li>
+              <li>下坡时请始终使用机械刹车</li>
             </ul>
           </div>
         </article>
@@ -213,10 +221,11 @@
             <h3>高级界面</h3>
             <p>自动化与滑板车设置集中在一屏：配置一次，骑行时少点几次。</p>
             <ul>
-              <li><strong>能量回收</strong>：自适应 · 弱 · 中 · 强（仅停车时可改）</li>
+              <li><strong>能量回收</strong>：面板可见，GT4 Dual 不可启用</li>
               <li><strong>无助力起步</strong>：仅油门起步、无需推车（仅停车时可改）</li>
               <li><strong>距离智能锁</strong>：手机远离时自动锁定（仅停车时可改）</li>
-              <li><strong>上坡</strong>与<strong>下坡</strong>辅助、定时大灯、屏幕自动化与最高速度</li>
+              <li><strong>上坡</strong>辅助、定时大灯、屏幕自动化与最高速度</li>
+              <li><strong>下坡</strong>辅助：面板可见，GT4 Dual 不可启用</li>
             </ul>
           </div>
         </article>
@@ -297,7 +306,7 @@
             <li>与 GT4 Dual 稳定的 BLE 连接</li>
             <li>滑板车 + GPS 速度并排显示</li>
             <li>电量、功率、档位与温度</li>
-            <li>实时再生（速度表箭头 + ↻ 再生中卡片）</li>
+            <li>若控制器上报负电流，面板显示指示</li>
             <li>倾角仪按轴校准</li>
             <li>需要时跳转官方应用</li>
           </ul>
@@ -308,7 +317,7 @@
             <li>大灯与环境灯 · 单驱/双驱 · 巡航</li>
             <li>档位与限速（骑行中也可切换）</li>
             <li>PIN 锁与 PIN 找回</li>
-            <li>能量回收：自适应 / 弱 / 中 / 强</li>
+            <li>能量回收：可见，GT4 Dual 不可启用</li>
             <li>无助力起步 · 距离智能锁</li>
           </ul>
         </div>
@@ -316,7 +325,7 @@
           <h3>自动化</h3>
           <ul class="plain">
             <li>上坡辅助（双驱）</li>
-            <li>下坡辅助（电机刹车 + 热管理）</li>
+            <li>下坡辅助：可见，不可启用（Dual 上电机刹车不生效）</li>
             <li>按时间自动大灯</li>
             <li>常亮屏幕与按速度调亮度</li>
             <li>手机电池保护</li>
@@ -369,8 +378,9 @@
       <h2>其他型号与品牌</h2>
       <div class="panel">
         <p>
-          目前 GT4 Dash 面向 <strong>iSinwheel GT4 Dual</strong>。
-          未来希望支持<strong>其他型号</strong>与<strong>其他品牌</strong> ：
+          <strong>iSinwheel Club</strong> 系列已列入兼容列表
+          （仅 <strong>GT4 Dual</strong> 已实车验证；标 * 的尚未测试）。
+          未来还希望支持<strong>其他品牌</strong>：
           每台滑板车的蓝牙方式不同，需要先<strong>摸清工作方式</strong>
           （指令、遥测与行为）再发布支持。
         </p>
@@ -386,6 +396,7 @@
       <div class="panel">
         <ul class="plain">
           <li>不修改控制器固件</li>
+          <li>在 GT4 Dual 上不执行能量回收，也不执行电机刹车</li>
           <li>不拆除出厂限速器，也不绕过控制器保护</li>
           <li>不替代 iSinwheel 的维护或售后</li>
           <li>不是官方应用 *isinwheel club*</li>

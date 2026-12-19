@@ -54,15 +54,23 @@
     </header>
 
     <section class="section">
-      <h2>Compatível com o seu GT4 Dual</h2>
+      <h2>Compatível com a família Club</h2>
       <p class="section-lead">
-        Feito sob medida para o modelo dual da iSinwheel. Conecta pelo mesmo Bluetooth
-        do app oficial e mostra o que importa no suporte do celular.
+        Feito para patinetes iSinwheel Club (mesmo Bluetooth do app oficial).
+        O <strong>GT4 Dual</strong> foi validado em uso real; os demais marcados com * ainda não foram testados neste app.
       </p>
       <div class="panel">
         <dl class="compat">
-          <dt>Patinete</dt>
-          <dd>iSinwheel <strong>GT4 Dual</strong> (nome BLE típico: <strong>GT4DUAL</strong>)</dd>
+          <dt>Patinetes</dt>
+          <dd>
+            <strong>GT4 Dual</strong> (<strong>GT4DUAL</strong>);
+            <strong>GT1 Dual</strong>*;
+            <strong>S8-US</strong>*;
+            <strong>D2 / D2+</strong>*;
+            <strong>S-Nova</strong>*;
+            outros Club com anúncio BLE <strong>wheel</strong>*
+            <br /><small>* ainda não testados neste app</small>
+          </dd>
           <dt>Celular</dt>
           <dd>Android 12 ou superior, uso em retrato</dd>
           <dt>Conexão</dt>
@@ -93,9 +101,9 @@
                 <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/09-focus.jpg" alt="Modo foco" width="220" height="476" loading="lazy" />
               </div>
             </figure>
-            <figure class="gallery-slide" data-caption="Regeneração">
+            <figure class="gallery-slide" data-caption="Indicador no painel">
               <div class="gallery-phone">
-                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Regeneração no velocímetro" width="220" height="476" loading="lazy" />
+                <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Indicador no velocímetro" width="220" height="476" loading="lazy" />
               </div>
             </figure>
             <figure class="gallery-slide" data-caption="Idioma">
@@ -165,7 +173,7 @@
             <ul>
               <li>Velocidade do <strong>patinete</strong> e do <strong>GPS</strong></li>
               <li>Bateria, potência, marcha e temperatura do motor</li>
-              <li>Indicador de <strong>regeneração</strong> no velocímetro e no card de potência</li>
+              <li>Indicador no velocímetro e no card de potência, se o controlador reportar</li>
               <li>Inclinômetros (inclinação / rolagem), altitude e calibração por eixo</li>
               <li>Status Bluetooth com qualidade de sinal</li>
             </ul>
@@ -174,20 +182,20 @@
 
         <article class="feature reverse">
           <div class="feature-shot">
-            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Regeneração no velocímetro" width="200" height="433" loading="lazy" />
+            <img src="https://raw.githubusercontent.com/renatotuller/gt4dash-releases/main/screenshots/10-regen.png" alt="Indicador no velocímetro" width="200" height="433" loading="lazy" />
           </div>
           <div class="feature-copy">
-            <h3>Regeneração ao vivo</h3>
+            <h3>Regeneração e freio motor</h3>
             <p>
-              Quando o freio regenerativo devolve energia à bateria, o painel mostra na hora.
-              Setas verdes girando no velocímetro e o card de potência vira <strong>↻ REGENERANDO</strong>
-              com watts negativos.
+              Nos testes reais com o GT4 Dual, o controlador não aplicou recuperação de energia
+              nem freio motor. O painel continua mostrando o indicador ao vivo, e em Avançado
+              os controles ficam visíveis só para consulta, com aviso.
             </p>
             <ul>
-              <li>Três setas em círculo no velocímetro (anti-horário, semitransparentes)</li>
-              <li>Card de potência em verde com watts negativos (ex.: −350 W)</li>
-              <li>Aparece ao soltar o acelerador / frear com recuperação ligada</li>
-              <li>Nível ajustável na tela Avançado (veja abaixo)</li>
+              <li>Recuperação de energia visível, sem ativação neste modelo</li>
+              <li>Assistente de descida visível, sem ativação neste modelo</li>
+              <li>Assistente de subida continua disponível</li>
+              <li>Nas descidas, use sempre o freio mecânico</li>
             </ul>
           </div>
         </article>
@@ -216,10 +224,11 @@
             <h3>Tela Avançado</h3>
             <p>Automações e ajustes do patinete numa só tela: configure uma vez e ande com menos toques.</p>
             <ul>
-              <li><strong>Recuperação de energia</strong>: Adaptativa · Fraca · Média · Forte (só parado)</li>
+              <li><strong>Recuperação de energia</strong>: painel visível, sem ativação no GT4 Dual</li>
               <li><strong>Partida sem auxílio</strong>: sai só no acelerador, sem empurrar (só parado)</li>
               <li><strong>Trava por distância</strong>: bloqueia ao afastar o telefone (só parado)</li>
-              <li>Assistentes de <strong>subida</strong> e <strong>descida</strong>, farol por horário, automação de tela e velocidade máxima</li>
+              <li>Assistente de <strong>subida</strong>, farol por horário, automação de tela e velocidade máxima</li>
+              <li>Assistente de <strong>descida</strong>: painel visível, sem ativação no GT4 Dual</li>
             </ul>
           </div>
         </article>
@@ -300,7 +309,7 @@
             <li>Conexão BLE estável com o GT4 Dual</li>
             <li>Velocidade do patinete + GPS lado a lado</li>
             <li>Bateria, potência, marcha e temperatura</li>
-            <li>Regeneração ao vivo (setas no velocímetro + card ↻ REGENERANDO)</li>
+            <li>Indicador no painel se o controlador reportar corrente negativa</li>
             <li>Inclinômetros com calibração por eixo</li>
             <li>Atalho para o app oficial quando necessário</li>
           </ul>
@@ -311,7 +320,7 @@
             <li>Farol e luz ambiente · motor único/duplo · cruzeiro</li>
             <li>Marcha e limitador (também em movimento)</li>
             <li>Trava com PIN e recuperação de PIN</li>
-            <li>Recuperação de energia: Adaptativa / Fraca / Média / Forte</li>
+            <li>Recuperação de energia: visível, sem ativação no GT4 Dual</li>
             <li>Partida sem auxílio · trava por distância</li>
           </ul>
         </div>
@@ -319,7 +328,7 @@
           <h3>Automações</h3>
           <ul class="plain">
             <li>Assistente de subida (motor duplo)</li>
-            <li>Assistente de descida (freio motor + térmico)</li>
+            <li>Assistente de descida: visível, sem ativação (freio motor não atua no Dual)</li>
             <li>Farol automático por horário</li>
             <li>Tela sempre ativa e brilho por velocidade</li>
             <li>Proteção da bateria do celular</li>
@@ -372,11 +381,11 @@
       <h2>Outros modelos e marcas</h2>
       <div class="panel">
         <p>
-          Hoje o GT4 Dash é feito para o <strong>iSinwheel GT4 Dual</strong>.
-          A intenção é, no futuro, atender <strong>outros modelos</strong> e
-          <strong>outras marcas</strong> - cada patinete fala Bluetooth de um jeito,
-          então é preciso <strong>mapear o funcionamento</strong> (comandos, telemetria
-          e comportamento) antes de liberar suporte.
+          A família <strong>iSinwheel Club</strong> já aparece na lista de compatibilidade
+          (só o <strong>GT4 Dual</strong> foi validado em uso real; os marcados com * ainda não).
+          A intenção é, no futuro, atender também <strong>outras marcas</strong> - cada patinete
+          fala Bluetooth de um jeito, então é preciso <strong>mapear o funcionamento</strong>
+          (comandos, telemetria e comportamento) antes de liberar suporte.
         </p>
         <p>
           Se você tem outro modelo e quer ajudar nesse mapeamento, escreva para
@@ -390,6 +399,7 @@
       <div class="panel">
         <ul class="plain">
           <li>Não altera o firmware do controlador</li>
+          <li>Não aplica recuperação de energia nem freio motor no GT4 Dual</li>
           <li>Não remove o limitador de fábrica nem burla proteções do controlador</li>
           <li>Não substitui manutenção ou assistência da iSinwheel</li>
           <li>Não é o aplicativo oficial *isinwheel club*</li>
