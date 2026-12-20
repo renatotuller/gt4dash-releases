@@ -28,7 +28,7 @@ O GT4 Dash **não substitui** o app oficial para todas as funções de fábrica,
 
 Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Versão atual: **0.2.47** (build 148).
+Versão atual: **0.2.56** (build 157).
 
 ### Vídeos de divulgação
 
@@ -108,6 +108,8 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 - **Trava por distância** (bloqueio inteligente): o patinete trava ao afastar o telefone, só parado
 - Assistente de **subida**, farol por horário, automação de tela e velocidade máxima
 - Assistente de **descida**: painel visível; bloqueado no GT4 Dual; noutros Club libera após regeneração real
+- **Controle de Temperatura**: se o motor passar do limite configurado (90 °C por padrão), liga o segundo motor até a temperatura baixar 10 °C abaixo do limite
+- **Unidade de temperatura**: escolha entre °C e °F para o indicador, o controle de temperatura, a telemetria e o histórico
 - **Tema escuro e tema claro**: o escuro é o padrão; o tema claro usa tons pastel. No site, a seção **Tema escuro e tema claro** mostra um vídeo curto dos dois temas. A tela de abertura permanece escura
 
 ### Automações
