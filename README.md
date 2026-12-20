@@ -28,7 +28,7 @@ GT4 Dash does **not** replace every factory feature of the official app, does **
 
 Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Current version: **0.2.24** (build 125).
+Current version: **0.2.47** (build 148).
 
 ### Promo videos
 
@@ -108,6 +108,7 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 - **Distance smart lock**: locks when the phone moves away, stopped only
 - **Hill assist**, scheduled headlight, display automation, and speed limit
 - **Descent assist**: panel visible; locked on GT4 Dual; on other Club models it unlocks after real regeneration
+- **Dark and light themes**: dark is the default; the light theme uses pastel tones. The site section **Dark and light themes** shows a short video of both themes. The splash screen stays dark
 
 ### Automations
 
