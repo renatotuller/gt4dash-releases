@@ -28,7 +28,7 @@ GT4 Dash does **not** replace every factory feature of the official app, does **
 
 Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Current version: **0.2.57** (build 158).
+Current version: **0.2.58** (build 159).
 
 ### Promo videos
 
@@ -111,7 +111,7 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 - **Display automation**: above the chosen speed, the screen stays on at maximum brightness; below it, manual buttons return
 - **Speed limit**: sets the scooter maximum speed, like the official app (only while stopped and connected)
 - **Descent assist**: panel visible; locked on GT4 Dual; on other Club models it unlocks after real regeneration
-- **Temperature Control**: if the motor goes above the configured limit (90 °C by default), turns on the second motor until the temperature drops 10 °C below the limit
+- **Temperature Control**: if the motor goes above the configured limit (90 °C by default), turns on the second motor and sets the gear to 1. If the gear is changed, it returns to 1. This continues until the temperature drops 10 °C below the limit
 - **Temperature unit**: choose °C or °F for the indicator, temperature control, telemetry and history
 - **Dark and light themes**: dark is the default; the light theme uses pastel tones. The site section **Dark and light themes** shows a short video of both themes. The splash screen stays dark
 
