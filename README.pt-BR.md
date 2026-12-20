@@ -106,7 +106,10 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 - **Recuperação de energia**: painel visível; bloqueado no GT4 Dual; noutros Club libera após regeneração real
 - **Partida sem auxílio** (zero start), só parado
 - **Trava por distância** (bloqueio inteligente): o patinete trava ao afastar o telefone, só parado
-- Assistente de **subida**, farol por horário, automação de tela e velocidade máxima
+- Assistente de **subida**
+- **Farol por horário**
+- **Automação de tela**
+- **Velocidade máxima**
 - Assistente de **descida**: painel visível; bloqueado no GT4 Dual; noutros Club libera após regeneração real
 - **Controle de Temperatura**: se o motor passar do limite configurado (90 °C por padrão), liga o segundo motor até a temperatura baixar 10 °C abaixo do limite
 - **Unidade de temperatura**: escolha entre °C e °F para o indicador, o controle de temperatura, a telemetria e o histórico
