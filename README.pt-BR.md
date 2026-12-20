@@ -28,7 +28,7 @@ O GT4 Dash **não substitui** o app oficial para todas as funções de fábrica,
 
 Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Versão atual: **0.2.58** (build 159).
+Versão atual: **0.2.61** (build 162).
 
 ### Vídeos de divulgação
 
@@ -103,17 +103,19 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 - Cruzeiro
 - Trava com PIN (salvo no aparelho) e opção de recuperação de PIN
 - Marcha (pode trocar **em movimento**) e limitador de velocidade
+- **Idioma**: troca o idioma do aplicativo entre português, inglês, espanhol, francês e chinês
+- **Tema escuro e tema claro**: o escuro é o padrão; o tema claro usa tons pastel. No site, a seção **Tema escuro e tema claro** mostra um vídeo curto dos dois temas. A tela de abertura permanece escura
+- **Unidade de temperatura**: escolha entre °C e °F para o indicador, o controle de temperatura, a telemetria e o histórico
+- **Assistente de descida**: painel visível; bloqueado no GT4 Dual; noutros Club libera após regeneração real. Quando o assistente é acionado, o aplicativo emite um alerta sonoro.
+- **Assistente de subida**: em subida e devagar, com motor único, liga o motor duplo; quando a inclinação cai, volta ao motor único. Indisponível no modelo de um motor. Quando o assistente é acionado, o aplicativo emite um alerta sonoro.
+- **Controle de Temperatura**: se o motor passar do limite configurado (90 °C por padrão), liga o segundo motor e coloca a marcha em 1. Se a marcha for alterada, ela volta para 1. Isso continua até a temperatura baixar 10 °C abaixo do limite. Quando o assistente é acionado, o aplicativo emite um alerta sonoro.
+- **Automação de tela**: acima da velocidade escolhida, a tela fica ativa e com brilho máximo; abaixo, volta aos botões manuais
+- **Farol por horário**: liga o farol sozinho no horário programado
 - **Recuperação de energia**: painel visível; bloqueado no GT4 Dual; noutros Club libera após regeneração real
 - **Partida sem auxílio** (zero start), só parado
 - **Trava por distância** (bloqueio inteligente): o patinete trava ao afastar o telefone, só parado
-- **Assistente de subida**: em subida e devagar, com motor único, liga o motor duplo; quando a inclinação cai, volta ao motor único. Indisponível no modelo de um motor
-- **Farol por horário**: liga o farol sozinho no horário programado
-- **Automação de tela**: acima da velocidade escolhida, a tela fica ativa e com brilho máximo; abaixo, volta aos botões manuais
 - **Velocidade máxima**: define a velocidade máxima do patinete, igual ao aplicativo oficial (só com o patinete parado e conectado)
-- **Assistente de descida**: painel visível; bloqueado no GT4 Dual; noutros Club libera após regeneração real
-- **Controle de Temperatura**: se o motor passar do limite configurado (90 °C por padrão), liga o segundo motor e coloca a marcha em 1. Se a marcha for alterada, ela volta para 1. Isso continua até a temperatura baixar 10 °C abaixo do limite
-- **Unidade de temperatura**: escolha entre °C e °F para o indicador, o controle de temperatura, a telemetria e o histórico
-- **Tema escuro e tema claro**: o escuro é o padrão; o tema claro usa tons pastel. No site, a seção **Tema escuro e tema claro** mostra um vídeo curto dos dois temas. A tela de abertura permanece escura
+- **Telemetria e logs**: abre os quadros recebidos, o inspetor de pacotes, os eventos de segurança e os painéis do controlador e do aparelho
 
 ### Automações
 
