@@ -106,10 +106,10 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 - **Energy recovery**: panel visible; locked on GT4 Dual; on other Club models it unlocks after real regeneration
 - **Zero start**, stopped only
 - **Distance smart lock**: locks when the phone moves away, stopped only
-- **Hill assist**
-- **Scheduled headlight**
-- **Display automation**
-- **Speed limit**
+- **Hill assist**: uphill and slow, on single motor, turns on dual motor; when the incline drops, returns to single motor. Unavailable on a one-motor model
+- **Scheduled headlight**: turns the headlight on automatically at the scheduled time
+- **Display automation**: above the chosen speed, the screen stays on at maximum brightness; below it, manual buttons return
+- **Speed limit**: sets the scooter maximum speed, like the official app (only while stopped and connected)
 - **Descent assist**: panel visible; locked on GT4 Dual; on other Club models it unlocks after real regeneration
 - **Temperature Control**: if the motor goes above the configured limit (90 °C by default), turns on the second motor until the temperature drops 10 °C below the limit
 - **Temperature unit**: choose °C or °F for the indicator, temperature control, telemetry and history
