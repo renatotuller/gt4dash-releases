@@ -28,7 +28,7 @@ O GT4 Dash **não substitui** o app oficial para todas as funções de fábrica,
 
 Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Versão atual: **0.2.64** (build 165).
+Versão atual: **0.2.66** (build 167).
 
 ### Vídeos de divulgação
 
@@ -132,6 +132,7 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 - **Replay** sincronizado: mapa, curva, métricas e resumo
 - **Exportação** dos passeios do histórico em um arquivo **.gt4**, o formato próprio de passeios do aplicativo. O botão **EXPORTAR** permite escolher um passeio, vários passeios ou todos os passeios
 - **Importação** dos passeios de um arquivo .gt4 para o histórico de passeios
+- **Renomear** um passeio no histórico. O nome aparece junto da data e da hora do passeio. Ao exportar um passeio, o arquivo recebe o nome do passeio, a data e a hora, como em `Volta ao parque_20-12-2026_14-40.gt4`
 - [Visualizador de Passeios](https://renatotuller.github.io/gt4dash-releases/simulador.html?lang=pt) no site, na tela do computador: envie um arquivo .gt4 para acompanhar o trajeto no mapa, a telemetria, o gráfico que compara a velocidade do patinete e do GPS, o resumo do passeio e o painel dos velocímetros, com reprodução, pausa e controle da posição no tempo. O arquivo é lido somente no navegador. A página principal do site tem uma seção dedicada ao Visualizador de Passeios
 
 ### Diagnóstico e suporte

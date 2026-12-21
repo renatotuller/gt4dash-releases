@@ -28,7 +28,7 @@ GT4 Dash does **not** replace every factory feature of the official app, does **
 
 Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Current version: **0.2.64** (build 165).
+Current version: **0.2.66** (build 167).
 
 ### Promo videos
 
@@ -132,6 +132,7 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 - Synchronized **replay**: map, curve, metrics, and summary
 - **Export** rides from the ride history to a **.gt4** file, the app's own ride format. The **EXPORT** button lets you choose one ride, several rides, or all rides
 - **Import** rides from a .gt4 file into the ride history
+- **Rename** a ride in the history. The name is shown together with the ride's date and time. When one ride is exported, the file is named with the ride name, date, and time, as in `Volta ao parque_20-12-2026_14-40.gt4`
 - [Ride Viewer](https://renatotuller.github.io/gt4dash-releases/simulador.html?lang=en) on the site, on the computer screen: upload a .gt4 file to follow the route on the map, the telemetry, the chart comparing scooter and GPS speed, the ride summary, and the speedometer dashboard, with playback, pause, and time position control. The file is read only in the browser. The main site page has a section dedicated to the Ride Viewer
 
 ### Diagnostics and support

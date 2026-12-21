@@ -11,6 +11,7 @@
       dropTitle: "Escolher arquivo", dropSub: "ou arraste o arquivo .gt4 para cá",
       privacy: "O arquivo é lido somente neste navegador e não é enviado a nenhum servidor.",
       chooseRide: "Passeio", telemetryTitle: "Dados telemétricos", summaryTitle: "Resumo do passeio",
+      fullscreen: "Exibir em tela cheia", exitFullscreen: "Sair da tela cheia",
       chartTitle: "VELOCIDADE NO TEMPO · Patinete × GPS", chartScooter: "Patinete", chartGps: "GPS",
       chartEmpty: "Sem amostras suficientes", chartGuide: "Linha da velocidade atual", chartUpload: "Envie um arquivo de passeio para ver o gráfico.",
       mapTitle: "Mapa do passeio", mapEmpty: "Envie um arquivo de passeio para ver o trajeto no mapa.",
@@ -40,6 +41,7 @@
       dropTitle: "Choose file", dropSub: "or drop a .gt4 file here",
       privacy: "The file is read only in this browser and is not sent to any server.",
       chooseRide: "Ride", telemetryTitle: "Telemetry data", summaryTitle: "Ride summary",
+      fullscreen: "View fullscreen", exitFullscreen: "Exit fullscreen",
       chartTitle: "SPEED OVER TIME · Scooter × GPS", chartScooter: "Scooter", chartGps: "GPS",
       chartEmpty: "Not enough samples", chartGuide: "Current speed line", chartUpload: "Upload a ride file to see the chart.",
       mapTitle: "Ride map", mapEmpty: "Upload a ride file to see the route on the map.",
@@ -69,6 +71,7 @@
       dropTitle: "Elegir archivo", dropSub: "o arrastra aquí el archivo .gt4",
       privacy: "El archivo se lee solo en este navegador y no se envía a ningún servidor.",
       chooseRide: "Paseo", telemetryTitle: "Datos de telemetría", summaryTitle: "Resumen del paseo",
+      fullscreen: "Ver en pantalla completa", exitFullscreen: "Salir de pantalla completa",
       chartTitle: "VELOCIDAD EN EL TIEMPO · Patinete × GPS", chartScooter: "Patinete", chartGps: "GPS",
       chartEmpty: "No hay muestras suficientes", chartGuide: "Línea de la velocidad actual", chartUpload: "Sube un archivo de paseo para ver el gráfico.",
       mapTitle: "Mapa del paseo", mapEmpty: "Sube un archivo de paseo para ver el recorrido en el mapa.",
@@ -98,6 +101,7 @@
       dropTitle: "Choisir un fichier", dropSub: "ou déposez ici le fichier .gt4",
       privacy: "Le fichier est lu uniquement dans ce navigateur et n'est envoyé à aucun serveur.",
       chooseRide: "Trajet", telemetryTitle: "Données de télémétrie", summaryTitle: "Résumé du trajet",
+      fullscreen: "Afficher en plein écran", exitFullscreen: "Quitter le plein écran",
       chartTitle: "VITESSE DANS LE TEMPS · Trottinette × GPS", chartScooter: "Trott.", chartGps: "GPS",
       chartEmpty: "Pas assez d'échantillons", chartGuide: "Ligne de la vitesse actuelle", chartUpload: "Envoyez un fichier de trajet pour voir le graphique.",
       mapTitle: "Carte du trajet", mapEmpty: "Envoyez un fichier de trajet pour voir le parcours sur la carte.",
@@ -127,6 +131,7 @@
       dropTitle: "选择文件", dropSub: "或将 .gt4 文件拖到这里",
       privacy: "文件仅在此浏览器中读取，不会上传到任何服务器。",
       chooseRide: "行程", telemetryTitle: "遥测数据", summaryTitle: "行程摘要",
+      fullscreen: "全屏显示", exitFullscreen: "退出全屏",
       chartTitle: "速度曲线 · 滑板车 × GPS", chartScooter: "滑板车", chartGps: "GPS",
       chartEmpty: "采样数据不足", chartGuide: "当前速度线", chartUpload: "上传行程文件后即可查看图表。",
       mapTitle: "行程地图", mapEmpty: "上传行程文件后即可在地图上查看路线。",
@@ -183,6 +188,64 @@
     $("chart-guide").setAttribute("aria-label", t.chartGuide);
     $("chart-guide").setAttribute("title", t.chartGuide);
     $("speed-chart").setAttribute("aria-label", t.chartTitle);
+    updateFullscreenButton();
+  }
+
+  function fullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function isDashboardFullscreen() {
+    var fit = $("dash-fit");
+    return !!fit && (fullscreenElement() === fit || fit.classList.contains("fullscreen-fallback"));
+  }
+
+  function updateFullscreenButton() {
+    var button = $("dash-fullscreen");
+    if (!button) return;
+    var active = isDashboardFullscreen();
+    var label = active ? t.exitFullscreen : t.fullscreen;
+    button.classList.toggle("is-fullscreen", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  }
+
+  function toggleDashboardFullscreen() {
+    var fit = $("dash-fit");
+    if (!fit) return;
+    if (isDashboardFullscreen()) {
+      if (fullscreenElement()) {
+        var exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) {
+          var exiting = exit.call(document);
+          if (exiting && exiting.catch) exiting.catch(function () {});
+        }
+      }
+      fit.classList.remove("fullscreen-fallback");
+      updateFullscreenButton();
+      fitDashboard();
+      return;
+    }
+    var request = fit.requestFullscreen || fit.webkitRequestFullscreen;
+    if (request) {
+      try {
+        var entering = request.call(fit);
+        if (entering && entering.catch) {
+          entering.catch(function () {
+            fit.classList.add("fullscreen-fallback");
+            updateFullscreenButton();
+            fitDashboard();
+          });
+        }
+      } catch (e) {
+        fit.classList.add("fullscreen-fallback");
+      }
+    } else {
+      fit.classList.add("fullscreen-fallback");
+    }
+    updateFullscreenButton();
+    fitDashboard();
   }
 
   function num(value) {
@@ -216,7 +279,7 @@
     var columns = [];
 
     function startRide(id) {
-      current = { id: id, start: null, end: null, meta: {}, samples: [], track: [] };
+      current = { id: id, name: "", start: null, end: null, meta: {}, samples: [], track: [] };
       rides.push(current);
       mode = null;
     }
@@ -303,6 +366,8 @@
       var end = line.match(/^fim=(.*)$/i);
       if (start) current.start = parseTime(start[1]);
       if (end && end[1]) current.end = parseTime(end[1]);
+      var rideName = line.match(/^nome=(.*)$/i);
+      if (rideName) current.name = rideName[1].trim().slice(0, 60);
       if (/^dist_km=/i.test(line)) {
         line.split(";").forEach(function (part) {
           var pair = part.trim().split("=");
@@ -749,8 +814,23 @@
 
   function ensureMap() {
     if (state.map || typeof L === "undefined") return state.map;
-    state.map = L.map("map", { zoomControl: true, attributionControl: true });
+    state.map = L.map("map", {
+      zoomControl: true,
+      attributionControl: true,
+      fadeAnimation: false,
+      zoomAnimation: false,
+      markerZoomAnimation: false
+    });
     state.map.zoomControl.setPosition("topright");
+    state.map.on("zoomstart dragstart", function () { state.mapBusy = true; });
+    state.map.on("zoomend moveend", function () {
+      state.mapBusy = false;
+      if (state.pendingCenter && state.marker) {
+        var pending = state.pendingCenter;
+        state.pendingCenter = null;
+        state.map.setView(pending, state.map.getZoom(), { animate: false });
+      }
+    });
     var street = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: "&copy; OpenStreetMap"
@@ -809,7 +889,7 @@
     state.endMarker = L.circleMarker(latlngs[latlngs.length - 1], { radius: 6, color: "#FF7A00", fillColor: "#FF7A00", fillOpacity: 1 }).addTo(map);
     state.marker = L.marker(latlngs[0], { icon: scooterIcon(0), interactive: false }).addTo(map);
     map.invalidateSize();
-    map.fitBounds(state.future.getBounds(), { padding: [28, 28] });
+    map.fitBounds(state.future.getBounds(), { padding: [28, 28], animate: false });
   }
 
   function updateMap(ride, ts) {
@@ -821,6 +901,19 @@
     var played = ride.track.slice(0, pos.index + 1).map(function (p) { return [p.lat, p.lng]; });
     played.push([pos.lat, pos.lng]);
     state.played.setLatLngs(played);
+    centerOnScooter(pos.lat, pos.lng);
+  }
+
+  function centerOnScooter(lat, lng) {
+    if (!state.map) return;
+    if (state.mapBusy) {
+      state.pendingCenter = [lat, lng];
+      return;
+    }
+    state.pendingCenter = null;
+    var center = state.map.getCenter();
+    if (Math.abs(center.lat - lat) < 1e-9 && Math.abs(center.lng - lng) < 1e-9) return;
+    state.map.setView([lat, lng], state.map.getZoom(), { animate: false });
   }
 
   var chartView = { t0: 0, t1: 1, left: 0, right: 1 };
@@ -1313,7 +1406,8 @@
       var option = document.createElement("option");
       option.value = String(i);
       var when = ride.start || (ride.samples[0] && ride.samples[0].ts) || (ride.track[0] && ride.track[0].ts);
-      option.textContent = t.ride + " #" + ride.id + (when ? " · " + timeLabel(when) : "");
+      var label = t.ride + " #" + ride.id + (when ? " · " + timeLabel(when) : "");
+      option.textContent = ride.name ? ride.name + " · " + label : label;
       select.appendChild(option);
     });
     $("ride-picker").hidden = false;
@@ -1420,6 +1514,23 @@
       drawSpeedChart();
       if (state.map) state.map.invalidateSize();
     });
+    $("dash-fullscreen").addEventListener("click", function (event) {
+      event.stopPropagation();
+      toggleDashboardFullscreen();
+    });
+    ["fullscreenchange", "webkitfullscreenchange"].forEach(function (name) {
+      document.addEventListener(name, function () {
+        updateFullscreenButton();
+        fitDashboard();
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && $("dash-fit").classList.contains("fullscreen-fallback")) {
+        $("dash-fit").classList.remove("fullscreen-fallback");
+        updateFullscreenButton();
+        fitDashboard();
+      }
+    });
     fitDashboard();
   }
 
@@ -1440,13 +1551,17 @@
     var naturalHeight = dash.offsetHeight;
     if (!naturalHeight) return;
 
-    var sideBySide = window.innerWidth > 1180;
+    var fullscreen = isDashboardFullscreen();
+    var sideBySide = window.innerWidth > 1180 || fullscreen;
     var bottomGap = 10;
     var top = fit.getBoundingClientRect().top + window.scrollY;
     var availableHeight;
     var maxWidth;
 
-    if (sideBySide) {
+    if (fullscreen) {
+      maxWidth = Math.max(1, fit.clientWidth - 24);
+      availableHeight = Math.max(1, fit.clientHeight - 24);
+    } else if (sideBySide) {
       grid.style.removeProperty("--dash-col");
       var leftWidth = 290;
       grid.style.setProperty("--left-col", leftWidth + "px");
@@ -1477,7 +1592,18 @@
     scaler.style.transform = "scale(" + scale + ")";
     fit.style.width = width + "px";
     fit.style.height = height + "px";
-    if (sideBySide) grid.style.setProperty("--dash-col", Math.ceil(width) + "px");
+    if (fullscreen) {
+      fit.style.width = "";
+      fit.style.height = "";
+      scaler.style.left = Math.max(0, (fit.clientWidth - width) / 2) + "px";
+      scaler.style.top = Math.max(0, (fit.clientHeight - height) / 2) + "px";
+    } else {
+      scaler.style.left = "";
+      scaler.style.top = "";
+    }
+    if (!fullscreen && sideBySide) {
+      grid.style.setProperty("--dash-col", Math.ceil(width) + "px");
+    }
     if (state.map) state.map.invalidateSize();
   }
 
