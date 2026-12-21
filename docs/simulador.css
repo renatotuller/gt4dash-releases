@@ -839,7 +839,7 @@
   .sim-grid {
     flex: 1;
     min-height: 0;
-    grid-template-columns: var(--left-col, 340px) minmax(320px, 1fr) var(--dash-col, minmax(300px, 1fr));
+    grid-template-columns: var(--left-col, 290px) minmax(320px, 1fr) var(--dash-col, minmax(300px, 1fr));
     grid-template-rows: minmax(0, 1fr);
     align-items: stretch;
     gap: 12px;
@@ -975,7 +975,7 @@
 
 @media (max-width: 1180px) {
   .sim-grid {
-    grid-template-columns: 300px minmax(320px, 1.6fr);
+    grid-template-columns: 270px minmax(320px, 1.6fr);
   }
   .sim-right {
     grid-column: 1 / -1;

@@ -1122,7 +1122,7 @@
 
     if (sideBySide) {
       grid.style.removeProperty("--dash-col");
-      var leftWidth = 340;
+      var leftWidth = 290;
       grid.style.setProperty("--left-col", leftWidth + "px");
       var gridWidth = grid.getBoundingClientRect().width;
       maxWidth = gridWidth - leftWidth - 320 - 24;
