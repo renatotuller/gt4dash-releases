@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Simulador - GT4 Dash</title>
-  <meta name="description" content="Simulador de passeios do GT4 Dash: envie a exportação de passeios e acompanhe o mapa, a telemetria e o painel dos velocímetros." />
+  <title>Visualizador de Passeios - GT4 Dash</title>
+  <meta name="description" content="Visualizador de Passeios do GT4 Dash: envie a exportação de passeios e acompanhe o mapa, a telemetria e o painel dos velocímetros." />
   <link rel="stylesheet" href="site.css?v=20261219g" />
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="simulador.css?v=2" />
+  <link rel="stylesheet" href="simulador.css?v=9" />
   <script src="vendor/leaflet/leaflet.js"></script>
 </head>
 <body class="sim-body">
@@ -16,7 +16,7 @@
       <div class="hero-top">
         <div class="hero-brand">
           <h1 class="brand">GT4<span>Dash</span></h1>
-          <p class="tag" data-i18n="tag">Simulador de passeios</p>
+          <p class="tag" data-i18n="tag">Visualizador de Passeios</p>
         </div>
         <p class="lang" id="sim-lang">
           <a href="simulador.html?lang=pt" data-lang="pt">PT</a>
@@ -34,7 +34,7 @@
       </div>
     </header>
 
-    <section class="sim-grid" aria-label="Simulador">
+    <section class="sim-grid" aria-label="Visualizador de Passeios">
       <aside class="sim-col sim-left">
         <section class="sim-panel upload-panel">
           <h2 data-i18n="uploadTitle">Enviar arquivo do passeio</h2>
@@ -97,17 +97,27 @@
 
       <aside class="sim-col sim-right">
         <section class="dash" id="dashboard" aria-label="Painel principal">
+          <div class="dash-streaks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="dash-header">
             <div>
               <div class="dash-brand">GT4<span>Dash</span></div>
               <div class="dash-tag" data-i18n="scooter">Patinete elétrico</div>
             </div>
-            <div class="dash-unit">AUTO · km/h</div>
-            <div class="dash-official" data-i18n="official">App oficial</div>
+            <div class="dash-unit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-6"/></svg><span>AUTO · km/h</span></div>
+            <div class="dash-header-space" aria-hidden="true"></div>
           </div>
           <div class="dash-status">
-            <span class="status-dot"></span>
+            <svg class="status-link" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="8.5" height="8" rx="4"/><rect x="13.5" y="8" width="8.5" height="8" rx="4"/><path d="M9 12h6"/></svg>
             <strong data-i18n="recorded">Passeio gravado</strong>
+            <span class="status-sep"></span>
+            <span class="status-name">GT4DUAL</span>
+            <span class="status-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="si-rear"><path d="M18 6l-8 3v6l8 3z"/><path d="M7 7l-4-2M7 12H2M7 17l-4 2"/></svg>
+              <svg viewBox="0 0 24 24" class="si-charge"><path d="M13 2L6 13h5l-1 9 8-12h-5z"/></svg>
+              <svg viewBox="0 0 24 24" class="si-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+              <svg viewBox="0 0 24 24" class="si-arrow"><path d="M2 12l9-8v4h11v8H11v4z" fill="currentColor" stroke="none"/></svg>
+              <svg viewBox="0 0 24 24" class="si-arrow"><path d="M22 12l-9-8v4H2v8h11v4z" fill="currentColor" stroke="none"/></svg>
+            </span>
             <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
 
@@ -115,22 +125,45 @@
             <div class="gauge-main">
               <svg viewBox="0 0 300 250" class="gauge" aria-hidden="true">
                 <defs>
-                  <linearGradient id="mainGrad" x1="0" y1="1" x2="1" y2="0">
+                  <linearGradient id="mainGrad" gradientUnits="userSpaceOnUse" x1="38" y1="145" x2="262" y2="145">
                     <stop offset="0" stop-color="#1687ff" />
-                    <stop offset="0.45" stop-color="#19d3f0" />
-                    <stop offset="0.75" stop-color="#d7c45a" />
-                    <stop offset="1" stop-color="#ff8a1f" />
+                    <stop offset="0.28" stop-color="#19d3f0" />
+                    <stop offset="0.55" stop-color="#87dfff" />
+                    <stop offset="0.78" stop-color="#ff9a2e" />
+                    <stop offset="1" stop-color="#ff7a00" />
                   </linearGradient>
+                  <linearGradient id="mainActive" gradientUnits="userSpaceOnUse" x1="38" y1="145" x2="262" y2="145">
+                    <stop offset="0" stop-color="#19d3f0" />
+                    <stop offset="1" stop-color="#1687ff" />
+                  </linearGradient>
+                  <radialGradient id="mainFace" cx="50%" cy="58%" r="55%">
+                    <stop offset="0" stop-color="#0a1a2c" />
+                    <stop offset="0.7" stop-color="#081421" />
+                    <stop offset="1" stop-color="#081421" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="mainZone" cx="50%" cy="58%" r="52%">
+                    <stop offset="0" id="zone-stop-0" stop-color="#ff3b30" stop-opacity="0" />
+                    <stop offset="0.58" id="zone-stop-1" stop-color="#ff3b30" stop-opacity="0" />
+                    <stop offset="1" stop-color="#ff3b30" stop-opacity="0" />
+                  </radialGradient>
+                  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="3.2" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
                 </defs>
-                <path id="main-track" class="gauge-track" />
-                <path id="main-arc" class="gauge-arc" stroke="url(#mainGrad)" />
+                <circle cx="150" cy="145" r="126" fill="url(#mainFace)" />
+                <circle id="main-zone" cx="150" cy="145" r="104" fill="url(#mainZone)" />
+                <path id="main-track" class="gauge-track" stroke="url(#mainGrad)" filter="url(#glow)" />
+                <path id="main-inner" class="gauge-inner" />
+                <path id="main-arc" class="gauge-arc" stroke="url(#mainActive)" filter="url(#glow)" />
                 <g id="main-ticks"></g>
-                <text x="150" y="92" class="top-label">TOP</text>
-                <text x="150" y="116" id="main-top" class="top-value">0,0</text>
-                <line id="main-needle" class="needle" x1="150" y1="145" x2="150" y2="48" />
-                <circle cx="150" cy="145" r="9" class="needle-hub" />
-                <text x="150" y="190" id="main-speed" class="speed-value">0,0</text>
-                <text x="150" y="211" class="unit-label">km/h</text>
+                <text x="150" y="104" class="top-label">TOP</text>
+                <text x="150" y="126" id="main-top" class="top-value">0,0</text>
+                <text x="150" y="192" id="main-speed" class="speed-value">0,0</text>
+                <line id="main-needle" class="needle" x1="150" y1="145" x2="150" y2="48" filter="url(#glow)" />
+                <circle cx="150" cy="145" r="9" class="needle-hub-ring" filter="url(#glow)" />
+                <circle cx="150" cy="145" r="5.5" class="needle-hub" />
+                <text x="150" y="207" class="unit-label">km/h</text>
               </svg>
               <div class="gear-plate">
                 <span data-i18n="gear">Marcha</span>
@@ -141,73 +174,123 @@
             </div>
 
             <div class="gauge-side">
-              <div class="sprint"><span id="dash-sprint">0,0</span><small>s</small><em>0→40 km/h</em></div>
-              <svg viewBox="0 0 220 200" class="gauge gauge-gps" aria-hidden="true">
+              <div class="sprint"><span id="dash-sprint">-</span><small>s</small><em>0→40 km/h</em></div>
+              <svg viewBox="0 0 220 210" class="gauge gauge-gps" aria-hidden="true">
                 <defs>
-                  <linearGradient id="gpsGrad" x1="0" y1="1" x2="1" y2="0">
-                    <stop offset="0" stop-color="#1687ff" />
-                    <stop offset="0.55" stop-color="#19d3f0" />
-                    <stop offset="1" stop-color="#7ae8f8" />
-                  </linearGradient>
+                  <filter id="gpsGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="2.6" result="b" />
+                    <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
                 </defs>
-                <path id="gps-track" class="gauge-track" />
-                <path id="gps-arc" class="gauge-arc" stroke="url(#gpsGrad)" />
+                <path id="gps-track" class="gauge-track gps-track" filter="url(#gpsGlow)" />
+                <path id="gps-arc" class="gauge-arc gps-arc" filter="url(#gpsGlow)" />
                 <g id="gps-ticks"></g>
-                <text x="110" y="70" class="top-label">TOP</text>
-                <text x="110" y="90" id="gps-top" class="top-value">0</text>
-                <line id="gps-needle" class="needle gps-needle" x1="110" y1="112" x2="110" y2="42" />
-                <circle cx="110" cy="112" r="7" class="needle-hub gps-hub" />
-                <text x="110" y="148" id="gps-speed" class="speed-value gps-speed">0</text>
-                <text x="110" y="166" class="unit-label gps-label">GPS</text>
-                <text x="110" y="184" id="gps-accuracy" class="accuracy">-</text>
+                <text x="110" y="78" class="top-label gps-top-label">TOP</text>
+                <text x="110" y="98" id="gps-top" class="top-value gps-top-value">0</text>
+                <text x="110" y="144" id="gps-speed" class="speed-value gps-speed">0</text>
+                <line id="gps-needle" class="needle gps-needle" x1="110" y1="116" x2="110" y2="42" />
+                <circle cx="110" cy="116" r="5" class="needle-hub gps-hub" />
+                <text x="110" y="163" class="unit-label gps-label">GPS</text>
+                <g id="gps-quality">
+                  <circle id="gps-led" cx="82" cy="179" r="4" />
+                  <text x="91" y="183" id="gps-accuracy" class="accuracy" text-anchor="start">BUSCANDO</text>
+                </g>
               </svg>
             </div>
           </div>
 
           <div class="tilt-card">
-            <div class="tilt-item">
-              <b id="dash-pitch">-</b>
-              <svg viewBox="0 0 70 40" aria-hidden="true"><g id="pitch-icon"><path d="M8 30 H48 L58 18" /><circle cx="17" cy="30" r="6" /><circle cx="49" cy="30" r="6" /><path d="M51 30 L59 12 H66" /></g></svg>
-              <span data-i18n="pitch">Inclinação</span>
+            <div class="tilt-item pitch-item">
+              <div class="tilt-value">
+                <b id="dash-pitch">-</b>
+                <span data-i18n="pitch">Inclinação</span>
+              </div>
+              <svg viewBox="0 0 100 64" aria-hidden="true" class="pitch-svg">
+                <line x1="4" y1="52" x2="96" y2="52" class="level-ref" />
+                <g id="pitch-icon">
+                  <path d="M6 52 H94" class="ground" />
+                  <path d="M10 56 l-3 4 M20 56 l-3 4 M30 56 l-3 4 M40 56 l-3 4 M50 56 l-3 4 M60 56 l-3 4 M70 56 l-3 4 M80 56 l-3 4 M90 56 l-3 4" class="ground-hatch" />
+                  <path d="M13 43 a8 8 0 0 1 15 -3" />
+                  <path d="M69 40 a8 8 0 0 1 14 4" />
+                  <circle cx="21" cy="45" r="7" />
+                  <circle cx="76" cy="45" r="7" />
+                  <circle cx="21" cy="45" r="3.8" />
+                  <circle cx="76" cy="45" r="3.8" />
+                  <path d="M22 39 H74 M22 42 H74" />
+                  <path d="M76 45 L69 15 M73 44 L66 16" />
+                  <path d="M62 14 L75 16" />
+                  <path d="M62 14 L65 14.5" stroke-width="4" />
+                  <circle cx="71" cy="22" r="1.5" fill="#e8f4ff" stroke="none" />
+                </g>
+              </svg>
             </div>
             <div class="tilt-item altitude">
               <span data-i18n="altitude">Altitude</span>
               <b id="dash-altitude">-</b>
             </div>
-            <div class="tilt-item">
-              <svg viewBox="0 0 70 40" aria-hidden="true"><g id="roll-icon"><path d="M12 12 H58" /><path d="M35 12 V30" /><path d="M18 34 H52" /></g></svg>
-              <b id="dash-roll">-</b>
-              <span data-i18n="roll">Rolagem</span>
+            <div class="tilt-item roll-item">
+              <svg viewBox="0 0 100 64" aria-hidden="true" class="roll-svg">
+                <path d="M6 52 H94" class="ground" />
+                <path d="M10 56 l-3 4 M20 56 l-3 4 M30 56 l-3 4 M40 56 l-3 4 M50 56 l-3 4 M60 56 l-3 4 M70 56 l-3 4 M80 56 l-3 4 M90 56 l-3 4" class="ground-hatch" />
+                <g id="roll-icon">
+                  <path d="M35 30 H65 M35 30 L39 34 H61 L65 30" />
+                  <path d="M42 25 a8 10 0 0 1 16 0" />
+                  <rect x="46" y="29" width="8" height="23" rx="3" />
+                  <path d="M48 27 V12 M52 27 V12" />
+                  <path d="M27 12 H73 M27 12 V17 M73 12 V17" />
+                  <circle cx="50" cy="20" r="1.8" fill="#e8f4ff" stroke="none" />
+                </g>
+              </svg>
+              <div class="tilt-value">
+                <b id="dash-roll">-</b>
+                <span data-i18n="roll">Rolagem</span>
+              </div>
             </div>
           </div>
 
           <div class="metric-row">
-            <div class="metric battery"><span data-i18n="battery">Bateria</span><b id="dash-battery">-</b><div class="bars" id="battery-bars"></div></div>
-            <div class="metric power"><span data-i18n="power">Potência</span><b id="dash-power">-</b><div class="bars" id="power-bars"></div></div>
-            <div class="metric trip"><span data-i18n="trip">Viagem</span><b id="dash-trip">-</b></div>
+            <div class="metric battery" id="card-battery">
+              <div class="metric-head">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="17" height="12" rx="2"/><path d="M21 10v4"/></svg>
+                <span data-i18n="battery">Bateria</span>
+                <span class="dots"><i class="on"></i><i></i></span>
+              </div>
+              <b id="dash-battery">-</b>
+              <div class="bars" id="battery-bars"></div>
+            </div>
+            <div class="metric power" id="card-power">
+              <div class="metric-head">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L6 13h5l-1 9 8-12h-5z"/></svg>
+                <span data-i18n="power">Potência</span>
+                <span class="dots"><i class="on"></i><i></i><i></i></span>
+              </div>
+              <b id="dash-power">-</b>
+              <div class="bars" id="power-bars"></div>
+            </div>
+            <div class="metric trip" id="card-trip">
+              <div class="metric-head">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20H21M5 20V13H9V20M11 20V8H15V20M17 20V4H21V20"/></svg>
+                <span data-i18n="trip">Viagem</span>
+                <span class="dots"><i class="on"></i><i></i><i></i></span>
+              </div>
+              <b id="dash-trip">-</b>
+            </div>
           </div>
 
           <div class="chip-row">
-            <div class="chip" id="chip-light" data-i18n="light">Farol</div>
-            <div class="chip" id="chip-motor">Motor</div>
+            <div class="chip chip-light" id="chip-light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l9 3v6l-9 3z"/><path d="M16 7l5-2M16 12h6M16 17l5 2"/></svg><span data-i18n="light">Farol</span><i class="led"></i></div>
+            <div class="chip chip-motor" id="chip-motor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="2.5"/><circle cx="15" cy="12" r="2.5"/></svg><span id="chip-motor-label">Motor</span><i class="led"></i></div>
           </div>
           <div class="chip-row four">
-            <div class="chip" id="chip-lock" data-i18n="lock">Trava</div>
-            <div class="chip" id="chip-cruise" data-i18n="cruise">Cruzeiro</div>
-            <div class="chip" id="chip-brake" data-i18n="brake">Freio</div>
-            <div class="chip" id="chip-fault" data-i18n="fault">Falha</div>
-          </div>
-          <div class="nav-row" aria-hidden="true">
-            <span class="nav bluetooth"><svg viewBox="0 0 24 24"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></span>
-            <span class="nav target"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></span>
-            <span class="nav chart"><svg viewBox="0 0 24 24"><path d="M4 20V12M10 20V6M16 20V10M21 20H3"/></svg></span>
-            <span class="nav settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>
-            <span class="nav screen"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 21h4"/></svg></span>
+            <div class="chip chip-lock" id="chip-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="lock">Trava</span><i class="led"></i></div>
+            <div class="chip chip-cruise" id="chip-cruise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l5-5"/></svg><span><span data-i18n="cruise">Cruzeiro</span> ›</span><i class="led"></i></div>
+            <div class="chip chip-brake" id="chip-brake"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/></svg><span data-i18n="brake">Freio</span><i class="led"></i></div>
+            <div class="chip chip-fault" id="chip-fault"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 9v5M12 17v.5"/></svg><span><span data-i18n="fault">Falha</span> ›</span><i class="led"></i></div>
           </div>
         </section>
       </aside>
     </section>
   </main>
-  <script src="simulador.js?v=3"></script>
+  <script src="simulador.js?v=8"></script>
 </body>
 </html>

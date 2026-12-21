@@ -3,15 +3,16 @@
 
   var I18N = {
     pt: {
-      tag: "Simulador de passeios", back: "Voltar", scooter: "Patinete elétrico", official: "App oficial",
+      tag: "Visualizador de Passeios", back: "Voltar", scooter: "Patinete elétrico",
       recorded: "Passeio gravado", gear: "Marcha", pitch: "Inclinação", altitude: "Altitude", roll: "Rolagem",
       battery: "Bateria", power: "Potência", trip: "Viagem", light: "Farol", lock: "Trava", cruise: "Cruzeiro",
-      brake: "Freio", fault: "Falha", uploadTitle: "Enviar arquivo do passeio",
+      brake: "Freio", fault: "Falha", searching: "BUSCANDO", uploadTitle: "Enviar arquivo do passeio",
       uploadHelp: "Use o arquivo de texto gerado pelo botão EXPORTAR do histórico de passeios do GT4 Dash.",
       dropTitle: "Escolher arquivo", dropSub: "ou arraste o arquivo .txt ou .csv para cá",
       privacy: "O arquivo é lido somente neste navegador e não é enviado a nenhum servidor.",
       chooseRide: "Passeio", telemetryTitle: "Dados telemétricos", summaryTitle: "Resumo do passeio",
       mapTitle: "Mapa do passeio", mapEmpty: "Envie um arquivo de passeio para ver o trajeto no mapa.",
+      layerMap: "Mapa", layerSatellite: "Satélite",
       noTrack: "Este passeio não tem trilha GPS para mostrar no mapa.",
       play: "Reproduzir", pause: "Pausar", rate: "Velocidade de reprodução",
       invalid: "Este arquivo não é uma exportação de passeios do GT4 Dash.",
@@ -28,15 +29,16 @@
       gears: ["Caminhada", "ECO", "Equilibrado", "Esportivo", "Esportivo 2", "Esportivo 3"]
     },
     en: {
-      tag: "Ride simulator", back: "Back", scooter: "Electric scooter", official: "Official app",
-      recorded: "Recorded ride", gear: "Gear", pitch: "Pitch", altitude: "Altitude", roll: "Roll",
-      battery: "Battery", power: "Power", trip: "Trip", light: "Headlight", lock: "Lock", cruise: "Cruise",
-      brake: "Brake", fault: "Fault", uploadTitle: "Upload ride file",
+      tag: "Ride Viewer", back: "Back", scooter: "Electric scooter",
+      recorded: "Recorded ride", gear: "Gear", pitch: "Tilt", altitude: "Altitude", roll: "Roll",
+      battery: "Battery", power: "Power", trip: "Trip", light: "Light", lock: "Lock", cruise: "Cruise",
+      brake: "Brake", fault: "Fault", searching: "SEEKING", uploadTitle: "Upload ride file",
       uploadHelp: "Use the text file created by the EXPORT button in the GT4 Dash ride history.",
       dropTitle: "Choose file", dropSub: "or drop a .txt or .csv file here",
       privacy: "The file is read only in this browser and is not sent to any server.",
       chooseRide: "Ride", telemetryTitle: "Telemetry data", summaryTitle: "Ride summary",
       mapTitle: "Ride map", mapEmpty: "Upload a ride file to see the route on the map.",
+      layerMap: "Map", layerSatellite: "Satellite",
       noTrack: "This ride has no GPS track to show on the map.",
       play: "Play", pause: "Pause", rate: "Playback speed",
       invalid: "This file is not a GT4 Dash ride export.",
@@ -53,15 +55,16 @@
       gears: ["Walk", "ECO", "Balanced", "Sport", "Sport 2", "Sport 3"]
     },
     es: {
-      tag: "Simulador de paseos", back: "Volver", scooter: "Patinete eléctrico", official: "App oficial",
-      recorded: "Paseo grabado", gear: "Marcha", pitch: "Inclinación", altitude: "Altitud", roll: "Balanceo",
-      battery: "Batería", power: "Potencia", trip: "Viaje", light: "Faro", lock: "Bloqueo", cruise: "Crucero",
-      brake: "Freno", fault: "Fallo", uploadTitle: "Subir archivo del paseo",
+      tag: "Visualizador de paseos", back: "Volver", scooter: "Patinete eléctrico",
+      recorded: "Paseo grabado", gear: "Marcha", pitch: "Inclin.", altitude: "Altitud", roll: "Balanceo",
+      battery: "Batería", power: "Potencia", trip: "Viaje", light: "Farola", lock: "Bloqueo", cruise: "Crucero",
+      brake: "Freno", fault: "Falla", searching: "BUSCANDO", uploadTitle: "Subir archivo del paseo",
       uploadHelp: "Usa el archivo de texto generado por el botón EXPORTAR del historial de paseos de GT4 Dash.",
       dropTitle: "Elegir archivo", dropSub: "o arrastra aquí el archivo .txt o .csv",
       privacy: "El archivo se lee solo en este navegador y no se envía a ningún servidor.",
       chooseRide: "Paseo", telemetryTitle: "Datos de telemetría", summaryTitle: "Resumen del paseo",
       mapTitle: "Mapa del paseo", mapEmpty: "Sube un archivo de paseo para ver el recorrido en el mapa.",
+      layerMap: "Mapa", layerSatellite: "Satélite",
       noTrack: "Este paseo no tiene recorrido GPS para mostrar en el mapa.",
       play: "Reproducir", pause: "Pausar", rate: "Velocidad de reproducción",
       invalid: "Este archivo no es una exportación de paseos de GT4 Dash.",
@@ -78,15 +81,16 @@
       gears: ["Caminata", "ECO", "Equilibrado", "Deportivo", "Deportivo 2", "Deportivo 3"]
     },
     fr: {
-      tag: "Simulateur de trajets", back: "Retour", scooter: "Trottinette électrique", official: "App officielle",
+      tag: "Visualiseur de trajets", back: "Retour", scooter: "Trottinette électrique",
       recorded: "Trajet enregistré", gear: "Vitesse", pitch: "Inclinaison", altitude: "Altitude", roll: "Roulis",
-      battery: "Batterie", power: "Puissance", trip: "Trajet", light: "Phare", lock: "Verrou", cruise: "Régulateur",
-      brake: "Frein", fault: "Défaut", uploadTitle: "Envoyer le fichier du trajet",
+      battery: "Batterie", power: "Puissance", trip: "Trajet", light: "Phare", lock: "Verrou", cruise: "Régul.",
+      brake: "Frein", fault: "Panne", searching: "RECHERCHE", uploadTitle: "Envoyer le fichier du trajet",
       uploadHelp: "Utilisez le fichier texte créé par le bouton EXPORTER de l'historique des trajets de GT4 Dash.",
       dropTitle: "Choisir un fichier", dropSub: "ou déposez ici le fichier .txt ou .csv",
       privacy: "Le fichier est lu uniquement dans ce navigateur et n'est envoyé à aucun serveur.",
       chooseRide: "Trajet", telemetryTitle: "Données de télémétrie", summaryTitle: "Résumé du trajet",
       mapTitle: "Carte du trajet", mapEmpty: "Envoyez un fichier de trajet pour voir le parcours sur la carte.",
+      layerMap: "Carte", layerSatellite: "Satellite",
       noTrack: "Ce trajet n'a pas de trace GPS à afficher sur la carte.",
       play: "Lire", pause: "Pause", rate: "Vitesse de lecture",
       invalid: "Ce fichier n'est pas une exportation de trajets de GT4 Dash.",
@@ -103,15 +107,16 @@
       gears: ["Marche", "ECO", "Équilibré", "Sport", "Sport 2", "Sport 3"]
     },
     zh: {
-      tag: "行程模拟器", back: "返回", scooter: "电动滑板车", official: "官方应用",
-      recorded: "已记录行程", gear: "挡位", pitch: "俯仰", altitude: "海拔", roll: "横滚",
+      tag: "行程查看器", back: "返回", scooter: "电动滑板车",
+      recorded: "已记录行程", gear: "挡位", pitch: "俯仰", altitude: "海拔", roll: "侧倾",
       battery: "电池", power: "功率", trip: "里程", light: "大灯", lock: "锁车", cruise: "巡航",
-      brake: "刹车", fault: "故障", uploadTitle: "上传行程文件",
+      brake: "刹车", fault: "故障", searching: "定位中", uploadTitle: "上传行程文件",
       uploadHelp: "请使用 GT4 Dash 行程历史中“导出”按钮生成的文本文件。",
       dropTitle: "选择文件", dropSub: "或将 .txt 或 .csv 文件拖到这里",
       privacy: "文件仅在此浏览器中读取，不会上传到任何服务器。",
       chooseRide: "行程", telemetryTitle: "遥测数据", summaryTitle: "行程摘要",
       mapTitle: "行程地图", mapEmpty: "上传行程文件后即可在地图上查看路线。",
+      layerMap: "地图", layerSatellite: "卫星",
       noTrack: "此行程没有可在地图上显示的 GPS 轨迹。",
       play: "播放", pause: "暂停", rate: "播放速度",
       invalid: "此文件不是 GT4 Dash 的行程导出文件。",
@@ -414,6 +419,24 @@
     return Math.round(sample.motorTemp) + " °C";
   }
 
+  function signedDeg(value) {
+    var rounded = Math.round(value);
+    if (rounded === 0) return "+0°";
+    return (rounded > 0 ? "+" : "") + rounded + "°";
+  }
+
+  function centerGpsQuality() {
+    var text = $("gps-accuracy");
+    var led = $("gps-led");
+    var width = 0;
+    try { width = text.getComputedTextLength(); } catch (e) { width = text.textContent.length * 7; }
+    var ledR = 4;
+    var gap = 6;
+    var start = 110 - (ledR * 2 + gap + width) / 2;
+    led.setAttribute("cx", (start + ledR).toFixed(1));
+    text.setAttribute("x", (start + ledR * 2 + gap).toFixed(1));
+  }
+
   function polar(cx, cy, r, angleDeg) {
     var a = angleDeg * Math.PI / 180;
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
@@ -427,25 +450,74 @@
   }
 
   var GAUGES = {
-    main: { cx: 150, cy: 145, r: 112, start: 140, sweep: 260, max: 80, step: 10, track: "main-track", arc: "main-arc", ticks: "main-ticks", needle: "main-needle", labelSize: 13 },
-    gps: { cx: 110, cy: 112, r: 82, start: 140, sweep: 260, max: 80, step: 20, track: "gps-track", arc: "gps-arc", ticks: "gps-ticks", needle: "gps-needle", labelSize: 12 }
+    main: { cx: 150, cy: 145, r: 112, start: 150, sweep: 240, max: 80, step: 10, minor: 5, track: "main-track", arc: "main-arc", ticks: "main-ticks", needle: "main-needle", labelSize: 13, labelInset: 34, majorInset: 20, minorInset: 11, tickOuter: 4, needleInset: 38 },
+    gps: { cx: 110, cy: 116, r: 84, start: 150, sweep: 240, max: 80, step: 20, minor: 10, track: "gps-track", arc: "gps-arc", ticks: "gps-ticks", needle: "gps-needle", labelSize: 14, labelInset: 28, majorInset: 17, minorInset: 11, tickOuter: 4, needleInset: 24 }
   };
 
+  function svgEl(name) {
+    return document.createElementNS("http://www.w3.org/2000/svg", name);
+  }
+
+  function mixColor(a, b, f) {
+    var pa = [parseInt(a.slice(1, 3), 16), parseInt(a.slice(3, 5), 16), parseInt(a.slice(5, 7), 16)];
+    var pb = [parseInt(b.slice(1, 3), 16), parseInt(b.slice(3, 5), 16), parseInt(b.slice(5, 7), 16)];
+    return "#" + pa.map(function (c, i) {
+      var v = Math.round(c + (pb[i] - c) * f);
+      return ("0" + v.toString(16)).slice(-2);
+    }).join("");
+  }
+
+  // Degradê circular do anel do app: ciano, azul, azul-claro, laranja e ciano.
+  function sweepColor(position) {
+    var stops = [[0, "#19d3f0"], [0.25, "#1687ff"], [0.5, "#87dfff"], [0.78, "#ff7a00"], [1, "#19d3f0"]];
+    for (var i = 1; i < stops.length; i++) {
+      if (position <= stops[i][0]) {
+        var f = (position - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]);
+        return mixColor(stops[i - 1][1], stops[i][1], f);
+      }
+    }
+    return "#19d3f0";
+  }
+
   function setupGauge(g) {
-    $(g.track).setAttribute("d", arcPath(g.cx, g.cy, g.r, g.start, g.start + g.sweep));
+    var track = $(g.track);
+    track.setAttribute("d", arcPath(g.cx, g.cy, g.r, g.start, g.start + g.sweep));
+    if (g === GAUGES.main) {
+      track.setAttribute("stroke", "none");
+      var old = document.getElementById("main-sweep");
+      if (old) old.remove();
+      var sweepGroup = svgEl("g");
+      sweepGroup.id = "main-sweep";
+      sweepGroup.setAttribute("filter", "url(#glow)");
+      var segments = 48;
+      for (var s = 0; s < segments; s++) {
+        var a0 = g.start + g.sweep * s / segments;
+        var a1 = g.start + g.sweep * (s + 1) / segments + 0.35;
+        var seg = svgEl("path");
+        seg.setAttribute("d", arcPath(g.cx, g.cy, g.r, a0, Math.min(a1, g.start + g.sweep)));
+        seg.setAttribute("class", "gauge-track");
+        seg.setAttribute("stroke", sweepColor((s + 0.5) / segments));
+        sweepGroup.appendChild(seg);
+      }
+      track.parentNode.insertBefore(sweepGroup, track.nextSibling);
+      var inner = $("main-inner");
+      inner.setAttribute("d", arcPath(g.cx, g.cy, g.r - 11, g.start, g.start + g.sweep));
+    }
     var group = $(g.ticks);
     group.innerHTML = "";
-    for (var v = 0; v <= g.max; v += g.step) {
+    for (var v = 0; v <= g.max; v += g.minor) {
       var angle = g.start + g.sweep * v / g.max;
-      var p1 = polar(g.cx, g.cy, g.r - 10, angle);
-      var p2 = polar(g.cx, g.cy, g.r - 20, angle);
-      var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      var major = v % g.step === 0;
+      var p1 = polar(g.cx, g.cy, g.r - (major ? g.majorInset : g.minorInset), angle);
+      var p2 = polar(g.cx, g.cy, g.r - g.tickOuter, angle);
+      var line = svgEl("line");
       line.setAttribute("x1", p1[0]); line.setAttribute("y1", p1[1]);
       line.setAttribute("x2", p2[0]); line.setAttribute("y2", p2[1]);
-      line.setAttribute("class", "tick");
+      line.setAttribute("class", major ? "tick" : "tick minor");
       group.appendChild(line);
-      var lp = polar(g.cx, g.cy, g.r - 34, angle);
-      var label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      if (!major) continue;
+      var lp = polar(g.cx, g.cy, g.r - g.labelInset, angle);
+      var label = svgEl("text");
       label.setAttribute("x", lp[0]);
       label.setAttribute("y", lp[1] + 4);
       label.setAttribute("class", "tick-label");
@@ -458,14 +530,87 @@
   function setGauge(g, value) {
     var v = Math.max(0, Math.min(g.max, value || 0));
     var end = g.start + Math.max(0.01, g.sweep * v / g.max);
-    $(g.arc).setAttribute("d", arcPath(g.cx, g.cy, g.r, g.start, end));
+    var arc = $(g.arc);
+    arc.setAttribute("d", arcPath(g.cx, g.cy, g.r, g.start, end));
+    arc.style.opacity = v / g.max > (g === GAUGES.main ? 0.002 : 0.01) ? "1" : "0";
     var angle = g.start + g.sweep * v / g.max;
-    var tip = polar(g.cx, g.cy, g.r - 18, angle);
+    var tip = polar(g.cx, g.cy, g.r - g.needleInset, angle);
     var needle = $(g.needle);
     needle.setAttribute("x1", g.cx);
     needle.setAttribute("y1", g.cy);
     needle.setAttribute("x2", tip[0]);
     needle.setAttribute("y2", tip[1]);
+    if (g === GAUGES.main) setSpeedZone(v);
+  }
+
+  function speedZone(speed) {
+    if (speed <= 10) return null;
+    var base;
+    if (speed < 25) base = mixColor("#2eff7a", "#ff7a00", (speed - 10) / 15);
+    else if (speed < 45) base = mixColor("#ff7a00", "#ff3b30", (speed - 25) / 20);
+    else base = "#ff3b30";
+    var alpha;
+    if (speed < 13) alpha = (speed - 10) / 3 * 170;
+    else if (speed < 45) alpha = 170 + (speed - 13) / 32 * 30;
+    else alpha = 200;
+    return { color: base, alpha: alpha / 255 };
+  }
+
+  function setSpeedZone(speed) {
+    var zone = speedZone(speed);
+    var s0 = $("zone-stop-0");
+    var s1 = $("zone-stop-1");
+    if (!zone) {
+      s0.setAttribute("stop-opacity", "0");
+      s1.setAttribute("stop-opacity", "0");
+      return;
+    }
+    s0.setAttribute("stop-color", zone.color);
+    s1.setAttribute("stop-color", zone.color);
+    s0.setAttribute("stop-opacity", zone.alpha.toFixed(3));
+    s1.setAttribute("stop-opacity", (zone.alpha * 0.3).toFixed(3));
+  }
+
+  function rgba(hex, alpha) {
+    return "rgba(" + parseInt(hex.slice(1, 3), 16) + "," + parseInt(hex.slice(3, 5), 16) + "," + parseInt(hex.slice(5, 7), 16) + "," + alpha.toFixed(3) + ")";
+  }
+
+  function setCardColor(id, color, tint, fraction) {
+    var card = $(id);
+    card.style.setProperty("--accent", color);
+    if (tint && fraction > 0) {
+      card.style.backgroundImage = "linear-gradient(" + rgba(tint, fraction) + ", " + rgba(tint, fraction) + "), linear-gradient(180deg, #0b1b2a, #07111c)";
+    } else {
+      card.style.backgroundImage = "";
+    }
+  }
+
+  function setBatteryCard(value) {
+    if (value === null || value === undefined) {
+      setCardColor("card-battery", "#3de04a", null, 0);
+      return;
+    }
+    if (value >= 70) setCardColor("card-battery", "#3de04a", "#3de04a", 0.15);
+    else if (value >= 50) setCardColor("card-battery", "#ff7a00", "#ff7a00", 0.22);
+    else setCardColor("card-battery", "#ff4d4d", "#ff4d4d", 0.30);
+  }
+
+  function setPowerCard(watts, singleMotor) {
+    if (watts === null || watts === undefined) {
+      setCardColor("card-power", "#19d3f0", null, 0);
+      return;
+    }
+    if (watts < 0) {
+      setCardColor("card-power", "#3de04a", "#3de04a", 0.16);
+      return;
+    }
+    var peak = singleMotor === 1 ? 1200 : 2400;
+    var zone = speedZone(watts / peak * 45);
+    if (!zone) {
+      setCardColor("card-power", "#19d3f0", null, 0);
+      return;
+    }
+    setCardColor("card-power", zone.color, zone.color, 0.12 + zone.alpha * 0.16);
   }
 
   function setRows(target, rows) {
@@ -588,10 +733,24 @@
     if (state.map || typeof L === "undefined") return state.map;
     state.map = L.map("map", { zoomControl: true, attributionControl: true });
     state.map.zoomControl.setPosition("topright");
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    var street = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: "&copy; OpenStreetMap"
-    }).addTo(state.map);
+    });
+    var imagery = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "Imagens &copy; Esri, Maxar, Earthstar Geographics e comunidade GIS"
+    });
+    var labels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "Nomes &copy; Esri"
+    });
+    var satellite = L.layerGroup([imagery, labels]);
+    street.addTo(state.map);
+    var layers = {};
+    layers[t.layerMap] = street;
+    layers[t.layerSatellite] = satellite;
+    L.control.layers(layers, null, { position: "topleft", collapsed: false }).addTo(state.map);
     state.map.setView([-15.8, -47.9], 4);
     return state.map;
   }
@@ -688,28 +847,41 @@
     $("dash-sprint").textContent = sprint === null ? "-" : fmt(sprint, 1);
     $("main-speed").textContent = fmt(speed || 0, 1);
     $("gps-speed").textContent = fmt(gpsSpeed || 0, 0);
-    $("gps-accuracy").textContent = accuracy === null || accuracy === undefined ? "" : "±" + fmt(accuracy, 0, "m");
+    var quality = $("gps-quality");
+    if (accuracy === null || accuracy === undefined || !Number.isFinite(accuracy)) {
+      $("gps-accuracy").textContent = t.searching;
+      quality.setAttribute("class", "searching");
+    } else {
+      $("gps-accuracy").textContent = "±" + fmt(accuracy, 0, "m");
+      quality.setAttribute("class", accuracy <= 20 ? "good" : (accuracy <= 50 ? "weak" : "weak"));
+    }
+    centerGpsQuality();
 
     $("dash-gear").textContent = sample.gear === null || sample.gear === undefined ? "-" : String(sample.gear);
     $("dash-gear-name").textContent = sample.gear === null || sample.gear === undefined ? "" : (t.gears[sample.gear] || "");
     var motor = $("dash-motor");
-    motor.textContent = "MOTOR " + displayTemp(sample);
+    motor.textContent = t.motorMode.toUpperCase() + " " + displayTemp(sample);
     var color = tempColor(sample.motorTemp);
     motor.style.color = color;
 
-    $("dash-pitch").textContent = sample.pitch === null || sample.pitch === undefined ? "-" : (sample.pitch > 0 ? "+" : "") + fmt(sample.pitch, 0, "°");
-    $("dash-roll").textContent = sample.roll === null || sample.roll === undefined ? "-" : (sample.roll > 0 ? "+" : "") + fmt(sample.roll, 0, "°");
-    $("dash-altitude").textContent = fmt(altitude, 0, "m");
-    $("pitch-icon").setAttribute("transform", "rotate(" + (-(sample.pitch || 0)) + " 35 28)");
-    $("roll-icon").setAttribute("transform", "rotate(" + (sample.roll || 0) + " 35 22)");
+    $("dash-pitch").textContent = sample.pitch === null || sample.pitch === undefined ? "-" : signedDeg(sample.pitch);
+    $("dash-roll").textContent = sample.roll === null || sample.roll === undefined ? "-" : signedDeg(sample.roll);
+    $("dash-altitude").innerHTML = altitude === null || altitude === undefined ? "-" : fmt(altitude, 0) + " <small>m</small>";
+    var pitchAngle = Math.max(-45, Math.min(45, sample.pitch || 0));
+    var rollAngle = Math.max(-45, Math.min(45, sample.roll || 0));
+    $("pitch-icon").setAttribute("transform", "rotate(" + (-pitchAngle) + " 50 52)");
+    $("roll-icon").setAttribute("transform", "rotate(" + rollAngle + " 50 52)");
 
-    $("dash-battery").textContent = fmt(sample.battery, 0, "%");
-    $("dash-power").innerHTML = (sample.power === null || sample.power === undefined ? "-" : fmt(sample.power, 0)) + " <small>W</small>";
-    $("dash-trip").innerHTML = (sample.trip === null || sample.trip === undefined ? "-" : fmt(sample.trip, 1)) + " <small>km</small>";
+    $("dash-battery").innerHTML = sample.battery === null || sample.battery === undefined ? "-" : fmt(sample.battery, 0) + " <small>%</small>";
+    $("dash-power").innerHTML = (sample.power === null || sample.power === undefined ? "-" : fmt(sample.power, 0) + " <small>W</small>");
+    $("dash-trip").innerHTML = (sample.trip === null || sample.trip === undefined ? "-" : fmt(sample.trip, 1) + " <small>km</small>");
     setBars("battery-bars", (sample.battery || 0) / 100, 10);
-    setBars("power-bars", Math.abs(sample.power || 0) / 3000, 10);
+    var powerPeak = sample.singleMotor === 1 ? 1200 : 2400;
+    setBars("power-bars", Math.abs(sample.power || 0) / powerPeak, 10);
+    setBatteryCard(sample.battery);
+    setPowerCard(sample.power, sample.singleMotor);
 
-    $("chip-motor").textContent = sample.singleMotor === 0 ? t.motorMode + " ×2" : t.motorMode + " ×1";
+    $("chip-motor-label").textContent = sample.singleMotor === 0 ? t.motorMode + " ×2" : (sample.singleMotor === 1 ? t.motorMode + " ×1" : t.motorMode);
     setChip("chip-light", sample.headlight === 1);
     setChip("chip-motor", sample.singleMotor === 0);
     setChip("chip-lock", sample.locked === 1);
@@ -798,11 +970,15 @@
       $("gps-speed").textContent = fmt(0, 0);
       $("main-top").textContent = fmt(0, 1);
       $("gps-top").textContent = fmt(0, 0);
-      $("gps-accuracy").textContent = "";
+      $("gps-accuracy").textContent = t.searching;
+      $("gps-quality").setAttribute("class", "searching");
+      centerGpsQuality();
+      setCardColor("card-battery", "#3de04a", null, 0);
+      setCardColor("card-power", "#19d3f0", null, 0);
       $("dash-sprint").textContent = "-";
       $("dash-gear").textContent = "-";
       $("dash-gear-name").textContent = "";
-      $("dash-motor").textContent = "MOTOR -";
+      $("dash-motor").textContent = t.motorMode.toUpperCase() + " -";
       $("dash-motor").style.color = "";
       $("dash-pitch").textContent = "-";
       $("dash-roll").textContent = "-";
@@ -812,7 +988,7 @@
       $("dash-trip").innerHTML = "-";
       setBars("battery-bars", 0, 10);
       setBars("power-bars", 0, 10);
-      $("chip-motor").textContent = t.motorMode;
+      $("chip-motor-label").textContent = t.motorMode;
       ["chip-light", "chip-motor", "chip-lock", "chip-cruise", "chip-brake"].forEach(function (id) { setChip(id, false); });
       setChip("chip-fault", false, false);
       $("clock").textContent = "0:00 / 0:00";
@@ -859,6 +1035,11 @@
     setupGauge(GAUGES.gps);
     setGauge(GAUGES.main, 0);
     setGauge(GAUGES.gps, 0);
+    $("gps-accuracy").textContent = t.searching;
+    centerGpsQuality();
+    setBatteryCard(null);
+    setPowerCard(null);
+    $("chip-motor-label").textContent = t.motorMode;
     ensureMap();
     setRows($("telemetry"), [[t.time, "-"], [t.speedBle, "-"], [t.speedGps, "-"], [t.power, "-"], [t.motorTemp, "-"]]);
     setRows($("summary"), [[t.duration, "-"], [t.distance, "-"], [t.peakTemp, "-"]]);
