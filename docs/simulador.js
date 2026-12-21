@@ -217,8 +217,9 @@
   }
 
   function isDashboardFullscreen() {
-    var fit = $("dash-fit");
-    return !!fit && (fullscreenElement() === fit || fit.classList.contains("fullscreen-fallback"));
+    var root = document.documentElement;
+    var active = fullscreenElement();
+    return active === root || active === document.body || root.classList.contains("page-fullscreen-fallback");
   }
 
   function updateFullscreenButton() {
@@ -233,8 +234,7 @@
   }
 
   function toggleDashboardFullscreen() {
-    var fit = $("dash-fit");
-    if (!fit) return;
+    var root = document.documentElement;
     if (isDashboardFullscreen()) {
       if (fullscreenElement()) {
         var exit = document.exitFullscreen || document.webkitExitFullscreen;
@@ -243,27 +243,29 @@
           if (exiting && exiting.catch) exiting.catch(function () {});
         }
       }
-      fit.classList.remove("fullscreen-fallback");
+      root.classList.remove("page-fullscreen-fallback");
       updateFullscreenButton();
       fitDashboard();
       return;
     }
-    var request = fit.requestFullscreen || fit.webkitRequestFullscreen;
+    var request = root.requestFullscreen || root.webkitRequestFullscreen;
+    function usePageFallback() {
+      root.classList.add("page-fullscreen-fallback");
+      updateFullscreenButton();
+      fitDashboard();
+      if (state.map) state.map.invalidateSize();
+    }
     if (request) {
       try {
-        var entering = request.call(fit);
+        var entering = request.call(root);
         if (entering && entering.catch) {
-          entering.catch(function () {
-            fit.classList.add("fullscreen-fallback");
-            updateFullscreenButton();
-            fitDashboard();
-          });
+          entering.catch(usePageFallback);
         }
       } catch (e) {
-        fit.classList.add("fullscreen-fallback");
+        usePageFallback();
       }
     } else {
-      fit.classList.add("fullscreen-fallback");
+      usePageFallback();
     }
     updateFullscreenButton();
     fitDashboard();
@@ -505,6 +507,13 @@
       fraction: f,
       bearing: bearing
     };
+  }
+
+  function gearDisplayName(gear) {
+    if (gear === null || gear === undefined || gear === "") return "-";
+    var index = Number(gear);
+    if (Number.isFinite(index) && t.gears[index]) return t.gears[index];
+    return t.gear + " " + gear;
   }
 
   function tempColor(tempC) {
@@ -852,19 +861,27 @@
         state.map.setView(pending, state.map.getZoom(), { animate: false });
       }
     });
-    var street = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    var tileOptions = {
       maxZoom: 19,
+      updateWhenIdle: false,
+      updateWhenZooming: false,
+      keepBuffer: 4
+    };
+    var street = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", Object.assign({
       attribution: "&copy; OpenStreetMap"
-    });
-    var imagery = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 19,
+    }, tileOptions));
+    var imagery = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", Object.assign({
       attribution: "Imagens &copy; Esri, Maxar, Earthstar Geographics e comunidade GIS"
-    });
-    var labels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
-      maxZoom: 19,
+    }, tileOptions));
+    var labels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", Object.assign({
       attribution: "Nomes &copy; Esri"
-    });
+    }, tileOptions));
+    state.tileLayers = [street, imagery, labels];
+    state.tileLayers.forEach(retryFailedTiles);
     var satellite = L.layerGroup([imagery, labels]);
+    state.map.on("zoomend baselayerchange", function () {
+      scheduleRoutePreload();
+    });
     street.addTo(state.map);
     var layers = {};
     layers[t.layerMap] = street;
@@ -911,6 +928,137 @@
     state.marker = L.marker(latlngs[0], { icon: scooterIcon(0), interactive: false }).addTo(map);
     map.invalidateSize();
     map.fitBounds(state.future.getBounds(), { padding: [28, 28], animate: false });
+    scheduleRoutePreload();
+  }
+
+  var tilePreload = {
+    requested: {},
+    images: [],
+    queue: [],
+    active: 0,
+    timer: null,
+    limit: 700
+  };
+
+  function retryFailedTiles(layer) {
+    layer.on("tileerror", function (event) {
+      var tile = event.tile;
+      if (!tile) return;
+      var tries = Number(tile.getAttribute("data-retry") || 0);
+      if (tries >= 2) return;
+      tile.setAttribute("data-retry", String(tries + 1));
+      var src = tile.getAttribute("src");
+      setTimeout(function () {
+        if (!src || !tile.isConnected) return;
+        tile.src = src;
+      }, 400 * (tries + 1));
+    });
+  }
+
+  function tileUrlFor(layer, coords) {
+    var template = layer._url || "";
+    var subdomains = layer.options.subdomains;
+    if (typeof subdomains === "string") subdomains = subdomains.split("");
+    var subdomain = subdomains && subdomains.length ? subdomains[Math.abs(coords.x + coords.y) % subdomains.length] : "";
+    return template
+      .replace("{s}", subdomain)
+      .replace("{z}", String(coords.z))
+      .replace("{x}", String(coords.x))
+      .replace("{y}", String(coords.y))
+      .replace("{r}", "");
+  }
+
+  function tileCoords(lat, lng, zoom) {
+    var n = Math.pow(2, zoom);
+    var latRad = lat * Math.PI / 180;
+    var x = Math.floor((lng + 180) / 360 * n);
+    var y = Math.floor((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n);
+    return { x: Math.max(0, Math.min(n - 1, x)), y: Math.max(0, Math.min(n - 1, y)), z: zoom };
+  }
+
+  function scheduleRoutePreload() {
+    if (tilePreload.timer) clearTimeout(tilePreload.timer);
+    tilePreload.timer = setTimeout(preloadRouteTiles, 250);
+  }
+
+  function preloadRouteTiles() {
+    tilePreload.timer = null;
+    var map = state.map;
+    var ride = state.ride;
+    if (!map || !ride || !ride.track.length || !state.tileLayers) return;
+    var zoom = Math.round(map.getZoom());
+    if (zoom < 10) return;
+    var keys = {};
+    var coordsList = [];
+    function add(x, y) {
+      var n = Math.pow(2, zoom);
+      if (x < 0 || y < 0 || x >= n || y >= n) return;
+      var key = zoom + "/" + x + "/" + y;
+      if (keys[key]) return;
+      keys[key] = true;
+      coordsList.push({ x: x, y: y, z: zoom });
+    }
+    var current = state.marker ? state.marker.getLatLng() : null;
+    var startIndex = 0;
+    if (current) {
+      var nearest = 0;
+      var nearestDist = Infinity;
+      for (var i = 0; i < ride.track.length; i++) {
+        var dLat = ride.track[i].lat - current.lat;
+        var dLng = ride.track[i].lng - current.lng;
+        var dist = dLat * dLat + dLng * dLng;
+        if (dist < nearestDist) {
+          nearestDist = dist;
+          nearest = i;
+        }
+      }
+      startIndex = nearest;
+    }
+    var ordered = ride.track.slice(startIndex).concat(ride.track.slice(0, startIndex));
+    var bounds = map.getBounds().pad(0.6);
+    ordered.forEach(function (point) {
+      var c = tileCoords(point.lat, point.lng, zoom);
+      var radius = bounds.contains([point.lat, point.lng]) ? 2 : 1;
+      for (var dx = -radius; dx <= radius; dx++) {
+        for (var dy = -radius; dy <= radius; dy++) add(c.x + dx, c.y + dy);
+      }
+    });
+    var center = map.getCenter();
+    var cc = tileCoords(center.lat, center.lng, zoom);
+    for (var ox = -3; ox <= 3; ox++) {
+      for (var oy = -3; oy <= 3; oy++) add(cc.x + ox, cc.y + oy);
+    }
+
+    coordsList.forEach(function (coords) {
+      state.tileLayers.forEach(function (layer) {
+        var url = tileUrlFor(layer, coords);
+        if (!url || tilePreload.requested[url]) return;
+        tilePreload.requested[url] = true;
+        tilePreload.queue.push(url);
+      });
+    });
+    if (tilePreload.queue.length > tilePreload.limit) {
+      tilePreload.queue.length = tilePreload.limit;
+    }
+    pumpTilePreload();
+  }
+
+  function pumpTilePreload() {
+    while (tilePreload.active < 4 && tilePreload.queue.length) {
+      var url = tilePreload.queue.shift();
+      tilePreload.active++;
+      var image = new Image();
+      tilePreload.images.push(image);
+      if (tilePreload.images.length > 900) tilePreload.images.splice(0, tilePreload.images.length - 900);
+      var done = function () {
+        tilePreload.active--;
+        pumpTilePreload();
+      };
+      image.onload = done;
+      image.onerror = done;
+      image.decoding = "async";
+      image.src = url;
+    }
   }
 
   function updateMap(ride, ts) {
@@ -923,6 +1071,10 @@
     played.push([pos.lat, pos.lng]);
     state.played.setLatLngs(played);
     centerOnScooter(pos.lat, pos.lng);
+    if (!state.lastPreloadAt || Math.abs(ts - state.lastPreloadAt) > 15000) {
+      state.lastPreloadAt = ts;
+      scheduleRoutePreload();
+    }
   }
 
   function centerOnScooter(lat, lng) {
@@ -1251,7 +1403,7 @@
       [t.voltage, fmt(sample.voltage, 1, "V")],
       [t.battery, fmt(sample.battery, 0, "%")],
       [t.motorTemp, displayTemp(sample), sample.motorTemp === null || sample.motorTemp === undefined ? null : tempColor(sample.motorTemp)],
-      [t.gear, sample.gear === null || sample.gear === undefined ? "-" : String(sample.gear)],
+      [t.gear, gearDisplayName(sample.gear)],
       [t.motorMode, sample.singleMotor === null || sample.singleMotor === undefined ? "-" : (sample.singleMotor === 1 ? t.single : t.dual)],
       [t.pitch, fmt(sample.pitch, 1, "°")],
       [t.roll, fmt(sample.roll, 1, "°")],
@@ -1566,8 +1718,8 @@
       });
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && $("dash-fit").classList.contains("fullscreen-fallback")) {
-        $("dash-fit").classList.remove("fullscreen-fallback");
+      if (event.key === "Escape" && document.documentElement.classList.contains("page-fullscreen-fallback")) {
+        document.documentElement.classList.remove("page-fullscreen-fallback");
         updateFullscreenButton();
         fitDashboard();
       }
@@ -1592,17 +1744,13 @@
     var naturalHeight = dash.offsetHeight;
     if (!naturalHeight) return;
 
-    var fullscreen = isDashboardFullscreen();
-    var sideBySide = window.innerWidth > 1180 || fullscreen;
+    var sideBySide = window.innerWidth > 1180;
     var bottomGap = 10;
     var top = fit.getBoundingClientRect().top + window.scrollY;
     var availableHeight;
     var maxWidth;
 
-    if (fullscreen) {
-      maxWidth = Math.max(1, fit.clientWidth - 24);
-      availableHeight = Math.max(1, fit.clientHeight - 24);
-    } else if (sideBySide) {
+    if (sideBySide) {
       grid.style.removeProperty("--dash-col");
       var leftWidth = 290;
       grid.style.setProperty("--left-col", leftWidth + "px");
@@ -1633,16 +1781,9 @@
     scaler.style.transform = "scale(" + scale + ")";
     fit.style.width = width + "px";
     fit.style.height = height + "px";
-    if (fullscreen) {
-      fit.style.width = "";
-      fit.style.height = "";
-      scaler.style.left = Math.max(0, (fit.clientWidth - width) / 2) + "px";
-      scaler.style.top = Math.max(0, (fit.clientHeight - height) / 2) + "px";
-    } else {
-      scaler.style.left = "";
-      scaler.style.top = "";
-    }
-    if (!fullscreen && sideBySide) {
+    scaler.style.left = "";
+    scaler.style.top = "";
+    if (sideBySide) {
       grid.style.setProperty("--dash-col", Math.ceil(width) + "px");
     }
     if (state.map) state.map.invalidateSize();

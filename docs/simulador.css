@@ -471,25 +471,36 @@
   display: block;
 }
 
-.dash-fit:fullscreen,
-.dash-fit.fullscreen-fallback {
-  width: 100vw !important;
-  height: 100vh !important;
-  margin: 0;
+html:fullscreen,
+html:-webkit-full-screen,
+html.page-fullscreen-fallback {
+  width: 100%;
+  height: 100%;
   background: #05090f;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
-.dash-fit.fullscreen-fallback {
+
+html.page-fullscreen-fallback,
+html.page-fullscreen-fallback body.sim-body {
   position: fixed;
   inset: 0;
-  z-index: 10000;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
-.dash-fit:fullscreen .dash-scale,
-.dash-fit.fullscreen-fallback .dash-scale {
-  position: absolute;
-  flex: none;
+
+html:fullscreen .sim-wrap,
+html:-webkit-full-screen .sim-wrap,
+html.page-fullscreen-fallback .sim-wrap {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1181px) {
+  html:fullscreen .sim-wrap,
+  html:-webkit-full-screen .sim-wrap,
+  html.page-fullscreen-fallback .sim-wrap {
+    height: 100%;
+  }
 }
 
 .dash-unit svg {
