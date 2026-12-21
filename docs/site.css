@@ -1032,3 +1032,11 @@ noscript .fallback {
   background: rgba(25, 211, 240, 0.18);
   text-decoration: none;
 }
+
+.viewer-link-row {
+  margin: 16px 0 2px;
+}
+
+#visualizador .panel > p:first-child {
+  margin-top: 0;
+}

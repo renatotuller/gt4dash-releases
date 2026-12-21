@@ -1,6 +1,6 @@
 .sim-body { overflow-x: hidden; }
 
-.sim-wrap { padding-bottom: 28px; }
+.sim-wrap { padding-bottom: 8px; }
 
 .sim-header { margin-bottom: 10px; }
 
@@ -258,6 +258,28 @@
 }
 
 /* Painel principal */
+.dash-fit {
+  position: relative;
+  margin: 0 auto;
+  align-self: flex-start;
+}
+@media (min-width: 1181px) {
+  .dash-fit { margin-top: 0; }
+}
+.dash-scale {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 430px;
+  container-type: inline-size;
+  transform-origin: top left;
+}
+.dash-fit .dash {
+  width: 430px;
+  max-width: none;
+  margin: 0;
+}
+
 .dash {
   container-type: inline-size;
   position: relative;
@@ -795,6 +817,162 @@
   box-shadow: 0 0 5px 2px color-mix(in srgb, var(--chip) 65%, transparent);
 }
 
+@media (min-width: 1181px) {
+  html, body.sim-body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .sim-wrap {
+    height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .sim-header { margin-bottom: 6px; flex: none; }
+  .sim-header .brand { font-size: 1.7rem; }
+
+  .sim-grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: var(--left-col, 340px) minmax(320px, 1fr) var(--dash-col, minmax(300px, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .sim-left {
+    min-height: 0;
+    gap: 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1.6fr) minmax(0, 1fr);
+    align-content: stretch;
+  }
+
+  .sim-left .upload-panel {
+    padding: 8px 10px;
+  }
+  .sim-left .upload-panel h2 { margin-bottom: 3px; font-size: 0.95rem; }
+  .sim-left .sim-help { margin-bottom: 4px; font-size: 0.74rem; line-height: 1.25; }
+  .sim-left .dropzone { min-height: 44px; padding: 5px; gap: 1px; }
+  .sim-left .drop-sub { font-size: 0.72rem; }
+  .sim-left .privacy { margin-top: 3px; font-size: 0.68rem; line-height: 1.25; }
+  .sim-left .ride-picker { margin-top: 6px; flex-direction: row; align-items: center; }
+  .sim-left .ride-picker select { flex: 1; padding: 4px 8px; }
+  .sim-left .file-name { margin-top: 4px; }
+  .sim-left .sim-message { margin-top: 4px; }
+
+  .sim-left > .sim-panel:not(.upload-panel) {
+    min-height: 0;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sim-left > .sim-panel:not(.upload-panel) h2 {
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+  }
+
+  .sim-left .telemetry {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+    align-content: stretch;
+  }
+  .sim-left .telemetry dt,
+  .sim-left .telemetry dd {
+    padding: 1px 2px;
+    font-size: clamp(0.68rem, 1.25vh, 0.82rem);
+    display: flex;
+    align-items: center;
+    line-height: 1.1;
+  }
+
+  .upload-panel.loaded .dropzone { min-height: 32px; padding: 3px 6px; }
+  .upload-panel.loaded .file-name { margin-top: 3px; font-size: 0.74rem; }
+  .upload-panel.loaded .sim-message { margin-top: 2px; font-size: 0.74rem; }
+  .upload-panel.loaded .ride-picker { margin-top: 3px; }
+  .upload-panel.loaded .ride-picker select { padding: 3px 6px; font-size: 0.78rem; }
+  .sim-left .telemetry dd { justify-content: flex-end; }
+
+  .sim-middle { min-height: 0; }
+  .map-panel {
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 12px;
+  }
+  .map-frame {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .playback { margin-top: 8px; gap: 6px; }
+  .sim-btn { padding: 6px 12px; }
+
+  .sim-right {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1181px) and (max-height: 800px) {
+  .upload-panel.loaded .sim-help,
+  .upload-panel.loaded .privacy,
+  .upload-panel.loaded .drop-sub { display: none; }
+}
+
+@media (min-width: 1181px) and (max-height: 580px) {
+  .sim-left .sim-help,
+  .sim-left .drop-sub,
+  .sim-left .privacy { display: none; }
+  .sim-left { gap: 4px; }
+  .sim-left .upload-panel { padding: 4px 8px; }
+  .sim-left .upload-panel h2 { margin-bottom: 2px; font-size: 0.86rem; }
+  .sim-left .upload-panel.loaded .ride-picker { margin-top: 2px; }
+  .sim-left > .sim-panel:not(.upload-panel) { padding: 4px 8px; }
+  .sim-left > .sim-panel:not(.upload-panel) h2 { margin-bottom: 1px; }
+  .sim-left .telemetry dt,
+  .sim-left .telemetry dd {
+    font-size: 0.67rem;
+    line-height: 1;
+    border-bottom-width: 0;
+  }
+}
+
+@media (min-width: 1181px) and (max-height: 700px) {
+  .sim-left {
+    grid-template-rows: auto minmax(0, 1.6fr) minmax(0, 1.08fr);
+    gap: 6px;
+  }
+  .sim-left .upload-panel { padding: 6px 10px; }
+  .sim-left .upload-panel h2 { margin-bottom: 2px; }
+  .sim-left .sim-help { margin-bottom: 4px; font-size: 0.72rem; }
+  .sim-left .dropzone { min-height: 48px; padding: 4px; }
+  .sim-left .privacy { font-size: 0.68rem; }
+  .sim-left > .sim-panel:not(.upload-panel) { padding: 6px 8px; }
+  .sim-left > .sim-panel:not(.upload-panel) h2 { margin-bottom: 2px; font-size: 0.88rem; }
+  .sim-left .telemetry { column-gap: 8px; }
+  .sim-left .telemetry dt,
+  .sim-left .telemetry dd {
+    padding: 0 1px;
+    font-size: 0.7rem;
+    line-height: 1.1;
+  }
+}
+
 @media (max-width: 1180px) {
   .sim-grid {
     grid-template-columns: 300px minmax(320px, 1.6fr);
@@ -802,12 +980,10 @@
   .sim-right {
     grid-column: 1 / -1;
   }
-  .dash { max-width: 430px; }
 }
 
 @media (max-width: 760px) {
   .sim-grid { grid-template-columns: 1fr; }
   .sim-right { grid-column: auto; }
   .map-frame { height: 52vh; min-height: 280px; }
-  .dash { max-width: 420px; }
 }

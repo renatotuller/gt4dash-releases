@@ -7,7 +7,7 @@
   <meta name="description" content="Visualizador de Passeios do GT4 Dash: envie a exportação de passeios e acompanhe o mapa, a telemetria e o painel dos velocímetros." />
   <link rel="stylesheet" href="site.css?v=20261219g" />
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="simulador.css?v=9" />
+  <link rel="stylesheet" href="simulador.css?v=25" />
   <script src="vendor/leaflet/leaflet.js"></script>
 </head>
 <body class="sim-body">
@@ -38,11 +38,11 @@
       <aside class="sim-col sim-left">
         <section class="sim-panel upload-panel">
           <h2 data-i18n="uploadTitle">Enviar arquivo do passeio</h2>
-          <p class="sim-help" data-i18n="uploadHelp">Use o arquivo de texto gerado pelo botão EXPORTAR do histórico de passeios do GT4 Dash.</p>
+          <p class="sim-help" data-i18n="uploadHelp">Use o arquivo .gt4 gerado pelo botão EXPORTAR do histórico de passeios do GT4 Dash.</p>
           <label class="dropzone" id="dropzone" for="ride-file">
-            <input id="ride-file" type="file" accept=".txt,.csv,text/plain,text/csv" />
+            <input id="ride-file" type="file" accept=".gt4" />
             <span class="drop-title" data-i18n="dropTitle">Escolher arquivo</span>
-            <span class="drop-sub" data-i18n="dropSub">ou arraste o arquivo .txt ou .csv para cá</span>
+            <span class="drop-sub" data-i18n="dropSub">ou arraste o arquivo .gt4 para cá</span>
           </label>
           <p class="file-name" id="file-name"></p>
           <p class="sim-message" id="message" role="status" aria-live="polite"></p>
@@ -96,6 +96,8 @@
       </section>
 
       <aside class="sim-col sim-right">
+        <div class="dash-fit" id="dash-fit">
+        <div class="dash-scale" id="dash-scale">
         <section class="dash" id="dashboard" aria-label="Painel principal">
           <div class="dash-streaks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="dash-header">
@@ -288,9 +290,11 @@
             <div class="chip chip-fault" id="chip-fault"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 9v5M12 17v.5"/></svg><span><span data-i18n="fault">Falha</span> ›</span><i class="led"></i></div>
           </div>
         </section>
+        </div>
+        </div>
       </aside>
     </section>
   </main>
-  <script src="simulador.js?v=8"></script>
+  <script src="simulador.js?v=23"></script>
 </body>
 </html>

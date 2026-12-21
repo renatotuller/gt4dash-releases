@@ -7,8 +7,8 @@
       recorded: "Passeio gravado", gear: "Marcha", pitch: "Inclinação", altitude: "Altitude", roll: "Rolagem",
       battery: "Bateria", power: "Potência", trip: "Viagem", light: "Farol", lock: "Trava", cruise: "Cruzeiro",
       brake: "Freio", fault: "Falha", searching: "BUSCANDO", uploadTitle: "Enviar arquivo do passeio",
-      uploadHelp: "Use o arquivo de texto gerado pelo botão EXPORTAR do histórico de passeios do GT4 Dash.",
-      dropTitle: "Escolher arquivo", dropSub: "ou arraste o arquivo .txt ou .csv para cá",
+      uploadHelp: "Use o arquivo .gt4 gerado pelo botão EXPORTAR do histórico de passeios do GT4 Dash.",
+      dropTitle: "Escolher arquivo", dropSub: "ou arraste o arquivo .gt4 para cá",
       privacy: "O arquivo é lido somente neste navegador e não é enviado a nenhum servidor.",
       chooseRide: "Passeio", telemetryTitle: "Dados telemétricos", summaryTitle: "Resumo do passeio",
       mapTitle: "Mapa do passeio", mapEmpty: "Envie um arquivo de passeio para ver o trajeto no mapa.",
@@ -16,6 +16,7 @@
       noTrack: "Este passeio não tem trilha GPS para mostrar no mapa.",
       play: "Reproduzir", pause: "Pausar", rate: "Velocidade de reprodução",
       invalid: "Este arquivo não é uma exportação de passeios do GT4 Dash.",
+      extension: "Escolha um arquivo .gt4 exportado pelo GT4 Dash.",
       empty: "O arquivo não contém amostras de passeio.",
       loaded: "Arquivo carregado.", ride: "Passeio", ridesOne: "1 passeio", ridesMany: "{n} passeios", seek: "Posição no tempo",
       time: "Horário", speedBle: "Velocidade do patinete", speedGps: "Velocidade do GPS",
@@ -33,8 +34,8 @@
       recorded: "Recorded ride", gear: "Gear", pitch: "Tilt", altitude: "Altitude", roll: "Roll",
       battery: "Battery", power: "Power", trip: "Trip", light: "Light", lock: "Lock", cruise: "Cruise",
       brake: "Brake", fault: "Fault", searching: "SEEKING", uploadTitle: "Upload ride file",
-      uploadHelp: "Use the text file created by the EXPORT button in the GT4 Dash ride history.",
-      dropTitle: "Choose file", dropSub: "or drop a .txt or .csv file here",
+      uploadHelp: "Use the .gt4 file created by the EXPORT button in the GT4 Dash ride history.",
+      dropTitle: "Choose file", dropSub: "or drop a .gt4 file here",
       privacy: "The file is read only in this browser and is not sent to any server.",
       chooseRide: "Ride", telemetryTitle: "Telemetry data", summaryTitle: "Ride summary",
       mapTitle: "Ride map", mapEmpty: "Upload a ride file to see the route on the map.",
@@ -42,6 +43,7 @@
       noTrack: "This ride has no GPS track to show on the map.",
       play: "Play", pause: "Pause", rate: "Playback speed",
       invalid: "This file is not a GT4 Dash ride export.",
+      extension: "Choose a .gt4 file exported by GT4 Dash.",
       empty: "The file contains no ride samples.",
       loaded: "File loaded.", ride: "Ride", ridesOne: "1 ride", ridesMany: "{n} rides", seek: "Position in time",
       time: "Time", speedBle: "Scooter speed", speedGps: "GPS speed",
@@ -59,8 +61,8 @@
       recorded: "Paseo grabado", gear: "Marcha", pitch: "Inclin.", altitude: "Altitud", roll: "Balanceo",
       battery: "Batería", power: "Potencia", trip: "Viaje", light: "Farola", lock: "Bloqueo", cruise: "Crucero",
       brake: "Freno", fault: "Falla", searching: "BUSCANDO", uploadTitle: "Subir archivo del paseo",
-      uploadHelp: "Usa el archivo de texto generado por el botón EXPORTAR del historial de paseos de GT4 Dash.",
-      dropTitle: "Elegir archivo", dropSub: "o arrastra aquí el archivo .txt o .csv",
+      uploadHelp: "Usa el archivo .gt4 generado por el botón EXPORTAR del historial de paseos de GT4 Dash.",
+      dropTitle: "Elegir archivo", dropSub: "o arrastra aquí el archivo .gt4",
       privacy: "El archivo se lee solo en este navegador y no se envía a ningún servidor.",
       chooseRide: "Paseo", telemetryTitle: "Datos de telemetría", summaryTitle: "Resumen del paseo",
       mapTitle: "Mapa del paseo", mapEmpty: "Sube un archivo de paseo para ver el recorrido en el mapa.",
@@ -68,6 +70,7 @@
       noTrack: "Este paseo no tiene recorrido GPS para mostrar en el mapa.",
       play: "Reproducir", pause: "Pausar", rate: "Velocidad de reproducción",
       invalid: "Este archivo no es una exportación de paseos de GT4 Dash.",
+      extension: "Elige un archivo .gt4 exportado por GT4 Dash.",
       empty: "El archivo no contiene muestras de paseo.",
       loaded: "Archivo cargado.", ride: "Paseo", ridesOne: "1 paseo", ridesMany: "{n} paseos", seek: "Posición en el tiempo",
       time: "Hora", speedBle: "Velocidad del patinete", speedGps: "Velocidad del GPS",
@@ -85,8 +88,8 @@
       recorded: "Trajet enregistré", gear: "Vitesse", pitch: "Inclinaison", altitude: "Altitude", roll: "Roulis",
       battery: "Batterie", power: "Puissance", trip: "Trajet", light: "Phare", lock: "Verrou", cruise: "Régul.",
       brake: "Frein", fault: "Panne", searching: "RECHERCHE", uploadTitle: "Envoyer le fichier du trajet",
-      uploadHelp: "Utilisez le fichier texte créé par le bouton EXPORTER de l'historique des trajets de GT4 Dash.",
-      dropTitle: "Choisir un fichier", dropSub: "ou déposez ici le fichier .txt ou .csv",
+      uploadHelp: "Utilisez le fichier .gt4 créé par le bouton EXPORTER de l'historique des trajets de GT4 Dash.",
+      dropTitle: "Choisir un fichier", dropSub: "ou déposez ici le fichier .gt4",
       privacy: "Le fichier est lu uniquement dans ce navigateur et n'est envoyé à aucun serveur.",
       chooseRide: "Trajet", telemetryTitle: "Données de télémétrie", summaryTitle: "Résumé du trajet",
       mapTitle: "Carte du trajet", mapEmpty: "Envoyez un fichier de trajet pour voir le parcours sur la carte.",
@@ -94,6 +97,7 @@
       noTrack: "Ce trajet n'a pas de trace GPS à afficher sur la carte.",
       play: "Lire", pause: "Pause", rate: "Vitesse de lecture",
       invalid: "Ce fichier n'est pas une exportation de trajets de GT4 Dash.",
+      extension: "Choisissez un fichier .gt4 exporté par GT4 Dash.",
       empty: "Le fichier ne contient aucun échantillon de trajet.",
       loaded: "Fichier chargé.", ride: "Trajet", ridesOne: "1 trajet", ridesMany: "{n} trajets", seek: "Position dans le temps",
       time: "Heure", speedBle: "Vitesse de la trottinette", speedGps: "Vitesse GPS",
@@ -111,8 +115,8 @@
       recorded: "已记录行程", gear: "挡位", pitch: "俯仰", altitude: "海拔", roll: "侧倾",
       battery: "电池", power: "功率", trip: "里程", light: "大灯", lock: "锁车", cruise: "巡航",
       brake: "刹车", fault: "故障", searching: "定位中", uploadTitle: "上传行程文件",
-      uploadHelp: "请使用 GT4 Dash 行程历史中“导出”按钮生成的文本文件。",
-      dropTitle: "选择文件", dropSub: "或将 .txt 或 .csv 文件拖到这里",
+      uploadHelp: "请使用 GT4 Dash 行程历史中“导出”按钮生成的 .gt4 文件。",
+      dropTitle: "选择文件", dropSub: "或将 .gt4 文件拖到这里",
       privacy: "文件仅在此浏览器中读取，不会上传到任何服务器。",
       chooseRide: "行程", telemetryTitle: "遥测数据", summaryTitle: "行程摘要",
       mapTitle: "行程地图", mapEmpty: "上传行程文件后即可在地图上查看路线。",
@@ -120,6 +124,7 @@
       noTrack: "此行程没有可在地图上显示的 GPS 轨迹。",
       play: "播放", pause: "暂停", rate: "播放速度",
       invalid: "此文件不是 GT4 Dash 的行程导出文件。",
+      extension: "请选择 GT4 Dash 导出的 .gt4 文件。",
       empty: "文件中没有行程采样数据。",
       loaded: "文件已加载。", ride: "行程", ridesOne: "1 个行程", ridesMany: "{n} 个行程", seek: "时间位置",
       time: "时间", speedBle: "滑板车速度", speedGps: "GPS 速度",
@@ -951,6 +956,7 @@
   function loadText(text, name) {
     var result = parseExport(text);
     $("file-name").textContent = name || "";
+    document.querySelector(".upload-panel").classList.toggle("loaded", !result.error);
     if (result.error) {
       state.rides = [];
       state.ride = null;
@@ -1024,6 +1030,11 @@
 
   function readFile(file) {
     if (!file) return;
+    if (!/\.gt4$/i.test(file.name || "")) {
+      showMessage(t.extension, "error");
+      $("ride-file").value = "";
+      return;
+    }
     var reader = new FileReader();
     reader.onload = function () { loadText(String(reader.result || ""), file.name); };
     reader.onerror = function () { showMessage(t.invalid, "error"); };
@@ -1080,8 +1091,68 @@
       renderFrame();
     });
     window.addEventListener("resize", function () {
+      fitDashboard();
       if (state.map) state.map.invalidateSize();
     });
+    fitDashboard();
+  }
+
+  function fitDashboard() {
+    var dash = $("dashboard");
+    var fit = $("dash-fit");
+    var scaler = $("dash-scale");
+    var grid = document.querySelector(".sim-grid");
+    var right = document.querySelector(".sim-right");
+    if (!dash || !fit || !scaler || !grid || !right) return;
+
+    var baseWidth = 430;
+    scaler.style.transform = "none";
+    dash.style.height = "";
+    dash.style.removeProperty("display");
+    dash.style.removeProperty("flex-direction");
+    dash.style.removeProperty("justify-content");
+    var naturalHeight = dash.offsetHeight;
+    if (!naturalHeight) return;
+
+    var sideBySide = window.innerWidth > 1180;
+    var bottomGap = 10;
+    var top = fit.getBoundingClientRect().top + window.scrollY;
+    var availableHeight;
+    var maxWidth;
+
+    if (sideBySide) {
+      grid.style.removeProperty("--dash-col");
+      var leftWidth = 340;
+      grid.style.setProperty("--left-col", leftWidth + "px");
+      var gridWidth = grid.getBoundingClientRect().width;
+      maxWidth = gridWidth - leftWidth - 320 - 24;
+      availableHeight = Math.min(grid.getBoundingClientRect().height, window.innerHeight - top - bottomGap);
+    } else {
+      maxWidth = right.getBoundingClientRect().width;
+      availableHeight = window.innerHeight - 24;
+    }
+
+    var scale = Math.min(availableHeight / naturalHeight, maxWidth / baseWidth);
+    var height = naturalHeight * scale;
+
+    if (sideBySide) {
+      // Painel mais estreito, na proporção de uma tela de celular, para deixar o mapa maior.
+      var targetWidth = availableHeight * 0.5;
+      scale = Math.min(scale, targetWidth / baseWidth, availableHeight / naturalHeight);
+      height = availableHeight;
+      dash.style.height = (availableHeight / scale) + "px";
+      dash.style.display = "flex";
+      dash.style.flexDirection = "column";
+      dash.style.justifyContent = "space-between";
+    }
+    scale = Math.max(0.4, scale);
+
+    var width = baseWidth * scale;
+    scaler.style.transform = "scale(" + scale + ")";
+    fit.style.width = width + "px";
+    fit.style.height = height + "px";
+    if (sideBySide) grid.style.setProperty("--dash-col", Math.ceil(width) + "px");
+    if (state.map) state.map.invalidateSize();
   }
 
   applyLanguage();
