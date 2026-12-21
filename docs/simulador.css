@@ -99,6 +99,73 @@
 .sim-message.error { color: #ff8a80; }
 .sim-message.ok { color: #7ddea0; }
 
+.upload-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.upload-heading h2 {
+  margin: 0;
+  min-width: 0;
+}
+
+.upload-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  padding: 3px;
+  border: 1px solid #1d6f86;
+  color: var(--cyan);
+  background: linear-gradient(180deg, #0b1b2a, #07111c);
+  clip-path: polygon(16% 0, 100% 0, 100% 84%, 84% 100%, 0 100%, 0 16%);
+  filter: drop-shadow(0 0 3px rgba(25, 211, 240, 0.35));
+  cursor: pointer;
+}
+
+.upload-toggle:hover,
+.upload-toggle:focus-visible {
+  border-color: var(--cyan);
+  background: rgba(25, 211, 240, 0.14);
+  outline: none;
+}
+
+.upload-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.upload-toggle .icon-expand,
+.upload-panel.collapsed .upload-toggle .icon-collapse {
+  display: none;
+}
+
+.upload-panel.collapsed .upload-toggle .icon-expand {
+  display: block;
+}
+
+.upload-panel.collapsed .upload-heading {
+  margin-bottom: 0;
+}
+
+.upload-panel.collapsed .upload-body {
+  display: none;
+}
+
+.upload-panel.collapsed .ride-picker {
+  margin-top: 8px;
+}
+
 .ride-picker {
   display: flex;
   flex-direction: column;
@@ -984,7 +1051,8 @@
   .sim-left .upload-panel {
     padding: 8px 10px;
   }
-  .sim-left .upload-panel h2 { margin-bottom: 3px; font-size: 0.95rem; }
+  .sim-left .upload-panel h2 { margin-bottom: 0; font-size: 0.95rem; }
+  .sim-left .upload-heading { margin-bottom: 3px; }
   .sim-left .sim-help { margin-bottom: 4px; font-size: 0.74rem; line-height: 1.25; }
   .sim-left .dropzone { min-height: 44px; padding: 5px; gap: 1px; }
   .sim-left .drop-sub { font-size: 0.72rem; }
@@ -1084,7 +1152,8 @@
   .sim-left .privacy { display: none; }
   .sim-left { gap: 4px; }
   .sim-left .upload-panel { padding: 4px 8px; }
-  .sim-left .upload-panel h2 { margin-bottom: 2px; font-size: 0.86rem; }
+  .sim-left .upload-panel h2 { margin-bottom: 0; font-size: 0.86rem; }
+  .sim-left .upload-heading { margin-bottom: 2px; }
   .sim-left .upload-panel.loaded .ride-picker { margin-top: 2px; }
   .sim-left > .sim-panel:not(.upload-panel) { padding: 4px 8px; }
   .sim-left > .sim-panel:not(.upload-panel) h2 { margin-bottom: 1px; }
@@ -1126,7 +1195,9 @@
     gap: 6px;
   }
   .sim-left .upload-panel { padding: 6px 10px; }
-  .sim-left .upload-panel h2 { margin-bottom: 2px; }
+  .sim-left .upload-panel h2 { margin-bottom: 0; }
+  .sim-left .upload-heading { margin-bottom: 2px; }
+  .sim-left .upload-panel.collapsed .upload-heading { margin-bottom: 0; }
   .sim-left .sim-help { margin-bottom: 4px; font-size: 0.72rem; }
   .sim-left .dropzone { min-height: 48px; padding: 4px; }
   .sim-left .privacy { font-size: 0.68rem; }

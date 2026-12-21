@@ -12,6 +12,7 @@
       privacy: "O arquivo é lido somente neste navegador e não é enviado a nenhum servidor.",
       chooseRide: "Passeio", telemetryTitle: "Dados telemétricos", summaryTitle: "Resumo do passeio",
       fullscreen: "Exibir em tela cheia", exitFullscreen: "Sair da tela cheia",
+      collapseUpload: "Contrair o envio do arquivo", expandUpload: "Expandir o envio do arquivo",
       chartTitle: "VELOCIDADE NO TEMPO · Patinete × GPS", chartScooter: "Patinete", chartGps: "GPS",
       chartEmpty: "Sem amostras suficientes", chartGuide: "Linha da velocidade atual", chartUpload: "Envie um arquivo de passeio para ver o gráfico.",
       mapTitle: "Mapa do passeio", mapEmpty: "Envie um arquivo de passeio para ver o trajeto no mapa.",
@@ -42,6 +43,7 @@
       privacy: "The file is read only in this browser and is not sent to any server.",
       chooseRide: "Ride", telemetryTitle: "Telemetry data", summaryTitle: "Ride summary",
       fullscreen: "View fullscreen", exitFullscreen: "Exit fullscreen",
+      collapseUpload: "Collapse file upload", expandUpload: "Expand file upload",
       chartTitle: "SPEED OVER TIME · Scooter × GPS", chartScooter: "Scooter", chartGps: "GPS",
       chartEmpty: "Not enough samples", chartGuide: "Current speed line", chartUpload: "Upload a ride file to see the chart.",
       mapTitle: "Ride map", mapEmpty: "Upload a ride file to see the route on the map.",
@@ -72,6 +74,7 @@
       privacy: "El archivo se lee solo en este navegador y no se envía a ningún servidor.",
       chooseRide: "Paseo", telemetryTitle: "Datos de telemetría", summaryTitle: "Resumen del paseo",
       fullscreen: "Ver en pantalla completa", exitFullscreen: "Salir de pantalla completa",
+      collapseUpload: "Contraer el envío del archivo", expandUpload: "Expandir el envío del archivo",
       chartTitle: "VELOCIDAD EN EL TIEMPO · Patinete × GPS", chartScooter: "Patinete", chartGps: "GPS",
       chartEmpty: "No hay muestras suficientes", chartGuide: "Línea de la velocidad actual", chartUpload: "Sube un archivo de paseo para ver el gráfico.",
       mapTitle: "Mapa del paseo", mapEmpty: "Sube un archivo de paseo para ver el recorrido en el mapa.",
@@ -102,6 +105,7 @@
       privacy: "Le fichier est lu uniquement dans ce navigateur et n'est envoyé à aucun serveur.",
       chooseRide: "Trajet", telemetryTitle: "Données de télémétrie", summaryTitle: "Résumé du trajet",
       fullscreen: "Afficher en plein écran", exitFullscreen: "Quitter le plein écran",
+      collapseUpload: "Réduire l'envoi du fichier", expandUpload: "Développer l'envoi du fichier",
       chartTitle: "VITESSE DANS LE TEMPS · Trottinette × GPS", chartScooter: "Trott.", chartGps: "GPS",
       chartEmpty: "Pas assez d'échantillons", chartGuide: "Ligne de la vitesse actuelle", chartUpload: "Envoyez un fichier de trajet pour voir le graphique.",
       mapTitle: "Carte du trajet", mapEmpty: "Envoyez un fichier de trajet pour voir le parcours sur la carte.",
@@ -132,6 +136,7 @@
       privacy: "文件仅在此浏览器中读取，不会上传到任何服务器。",
       chooseRide: "行程", telemetryTitle: "遥测数据", summaryTitle: "行程摘要",
       fullscreen: "全屏显示", exitFullscreen: "退出全屏",
+      collapseUpload: "收起文件上传", expandUpload: "展开文件上传",
       chartTitle: "速度曲线 · 滑板车 × GPS", chartScooter: "滑板车", chartGps: "GPS",
       chartEmpty: "采样数据不足", chartGuide: "当前速度线", chartUpload: "上传行程文件后即可查看图表。",
       mapTitle: "行程地图", mapEmpty: "上传行程文件后即可在地图上查看路线。",
@@ -189,6 +194,22 @@
     $("chart-guide").setAttribute("title", t.chartGuide);
     $("speed-chart").setAttribute("aria-label", t.chartTitle);
     updateFullscreenButton();
+    updateUploadToggle();
+  }
+
+  function updateUploadToggle() {
+    var button = $("upload-toggle");
+    if (!button) return;
+    var collapsed = document.querySelector(".upload-panel").classList.contains("collapsed");
+    var label = collapsed ? t.expandUpload : t.collapseUpload;
+    button.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  }
+
+  function setUploadCollapsed(collapsed) {
+    document.querySelector(".upload-panel").classList.toggle("collapsed", collapsed);
+    updateUploadToggle();
   }
 
   function fullscreenElement() {
@@ -1396,6 +1417,7 @@
       $("seek").value = "0";
       ["play", "back10", "forward10", "seek", "rate"].forEach(function (id) { $(id).disabled = true; });
       showMessage(result.error === "empty" ? t.empty : t.invalid, "error");
+      setUploadCollapsed(false);
       drawSpeedChart();
       return;
     }
@@ -1408,6 +1430,7 @@
       var when = ride.start || (ride.samples[0] && ride.samples[0].ts) || (ride.track[0] && ride.track[0].ts);
       var label = t.ride + " #" + ride.id + (when ? " · " + timeLabel(when) : "");
       option.textContent = ride.name ? ride.name + " · " + label : label;
+      option.title = option.textContent;
       select.appendChild(option);
     });
     $("ride-picker").hidden = false;
@@ -1420,9 +1443,11 @@
       }
     });
     select.value = String(initial);
+    select.title = select.options[initial] ? select.options[initial].textContent : "";
     var count = result.rides.length;
     showMessage(t.loaded + " " + (count === 1 ? t.ridesOne : t.ridesMany.replace("{n}", String(count))) + (lang === "zh" ? "。" : "."), "ok");
     selectRide(initial);
+    setUploadCollapsed(true);
   }
 
   function readFile(file) {
@@ -1430,6 +1455,7 @@
     if (!/\.gt4$/i.test(file.name || "")) {
       showMessage(t.extension, "error");
       $("ride-file").value = "";
+      setUploadCollapsed(false);
       return;
     }
     var reader = new FileReader();
@@ -1497,6 +1523,21 @@
     });
     $("ride-select").addEventListener("change", function (event) {
       selectRide(Number(event.target.value));
+      var option = event.target.options[event.target.selectedIndex];
+      event.target.title = option ? option.textContent : "";
+    });
+    $("upload-toggle").addEventListener("click", function () {
+      setUploadCollapsed(!document.querySelector(".upload-panel").classList.contains("collapsed"));
+    });
+    document.querySelector(".upload-panel").addEventListener("drop", function (event) {
+      if (event.target.closest && event.target.closest("#dropzone")) return;
+      if (!document.querySelector(".upload-panel").classList.contains("collapsed")) return;
+      event.preventDefault();
+      var files = event.dataTransfer && event.dataTransfer.files;
+      readFile(files && files[0]);
+    });
+    document.querySelector(".upload-panel").addEventListener("dragover", function (event) {
+      if (document.querySelector(".upload-panel").classList.contains("collapsed")) event.preventDefault();
     });
     $("play").addEventListener("click", function () { setPlaying(!state.playing); });
     $("back10").addEventListener("click", function () { seekBy(-10000); });
