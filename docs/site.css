@@ -1017,3 +1017,18 @@ noscript .fallback {
   .video-link { transition: none; }
   .video-link:hover { transform: none; }
 }
+
+.sim-link {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--cyan);
+  border-radius: 999px;
+  color: var(--cyan);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(25, 211, 240, 0.08);
+}
+.sim-link:hover {
+  background: rgba(25, 211, 240, 0.18);
+  text-decoration: none;
+}

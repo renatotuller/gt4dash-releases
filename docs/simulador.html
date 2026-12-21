@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulador - GT4 Dash</title>
+  <meta name="description" content="Simulador de passeios do GT4 Dash: envie a exportação de passeios e acompanhe o mapa, a telemetria e o painel dos velocímetros." />
+  <link rel="stylesheet" href="site.css?v=20261219g" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="simulador.css?v=2" />
+  <script src="vendor/leaflet/leaflet.js"></script>
+</head>
+<body class="sim-body">
+  <main class="wrap sim-wrap">
+    <header class="hero sim-header">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <h1 class="brand">GT4<span>Dash</span></h1>
+          <p class="tag" data-i18n="tag">Simulador de passeios</p>
+        </div>
+        <p class="lang" id="sim-lang">
+          <a href="simulador.html?lang=pt" data-lang="pt">PT</a>
+          <span>|</span>
+          <a href="simulador.html?lang=en" data-lang="en">EN</a>
+          <span>|</span>
+          <a href="simulador.html?lang=es" data-lang="es">ES</a>
+          <span>|</span>
+          <a href="simulador.html?lang=fr" data-lang="fr">FR</a>
+          <span>|</span>
+          <a href="simulador.html?lang=zh" data-lang="zh">中文</a>
+          <span class="lang-sep">·</span>
+          <a href="pt.html" id="back-link" data-i18n="back">Voltar</a>
+        </p>
+      </div>
+    </header>
+
+    <section class="sim-grid" aria-label="Simulador">
+      <aside class="sim-col sim-left">
+        <section class="sim-panel upload-panel">
+          <h2 data-i18n="uploadTitle">Enviar arquivo do passeio</h2>
+          <p class="sim-help" data-i18n="uploadHelp">Use o arquivo de texto gerado pelo botão EXPORTAR do histórico de passeios do GT4 Dash.</p>
+          <label class="dropzone" id="dropzone" for="ride-file">
+            <input id="ride-file" type="file" accept=".txt,.csv,text/plain,text/csv" />
+            <span class="drop-title" data-i18n="dropTitle">Escolher arquivo</span>
+            <span class="drop-sub" data-i18n="dropSub">ou arraste o arquivo .txt ou .csv para cá</span>
+          </label>
+          <p class="file-name" id="file-name"></p>
+          <p class="sim-message" id="message" role="status" aria-live="polite"></p>
+          <p class="privacy" data-i18n="privacy">O arquivo é lido somente neste navegador e não é enviado a nenhum servidor.</p>
+          <div class="ride-picker" id="ride-picker" hidden>
+            <label for="ride-select" data-i18n="chooseRide">Passeio</label>
+            <select id="ride-select"></select>
+          </div>
+        </section>
+
+        <section class="sim-panel">
+          <h2 data-i18n="telemetryTitle">Dados telemétricos</h2>
+          <dl class="telemetry" id="telemetry"></dl>
+        </section>
+
+        <section class="sim-panel">
+          <h2 data-i18n="summaryTitle">Resumo do passeio</h2>
+          <dl class="telemetry summary" id="summary"></dl>
+        </section>
+      </aside>
+
+      <section class="sim-col sim-middle">
+        <section class="sim-panel map-panel">
+          <div class="panel-heading">
+            <h2 data-i18n="mapTitle">Mapa do passeio</h2>
+            <span class="map-time" id="clock">0:00 / 0:00</span>
+          </div>
+          <div class="map-frame">
+            <div id="map"></div>
+            <p class="map-empty" id="map-empty" data-i18n="mapEmpty">Envie um arquivo de passeio para ver o trajeto no mapa.</p>
+          </div>
+          <div class="playback">
+            <div class="playback-buttons">
+              <button type="button" id="back10" class="sim-btn" title="-10 s">−10s</button>
+              <button type="button" id="play" class="sim-btn sim-btn-primary" data-i18n="play">Reproduzir</button>
+              <button type="button" id="forward10" class="sim-btn" title="+10 s">+10s</button>
+              <label class="rate">
+                <span class="sr-only" data-i18n="rate">Velocidade de reprodução</span>
+                <select id="rate" aria-label="Velocidade de reprodução">
+                  <option value="1">1×</option>
+                  <option value="2">2×</option>
+                  <option value="4" selected>4×</option>
+                  <option value="8">8×</option>
+                  <option value="16">16×</option>
+                </select>
+              </label>
+            </div>
+            <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Posição no tempo" />
+          </div>
+        </section>
+      </section>
+
+      <aside class="sim-col sim-right">
+        <section class="dash" id="dashboard" aria-label="Painel principal">
+          <div class="dash-header">
+            <div>
+              <div class="dash-brand">GT4<span>Dash</span></div>
+              <div class="dash-tag" data-i18n="scooter">Patinete elétrico</div>
+            </div>
+            <div class="dash-unit">AUTO · km/h</div>
+            <div class="dash-official" data-i18n="official">App oficial</div>
+          </div>
+          <div class="dash-status">
+            <span class="status-dot"></span>
+            <strong data-i18n="recorded">Passeio gravado</strong>
+            <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+
+          <div class="dash-gauges">
+            <div class="gauge-main">
+              <svg viewBox="0 0 300 250" class="gauge" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mainGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#1687ff" />
+                    <stop offset="0.45" stop-color="#19d3f0" />
+                    <stop offset="0.75" stop-color="#d7c45a" />
+                    <stop offset="1" stop-color="#ff8a1f" />
+                  </linearGradient>
+                </defs>
+                <path id="main-track" class="gauge-track" />
+                <path id="main-arc" class="gauge-arc" stroke="url(#mainGrad)" />
+                <g id="main-ticks"></g>
+                <text x="150" y="92" class="top-label">TOP</text>
+                <text x="150" y="116" id="main-top" class="top-value">0,0</text>
+                <line id="main-needle" class="needle" x1="150" y1="145" x2="150" y2="48" />
+                <circle cx="150" cy="145" r="9" class="needle-hub" />
+                <text x="150" y="190" id="main-speed" class="speed-value">0,0</text>
+                <text x="150" y="211" class="unit-label">km/h</text>
+              </svg>
+              <div class="gear-plate">
+                <span data-i18n="gear">Marcha</span>
+                <b id="dash-gear">-</b>
+                <small id="dash-gear-name"></small>
+              </div>
+              <div class="motor-temp" id="dash-motor">MOTOR -</div>
+            </div>
+
+            <div class="gauge-side">
+              <div class="sprint"><span id="dash-sprint">0,0</span><small>s</small><em>0→40 km/h</em></div>
+              <svg viewBox="0 0 220 200" class="gauge gauge-gps" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gpsGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#1687ff" />
+                    <stop offset="0.55" stop-color="#19d3f0" />
+                    <stop offset="1" stop-color="#7ae8f8" />
+                  </linearGradient>
+                </defs>
+                <path id="gps-track" class="gauge-track" />
+                <path id="gps-arc" class="gauge-arc" stroke="url(#gpsGrad)" />
+                <g id="gps-ticks"></g>
+                <text x="110" y="70" class="top-label">TOP</text>
+                <text x="110" y="90" id="gps-top" class="top-value">0</text>
+                <line id="gps-needle" class="needle gps-needle" x1="110" y1="112" x2="110" y2="42" />
+                <circle cx="110" cy="112" r="7" class="needle-hub gps-hub" />
+                <text x="110" y="148" id="gps-speed" class="speed-value gps-speed">0</text>
+                <text x="110" y="166" class="unit-label gps-label">GPS</text>
+                <text x="110" y="184" id="gps-accuracy" class="accuracy">-</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="tilt-card">
+            <div class="tilt-item">
+              <b id="dash-pitch">-</b>
+              <svg viewBox="0 0 70 40" aria-hidden="true"><g id="pitch-icon"><path d="M8 30 H48 L58 18" /><circle cx="17" cy="30" r="6" /><circle cx="49" cy="30" r="6" /><path d="M51 30 L59 12 H66" /></g></svg>
+              <span data-i18n="pitch">Inclinação</span>
+            </div>
+            <div class="tilt-item altitude">
+              <span data-i18n="altitude">Altitude</span>
+              <b id="dash-altitude">-</b>
+            </div>
+            <div class="tilt-item">
+              <svg viewBox="0 0 70 40" aria-hidden="true"><g id="roll-icon"><path d="M12 12 H58" /><path d="M35 12 V30" /><path d="M18 34 H52" /></g></svg>
+              <b id="dash-roll">-</b>
+              <span data-i18n="roll">Rolagem</span>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric battery"><span data-i18n="battery">Bateria</span><b id="dash-battery">-</b><div class="bars" id="battery-bars"></div></div>
+            <div class="metric power"><span data-i18n="power">Potência</span><b id="dash-power">-</b><div class="bars" id="power-bars"></div></div>
+            <div class="metric trip"><span data-i18n="trip">Viagem</span><b id="dash-trip">-</b></div>
+          </div>
+
+          <div class="chip-row">
+            <div class="chip" id="chip-light" data-i18n="light">Farol</div>
+            <div class="chip" id="chip-motor">Motor</div>
+          </div>
+          <div class="chip-row four">
+            <div class="chip" id="chip-lock" data-i18n="lock">Trava</div>
+            <div class="chip" id="chip-cruise" data-i18n="cruise">Cruzeiro</div>
+            <div class="chip" id="chip-brake" data-i18n="brake">Freio</div>
+            <div class="chip" id="chip-fault" data-i18n="fault">Falha</div>
+          </div>
+          <div class="nav-row" aria-hidden="true">
+            <span class="nav bluetooth"><svg viewBox="0 0 24 24"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></span>
+            <span class="nav target"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></span>
+            <span class="nav chart"><svg viewBox="0 0 24 24"><path d="M4 20V12M10 20V6M16 20V10M21 20H3"/></svg></span>
+            <span class="nav settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>
+            <span class="nav screen"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 21h4"/></svg></span>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+  <script src="simulador.js?v=3"></script>
+</body>
+</html>
