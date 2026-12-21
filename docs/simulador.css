@@ -817,6 +817,67 @@
   box-shadow: 0 0 5px 2px color-mix(in srgb, var(--chip) 65%, transparent);
 }
 
+.chart-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chart-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.chart-heading h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--cyan);
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.chart-guide {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #2b6f86;
+  border-radius: 6px;
+  background: rgba(25, 211, 240, 0.05);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.chart-guide svg {
+  width: 18px;
+  height: 18px;
+}
+
+.chart-guide.on {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: rgba(25, 211, 240, 0.14);
+}
+
+#speed-chart {
+  display: block;
+  width: 100%;
+  height: 170px;
+  flex: 1;
+  min-height: 110px;
+  border-radius: 8px;
+  background: #05090f;
+  cursor: pointer;
+  touch-action: none;
+}
+
 @media (min-width: 1181px) {
   html, body.sim-body {
     height: 100%;
@@ -850,7 +911,7 @@
     gap: 8px;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1.35fr) minmax(118px, 0.9fr) minmax(0, 1.05fr);
     align-content: stretch;
   }
 
@@ -886,10 +947,27 @@
     column-gap: 8px;
     align-content: stretch;
   }
+  .sim-left .chart-panel {
+    padding: 6px 8px;
+    overflow: hidden;
+  }
+
+  .sim-left .chart-panel .chart-heading h2 {
+    margin: 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.01em;
+    white-space: normal;
+  }
+
+  .sim-left #speed-chart {
+    height: auto;
+    min-height: 0;
+  }
+
   .sim-left .telemetry dt,
   .sim-left .telemetry dd {
-    padding: 1px 2px;
-    font-size: clamp(0.68rem, 1.25vh, 0.82rem);
+    padding: 0 2px;
+    font-size: clamp(0.64rem, 1.15vh, 0.8rem);
     display: flex;
     align-items: center;
     line-height: 1.1;
@@ -954,7 +1032,31 @@
 
 @media (min-width: 1181px) and (max-height: 700px) {
   .sim-left {
-    grid-template-rows: auto minmax(0, 1.6fr) minmax(0, 1.08fr);
+    grid-template-rows: max-content max-content 132px max-content;
+    align-content: start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #2b6f86 transparent;
+    padding-right: 2px;
+  }
+  .sim-left .upload-panel.loaded .file-name,
+  .sim-left .upload-panel.loaded .sim-message {
+    display: inline;
+    margin: 2px 6px 0 0;
+    font-size: 0.68rem;
+  }
+  .sim-left .chart-panel .chart-heading h2 {
+    font-size: 0.66rem;
+    white-space: normal;
+  }
+  .sim-left #speed-chart {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 1181px) and (max-height: 700px) {
+  .sim-left {
     gap: 6px;
   }
   .sim-left .upload-panel { padding: 6px 10px; }

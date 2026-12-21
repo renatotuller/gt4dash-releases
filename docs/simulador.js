@@ -11,6 +11,8 @@
       dropTitle: "Escolher arquivo", dropSub: "ou arraste o arquivo .gt4 para cá",
       privacy: "O arquivo é lido somente neste navegador e não é enviado a nenhum servidor.",
       chooseRide: "Passeio", telemetryTitle: "Dados telemétricos", summaryTitle: "Resumo do passeio",
+      chartTitle: "VELOCIDADE NO TEMPO · Patinete × GPS", chartScooter: "Patinete", chartGps: "GPS",
+      chartEmpty: "Sem amostras suficientes", chartGuide: "Linha da velocidade atual", chartUpload: "Envie um arquivo de passeio para ver o gráfico.",
       mapTitle: "Mapa do passeio", mapEmpty: "Envie um arquivo de passeio para ver o trajeto no mapa.",
       layerMap: "Mapa", layerSatellite: "Satélite",
       noTrack: "Este passeio não tem trilha GPS para mostrar no mapa.",
@@ -38,6 +40,8 @@
       dropTitle: "Choose file", dropSub: "or drop a .gt4 file here",
       privacy: "The file is read only in this browser and is not sent to any server.",
       chooseRide: "Ride", telemetryTitle: "Telemetry data", summaryTitle: "Ride summary",
+      chartTitle: "SPEED OVER TIME · Scooter × GPS", chartScooter: "Scooter", chartGps: "GPS",
+      chartEmpty: "Not enough samples", chartGuide: "Current speed line", chartUpload: "Upload a ride file to see the chart.",
       mapTitle: "Ride map", mapEmpty: "Upload a ride file to see the route on the map.",
       layerMap: "Map", layerSatellite: "Satellite",
       noTrack: "This ride has no GPS track to show on the map.",
@@ -65,6 +69,8 @@
       dropTitle: "Elegir archivo", dropSub: "o arrastra aquí el archivo .gt4",
       privacy: "El archivo se lee solo en este navegador y no se envía a ningún servidor.",
       chooseRide: "Paseo", telemetryTitle: "Datos de telemetría", summaryTitle: "Resumen del paseo",
+      chartTitle: "VELOCIDAD EN EL TIEMPO · Patinete × GPS", chartScooter: "Patinete", chartGps: "GPS",
+      chartEmpty: "No hay muestras suficientes", chartGuide: "Línea de la velocidad actual", chartUpload: "Sube un archivo de paseo para ver el gráfico.",
       mapTitle: "Mapa del paseo", mapEmpty: "Sube un archivo de paseo para ver el recorrido en el mapa.",
       layerMap: "Mapa", layerSatellite: "Satélite",
       noTrack: "Este paseo no tiene recorrido GPS para mostrar en el mapa.",
@@ -92,6 +98,8 @@
       dropTitle: "Choisir un fichier", dropSub: "ou déposez ici le fichier .gt4",
       privacy: "Le fichier est lu uniquement dans ce navigateur et n'est envoyé à aucun serveur.",
       chooseRide: "Trajet", telemetryTitle: "Données de télémétrie", summaryTitle: "Résumé du trajet",
+      chartTitle: "VITESSE DANS LE TEMPS · Trottinette × GPS", chartScooter: "Trott.", chartGps: "GPS",
+      chartEmpty: "Pas assez d'échantillons", chartGuide: "Ligne de la vitesse actuelle", chartUpload: "Envoyez un fichier de trajet pour voir le graphique.",
       mapTitle: "Carte du trajet", mapEmpty: "Envoyez un fichier de trajet pour voir le parcours sur la carte.",
       layerMap: "Carte", layerSatellite: "Satellite",
       noTrack: "Ce trajet n'a pas de trace GPS à afficher sur la carte.",
@@ -119,6 +127,8 @@
       dropTitle: "选择文件", dropSub: "或将 .gt4 文件拖到这里",
       privacy: "文件仅在此浏览器中读取，不会上传到任何服务器。",
       chooseRide: "行程", telemetryTitle: "遥测数据", summaryTitle: "行程摘要",
+      chartTitle: "速度曲线 · 滑板车 × GPS", chartScooter: "滑板车", chartGps: "GPS",
+      chartEmpty: "采样数据不足", chartGuide: "当前速度线", chartUpload: "上传行程文件后即可查看图表。",
       mapTitle: "行程地图", mapEmpty: "上传行程文件后即可在地图上查看路线。",
       layerMap: "地图", layerSatellite: "卫星",
       noTrack: "此行程没有可在地图上显示的 GPS 轨迹。",
@@ -170,6 +180,9 @@
     $("dashboard").setAttribute("aria-label", { pt: "Painel principal", en: "Main dashboard", es: "Panel principal", fr: "Tableau de bord principal", zh: "主仪表盘" }[lang]);
     $("seek").setAttribute("aria-label", t.seek);
     $("rate").setAttribute("aria-label", t.rate);
+    $("chart-guide").setAttribute("aria-label", t.chartGuide);
+    $("chart-guide").setAttribute("title", t.chartGuide);
+    $("speed-chart").setAttribute("aria-label", t.chartTitle);
   }
 
   function num(value) {
@@ -810,6 +823,294 @@
     state.played.setLatLngs(played);
   }
 
+  var chartView = { t0: 0, t1: 1, left: 0, right: 1 };
+  var showSpeedGuide = true;
+
+  function chartTimeStep(spanMs, maxTicks) {
+    var slots = Math.max(2, (maxTicks || 5) - 1);
+    var raw = Math.max(spanMs, 1) / slots;
+    var steps = [1000, 2000, 5000, 10000, 15000, 20000, 30000, 60000, 120000, 300000, 600000, 900000, 1800000];
+    for (var i = 0; i < steps.length; i++) if (steps[i] >= raw) return steps[i];
+    return steps[steps.length - 1];
+  }
+
+  function chartTimeTicks(viewStart, viewEnd, origin, maxTicks) {
+    if (viewEnd <= viewStart) return [];
+    var step = chartTimeStep(viewEnd - viewStart, maxTicks || 5);
+    var rel = Math.ceil(((viewStart - origin) / step) - 1e-9) * step;
+    if (rel < 0) rel = 0;
+    var out = [];
+    var guard = 0;
+    while (origin + rel <= viewEnd + 0.5 && guard++ < 32) {
+      if (origin + rel >= viewStart - 0.5) out.push(origin + rel);
+      rel += step;
+    }
+    return out;
+  }
+
+  function formatChartElapsed(elapsedMs) {
+    var sec = Math.max(0, Math.floor(elapsedMs / 1000));
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    function p(n) { return String(n).padStart(2, "0"); }
+    return h > 0 ? h + ":" + p(m) + ":" + p(s) : m + ":" + p(s);
+  }
+
+  function drawSpeedChart() {
+    var canvas = $("speed-chart");
+    if (!canvas) return;
+    var cssW = canvas.clientWidth;
+    var cssH = canvas.clientHeight;
+    if (!cssW || !cssH) return;
+    var dpr = window.devicePixelRatio || 1;
+    var pxW = Math.round(cssW * dpr);
+    var pxH = Math.round(cssH * dpr);
+    if (canvas.width !== pxW || canvas.height !== pxH) {
+      canvas.width = pxW;
+      canvas.height = pxH;
+    }
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+    ctx.fillStyle = "#05090f";
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    var compact = cssH < 130;
+    var left = compact ? 24 : 28;
+    var right = cssW - (compact ? 6 : 8);
+    var top = compact ? 16 : 18;
+    var bottom = cssH - (compact ? 16 : 18);
+    if (right <= left || bottom <= top) return;
+    chartView.left = left;
+    chartView.right = right;
+
+    var maxSpeed = 80;
+    var font = compact ? 9 : 10;
+    ctx.font = font + "px \"Segoe UI\", system-ui, sans-serif";
+    ctx.textBaseline = "alphabetic";
+    ctx.lineWidth = 1;
+    for (var i = 0; i <= 4; i++) {
+      var gy = bottom - (bottom - top) * (i / 4);
+      ctx.strokeStyle = "#2a3440";
+      ctx.beginPath();
+      ctx.moveTo(left, gy);
+      ctx.lineTo(right, gy);
+      ctx.stroke();
+      ctx.fillStyle = "#6c7a8c";
+      ctx.textAlign = "left";
+      ctx.fillText(String(Math.round(i * maxSpeed / 4)), 3, gy + 3);
+    }
+
+    var ride = state.ride;
+    var list = ride ? ride.samples : [];
+
+    function legend(x, color, text) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x, 8);
+      ctx.lineTo(x + 12, 8);
+      ctx.stroke();
+      ctx.fillStyle = "#b7c6d6";
+      ctx.font = font + "px \"Segoe UI\", system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(text, x + 16, 11);
+      return x + 16 + ctx.measureText(text).width + 12;
+    }
+    var lx = left;
+    lx = legend(lx, "#19d3f0", t.chartScooter);
+    legend(lx, "#ff7a00", t.chartGps);
+
+    if (!ride) {
+      ctx.fillStyle = "#6c7a8c";
+      ctx.textAlign = "center";
+      ctx.font = (compact ? 10 : 11) + "px \"Segoe UI\", system-ui, sans-serif";
+      var emptyText = t.chartUpload;
+      var maxText = right - left - 8;
+      if (ctx.measureText(emptyText).width > maxText) {
+        var words = emptyText.split(" ");
+        var lines = [""];
+        words.forEach(function (word) {
+          var line = lines[lines.length - 1];
+          var next = line ? line + " " + word : word;
+          if (ctx.measureText(next).width > maxText && line) lines.push(word);
+          else lines[lines.length - 1] = next;
+        });
+        lines.forEach(function (line, idx) {
+          ctx.fillText(line, (left + right) / 2, (top + bottom) / 2 + (idx - (lines.length - 1) / 2) * 14);
+        });
+      } else {
+        ctx.fillText(emptyText, (left + right) / 2, (top + bottom) / 2);
+      }
+      chartView.t0 = 0;
+      chartView.t1 = 1;
+      return;
+    }
+
+    var bounds = rideBounds(ride);
+    var tripStart = list.length ? list[0].ts : bounds.start;
+    var tripEnd = Math.max(list.length ? list[list.length - 1].ts : bounds.end, tripStart + 1);
+    var tripSpan = tripEnd - tripStart;
+    var windowMs = 45000;
+    var win = tripSpan <= windowMs ? tripSpan : windowMs;
+    var cursor = Math.max(tripStart, Math.min(tripEnd, bounds.start + state.position));
+    var viewStart = win >= tripSpan ? tripStart : cursor - 0.25 * win;
+    viewStart = Math.max(tripStart, Math.min(tripEnd - win, viewStart));
+    var t0 = viewStart;
+    var t1 = viewStart + win;
+    chartView.t0 = t0;
+    chartView.t1 = t1;
+
+    function xOf(ts) { return left + ((ts - t0) / (t1 - t0)) * (right - left); }
+    function ySpeed(v) {
+      var value = Math.max(0, Math.min(maxSpeed, v));
+      return bottom - (value / maxSpeed) * (bottom - top);
+    }
+
+    if (list.length < 2) {
+      ctx.fillStyle = "#6c7a8c";
+      ctx.textAlign = "center";
+      ctx.fillText(t.chartEmpty, (left + right) / 2, (top + bottom) / 2);
+    } else {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(left, top, right - left, bottom - top);
+      ctx.clip();
+
+      var cx = Math.max(left, Math.min(right, xOf(Math.max(t0, Math.min(t1, cursor)))));
+      ctx.fillStyle = "rgba(25, 211, 240, 0.2)";
+      ctx.fillRect(left, top, cx - left, bottom - top);
+
+      function drawSeries(color, pick) {
+        ctx.beginPath();
+        var started = false;
+        var prev = null;
+        var stopped = false;
+        for (var n = 0; n < list.length && !stopped; n++) {
+          var s = list[n];
+          var value = pick(s);
+          if (value === null || value === undefined || !Number.isFinite(value)) {
+            prev = s;
+            continue;
+          }
+          var yv = ySpeed(value);
+          var inWin = s.ts >= t0 && s.ts <= t1;
+          var prevIn = prev && prev.ts >= t0 && prev.ts <= t1;
+          var crosses = prev && prev.ts < t0 && s.ts > t1;
+          if (inWin || prevIn || crosses) {
+            var x = xOf(s.ts);
+            if (!started) {
+              var py = prev && prev.ts < t0 ? pick(prev) : null;
+              if (py !== null && py !== undefined && Number.isFinite(py)) {
+                ctx.moveTo(xOf(prev.ts), ySpeed(py));
+                ctx.lineTo(x, yv);
+              } else {
+                ctx.moveTo(x, yv);
+              }
+              started = true;
+            } else {
+              ctx.lineTo(x, yv);
+            }
+          } else if (started && s.ts > t1) {
+            ctx.lineTo(xOf(s.ts), yv);
+            stopped = true;
+          }
+          prev = s;
+        }
+        if (started) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2;
+          ctx.lineJoin = "round";
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 4;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      drawSeries("#19d3f0", function (s) { return s.speed; });
+      drawSeries("#ff7a00", function (s) { return s.gpsSpeed; });
+
+      var current = sampleAt(list, cursor);
+      var currentSpeed = current && current.speed !== null && current.speed !== undefined ? current.speed : null;
+      if (showSpeedGuide && currentSpeed !== null) {
+        var guideY = ySpeed(currentSpeed);
+        ctx.strokeStyle = "#19d3f0";
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(left, guideY);
+        ctx.lineTo(right, guideY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.strokeStyle = "#ff7a00";
+      ctx.lineWidth = 1.5;
+      ctx.shadowColor = "#ff7a00";
+      ctx.shadowBlur = 5;
+      ctx.beginPath();
+      ctx.moveTo(cx, top);
+      ctx.lineTo(cx, bottom);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#ff7a00";
+      ctx.beginPath();
+      ctx.arc(cx, top + 4, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      if (showSpeedGuide && currentSpeed !== null) {
+        var labelY = ySpeed(currentSpeed);
+        ctx.fillStyle = "#19d3f0";
+        ctx.font = "bold " + font + "px \"Segoe UI\", system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(Math.round(Math.max(0, Math.min(maxSpeed, currentSpeed)))), 2, labelY);
+        ctx.textBaseline = "alphabetic";
+      }
+    }
+
+    var ticks = chartTimeTicks(t0, t1, tripStart, cssW < 260 ? 4 : 5);
+    ctx.strokeStyle = "#2a3440";
+    ctx.fillStyle = "#6c7a8c";
+    ctx.font = (compact ? 8 : 9) + "px \"Segoe UI\", system-ui, sans-serif";
+    var lastRight = -Infinity;
+    ticks.forEach(function (ts) {
+      var x = xOf(ts);
+      if (x < left - 0.5 || x > right + 0.5) return;
+      ctx.beginPath();
+      ctx.moveTo(x, bottom);
+      ctx.lineTo(x, bottom + 3);
+      ctx.stroke();
+      var label = formatChartElapsed(Math.max(0, ts - tripStart));
+      var w = ctx.measureText(label).width;
+      var align = "center";
+      var tx = x;
+      if (x - left < w * 0.55) { align = "left"; tx = left; }
+      else if (right - x < w * 0.55) { align = "right"; tx = right; }
+      var textLeft = align === "left" ? tx : (align === "right" ? tx - w : tx - w / 2);
+      if (textLeft < lastRight + 5) return;
+      ctx.textAlign = align;
+      ctx.fillText(label, tx, bottom + (compact ? 12 : 14));
+      lastRight = textLeft + w;
+    });
+    ctx.textAlign = "left";
+  }
+
+  function seekFromChart(event) {
+    if (!state.ride || chartView.right <= chartView.left) return;
+    var canvas = $("speed-chart");
+    var rect = canvas.getBoundingClientRect();
+    var x = event.clientX - rect.left;
+    var f = Math.max(0, Math.min(1, (x - chartView.left) / (chartView.right - chartView.left)));
+    var ts = chartView.t0 + f * (chartView.t1 - chartView.t0);
+    var bounds = rideBounds(state.ride);
+    state.position = Math.max(0, Math.min(bounds.end - bounds.start, ts - bounds.start));
+    renderFrame();
+  }
+
   function renderFrame() {
     var ride = state.ride;
     if (!ride) return;
@@ -899,6 +1200,7 @@
       $("seek").value = duration ? String(Math.round(state.position / duration * 1000)) : "0";
     }
     updateMap(ride, ts);
+    drawSpeedChart();
   }
 
   function setPlaying(on) {
@@ -1001,6 +1303,7 @@
       $("seek").value = "0";
       ["play", "back10", "forward10", "seek", "rate"].forEach(function (id) { $(id).disabled = true; });
       showMessage(result.error === "empty" ? t.empty : t.invalid, "error");
+      drawSpeedChart();
       return;
     }
     state.rides = result.rides;
@@ -1055,6 +1358,28 @@
     setRows($("telemetry"), [[t.time, "-"], [t.speedBle, "-"], [t.speedGps, "-"], [t.power, "-"], [t.motorTemp, "-"]]);
     setRows($("summary"), [[t.duration, "-"], [t.distance, "-"], [t.peakTemp, "-"]]);
     ["play", "back10", "forward10", "seek", "rate"].forEach(function (id) { $(id).disabled = true; });
+    drawSpeedChart();
+
+    $("chart-guide").addEventListener("click", function () {
+      showSpeedGuide = !showSpeedGuide;
+      $("chart-guide").classList.toggle("on", showSpeedGuide);
+      $("chart-guide").setAttribute("aria-pressed", showSpeedGuide ? "true" : "false");
+      drawSpeedChart();
+    });
+    var chartDragging = false;
+    var chartCanvas = $("speed-chart");
+    chartCanvas.addEventListener("pointerdown", function (event) {
+      if (!state.ride) return;
+      chartDragging = true;
+      chartCanvas.setPointerCapture(event.pointerId);
+      seekFromChart(event);
+    });
+    chartCanvas.addEventListener("pointermove", function (event) {
+      if (chartDragging) seekFromChart(event);
+    });
+    ["pointerup", "pointercancel"].forEach(function (name) {
+      chartCanvas.addEventListener(name, function () { chartDragging = false; });
+    });
 
     $("ride-file").addEventListener("change", function (event) {
       readFile(event.target.files && event.target.files[0]);
@@ -1092,6 +1417,7 @@
     });
     window.addEventListener("resize", function () {
       fitDashboard();
+      drawSpeedChart();
       if (state.map) state.map.invalidateSize();
     });
     fitDashboard();
