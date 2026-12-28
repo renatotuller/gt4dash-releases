@@ -28,7 +28,7 @@ GT4 Dash does **not** replace every factory feature of the official app, does **
 
 Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Current version: **0.2.74** (build 175).
+Current version: **0.2.75** (build 176).
 
 ### Promo videos
 

@@ -1048,16 +1048,6 @@ noscript .fallback {
   background: rgba(255, 122, 0, 0.1);
 }
 .social-shortcut:hover { background: rgba(255, 122, 0, 0.2); color: #ffa24d; }
-.social-hero-links {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 18px;
-  margin-top: 6px;
-  font-size: 0.9rem;
-}
 #gt4-social { scroll-margin-top: 16px; }
 .social-showcase {
   display: grid;
