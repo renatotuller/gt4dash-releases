@@ -28,7 +28,7 @@ O GT4 Dash **não substitui** o app oficial para todas as funções de fábrica,
 
 Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Versão atual: **0.2.66** (build 167).
+Versão atual: **0.2.74** (build 175).
 
 ### Vídeos de divulgação
 
@@ -41,6 +41,28 @@ Versão atual: **0.2.66** (build 167).
 2. Abra o arquivo `.apk` baixado e instale.
 3. Conceda Bluetooth e localização (exigidos pelo Android para BLE/GPS).
 4. Ligue o Bluetooth e a localização; mantenha o **app oficial fechado**.
+
+---
+
+## GT4 Social - rede social
+
+**Onde a galera do rolê se encontra**
+
+O GT4 Social é a rede social dos pilotos de patinete. Compartilhe seus passeios gravados no GT4 Dash, acompanhe outros pilotos e converse com a comunidade pelo aplicativo ou pelo navegador.
+
+- **Compartilhe seus passeios:** Publique diretamente pela tela de passeios do GT4 Dash, com até 5 fotos, vídeos do YouTube e, se quiser, o trajeto completo no mapa.
+- **Conecte-se com outros pilotos:** Crie seu perfil com foto, localização e seus patinetes. Siga outros pilotos, curta, reaja e comente as publicações.
+- **Acompanhe os rankings:** Compare velocidade, distância e potência e consulte o catálogo de patinetes.
+
+Você pode usar o GT4 Dash normalmente sem entrar em uma conta. O login com Google ou e-mail e senha é necessário apenas para acessar a rede social.
+
+**[Abrir GT4 Social](https://gt4social.renatotuller.com.br/)**
+
+<p align="center">
+  <img src="docs/screenshots/social-feed.jpg" width="220" alt="Feed da comunidade" />
+  <img src="docs/screenshots/social-ride.jpg" width="220" alt="Passeio e trajeto no mapa" />
+  <img src="docs/screenshots/social-light.jpg" width="220" alt="GT4 Social no tema claro" />
+</p>
 
 ---
 

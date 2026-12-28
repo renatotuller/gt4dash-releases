@@ -28,7 +28,7 @@ GT4 Dash does **not** replace every factory feature of the official app, does **
 
 Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Current version: **0.2.66** (build 167).
+Current version: **0.2.74** (build 175).
 
 ### Promo videos
 
@@ -41,6 +41,28 @@ Current version: **0.2.66** (build 167).
 2. Open the downloaded `.apk` and install.
 3. Grant Bluetooth and location (required by Android for BLE/GPS).
 4. Turn on Bluetooth and location; keep the **official app closed**.
+
+---
+
+## GT4 Social - social network
+
+**Where the ride crew meets up**
+
+GT4 Social is the social network for scooter riders. Share the rides you record with GT4 Dash, follow other riders and talk with the community in the app or in your browser.
+
+- **Share your rides:** Publish directly from the GT4 Dash rides screen, with up to 5 photos, YouTube videos and, if you choose, the full route on the map.
+- **Connect with other riders:** Create your profile with a photo, location and your scooters. Follow other riders, like, react to and comment on posts.
+- **Follow the rankings:** Compare speed, distance and power and browse the scooter catalog.
+
+You can use GT4 Dash normally without signing in. Signing in with Google or with email and password is required only to access the social network.
+
+**[Open GT4 Social](https://gt4social.renatotuller.com.br/)**
+
+<p align="center">
+  <img src="docs/screenshots/social-feed.jpg" width="220" alt="Community feed" />
+  <img src="docs/screenshots/social-ride.jpg" width="220" alt="Ride and route on the map" />
+  <img src="docs/screenshots/social-light.jpg" width="220" alt="GT4 Social in the light theme" />
+</p>
 
 ---
 
