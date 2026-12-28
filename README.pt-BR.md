@@ -46,6 +46,8 @@ Versão atual: **0.2.74** (build 175).
 
 ## GT4 Social - rede social
 
+> **O GT4 Social está em Beta.** Nossa rede social está começando agora e continua evoluindo. Venha fazer parte dos primeiros passeios da comunidade!
+
 **Onde a galera do rolê se encontra**
 
 O GT4 Social é a rede social dos pilotos de patinete. Compartilhe seus passeios gravados no GT4 Dash, acompanhe outros pilotos e converse com a comunidade pelo aplicativo ou pelo navegador.

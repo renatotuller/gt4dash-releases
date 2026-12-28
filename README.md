@@ -46,6 +46,8 @@ Current version: **0.2.74** (build 175).
 
 ## GT4 Social - social network
 
+> **GT4 Social is in Beta.** Our social network is just getting started and continues to evolve. Come join the community for its first rides!
+
 **Where the ride crew meets up**
 
 GT4 Social is the social network for scooter riders. Share the rides you record with GT4 Dash, follow other riders and talk with the community in the app or in your browser.
