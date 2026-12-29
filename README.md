@@ -28,7 +28,7 @@ GT4 Dash does **not** replace every factory feature of the official app, does **
 
 Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Current version: **0.2.75** (build 176).
+Current version: **0.2.84** (build 185).
 
 ### Promo videos
 
@@ -89,7 +89,7 @@ You can use GT4 Dash normally without signing in. Signing in with Google or with
 |------|----------|
 | Main dashboard | Scooter + GPS speed, battery, power, gear, tilt, control chips |
 | Language | Português, English, Español, Français, 中文 |
-| Advanced | Automations (hill, display, headlight), zero start, distance lock, speed limit; energy recovery and descent stay visible (enablement depends on the model) |
+| Advanced | Automations (hill, display, headlight), zero start, distance lock, acceleration curve (New) and speed limit; energy recovery and descent stay visible (enablement depends on the model) |
 | History | Connections and rides hub |
 | Replay | Map + speed curve + summary |
 | Telemetry | Received frames, security, inspector |
@@ -138,7 +138,8 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 - **Energy recovery**: panel visible; locked on GT4 Dual; on other Club models it unlocks after real regeneration
 - **Zero start**, stopped only
 - **Distance smart lock**: locks when the phone moves away, stopped only
-- **Speed limit**: sets the scooter maximum speed, like the official app (only while stopped and connected)
+- **New · Acceleration curve**: choose Full, Smooth (3, 7 and 15 km/h) or Medium (7, 14 and 21 km/h). After a stop, on launch, it limits speed in steps and then restores the chosen limit. It works in gear 3. Changing gear while the scooter is moving only changes the gear
+- **Speed limit**: sets the scooter maximum speed. The selector can go down to 1 km/h, even if the controller reports a higher minimum. Applies only while stopped and connected
 - **Telemetry and logs**: opens received frames, the packet inspector, safety events and the controller and device panels
 
 ### Automations

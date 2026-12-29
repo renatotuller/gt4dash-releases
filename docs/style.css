@@ -855,6 +855,21 @@ ul.plain li strong { color: var(--text); }
 }
 .feature-copy li { margin: 3px 0; }
 .feature-copy li strong { color: var(--text); }
+.feature-new {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 122, 0, .6);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 122, 0, .28), rgba(25, 211, 240, .14));
+  color: #ffb15a;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
 
 .footer {
   margin-top: 36px;

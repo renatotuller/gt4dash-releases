@@ -28,7 +28,7 @@ O GT4 Dash **não substitui** o app oficial para todas as funções de fábrica,
 
 Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash-releases/releases/latest)**.
 
-Versão atual: **0.2.75** (build 176).
+Versão atual: **0.2.84** (build 185).
 
 ### Vídeos de divulgação
 
@@ -89,7 +89,7 @@ Você pode usar o GT4 Dash normalmente sem entrar em uma conta. O login com Goog
 |------|----------|
 | Painel principal | Velocidade do patinete + GPS, bateria, potência, marcha, inclinação, chips de controle |
 | Idioma | Português, English, Español, Français, 中文 |
-| Avançado | Automações (subida, tela, farol), partida sem auxílio, trava por distância, limite; recuperação e descida visíveis (ativação conforme o modelo) |
+| Avançado | Automações (subida, tela, farol), partida sem auxílio, trava por distância, curva de aceleração (Novidade) e limite; recuperação e descida visíveis (ativação conforme o modelo) |
 | Histórico | Hub de conexões e passeios |
 | Replay | Mapa + curva de velocidade + resumo |
 | Telemetria | Quadros recebidos, segurança, inspetor |
@@ -138,7 +138,8 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 - **Recuperação de energia**: painel visível; bloqueado no GT4 Dual; noutros Club libera após regeneração real
 - **Partida sem auxílio** (zero start), só parado
 - **Trava por distância** (bloqueio inteligente): o patinete trava ao afastar o telefone, só parado
-- **Velocidade máxima**: define a velocidade máxima do patinete, igual ao aplicativo oficial (só com o patinete parado e conectado)
+- **Novidade · Curva de aceleração**: escolha Total, Suave (3, 7 e 15 km/h) ou Mediana (7, 14 e 21 km/h). Depois de uma parada, na arrancada, limita a velocidade em degraus e devolve o limite escolhido. Funciona na marcha 3. Trocar de marcha com o patinete andando só muda a marcha
+- **Velocidade máxima**: define a velocidade máxima do patinete. O seletor pode descer até 1 km/h, mesmo que o controlador informe um mínimo maior. Só aplica com o patinete parado e conectado
 - **Telemetria e logs**: abre os quadros recebidos, o inspetor de pacotes, os eventos de segurança e os painéis do controlador e do aparelho
 
 ### Automações

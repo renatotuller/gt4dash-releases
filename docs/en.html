@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GT4 Dash - Android dashboard for iSinwheel Club</title>
   <meta name="description" content="Unofficial Android dashboard for mapped iSinwheel Club scooters (GT4 Dual, GT4, GT1 Dual, D2 Pro, S8-US, D2, S-Nova and others): live telemetry, automations, GPS rides, PIN lock, and free APK download." />
-  <link rel="stylesheet" href="site.css?v=20261227beta" />
+  <link rel="stylesheet" href="site.css?v=20261229curve" />
 </head>
 <body>
   <main class="wrap">
@@ -44,12 +44,12 @@
             <a
               class="cta cta-primary cta-hero"
               data-apk-link
-              data-fallback-version="0.2.75"
-              data-fallback-build="176"
-              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.75/GT4Dash_0.2.75_b176.apk"
-              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.75/GT4Dash_0.2.75_b176.apk"
+              data-fallback-version="0.2.84"
+              data-fallback-build="185"
+              data-fallback-apk="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.84/GT4Dash_0.2.84_b185.apk"
+              href="https://github.com/renatotuller/gt4dash-releases/releases/download/v0.2.84/GT4Dash_0.2.84_b185.apk"
             >Download latest APK</a>
-            <p class="cta-version" data-apk-version>Version: 0.2.75</p>
+            <p class="cta-version" data-apk-version>Version: 0.2.84</p>
           </div>
         </div>
         <p class="note">
@@ -87,7 +87,7 @@
             </figure>
             <figure class="gallery-slide" data-caption="Advanced">
               <div class="gallery-phone">
-                <img src="screenshots/11-advanced.png?v=4" alt="Advanced" width="220" height="476" loading="lazy" />
+                <img src="screenshots/11-advanced.png?v=5" alt="Advanced" width="220" height="476" loading="lazy" />
               </div>
             </figure>
             <figure class="gallery-slide" data-caption="History">
@@ -277,7 +277,7 @@
 
         <article class="feature reverse">
           <div class="feature-shot">
-            <img src="screenshots/11-advanced.png?v=4" alt="Advanced screen" width="200" height="433" loading="lazy" />
+            <img src="screenshots/11-advanced.png?v=5" alt="Advanced screen" width="200" height="433" loading="lazy" />
           </div>
           <div class="feature-copy">
             <h3>Advanced screen</h3>
@@ -294,7 +294,8 @@
               <li><strong>Energy recovery</strong>: panel visible; enable only if the model allows it</li>
               <li><strong>Zero start</strong>: throttle-only start, no kick (while stopped)</li>
               <li><strong>Distance smart lock</strong>: locks when the phone moves away (while stopped)</li>
-              <li><strong>Speed limit</strong>: sets the scooter maximum speed, like the official app (only while stopped and connected)</li>
+              <li><span class="feature-new">New</span> <strong>Acceleration curve</strong>: choose Full, Smooth (3, 7 and 15 km/h) or Medium (7, 14 and 21 km/h). After a stop, on launch, it limits speed in steps and then restores the chosen limit. It works in gear 3. Changing gear while the scooter is moving only changes the gear</li>
+              <li><strong>Speed limit</strong>: sets the scooter maximum speed. The selector can go down to 1 km/h, even if the controller reports a higher minimum. Applies only while stopped and connected</li>
               <li><strong>Telemetry and logs</strong>: opens received frames, the packet inspector, safety events and the controller and device panels</li>
             </ul>
           </div>
