@@ -138,7 +138,7 @@ Nos testes reais (modelo validado: **GT4 Dual**), o controlador não aplicou rec
 - **Recuperação de energia**: painel visível; bloqueado no GT4 Dual; noutros Club libera após regeneração real
 - **Partida sem auxílio** (zero start), só parado
 - **Trava por distância** (bloqueio inteligente): o patinete trava ao afastar o telefone, só parado
-- **Novidade · Curva de aceleração**: escolha Total, Suave (3, 7 e 15 km/h) ou Mediana (7, 14 e 21 km/h). Depois de uma parada, na arrancada, limita a velocidade em degraus e devolve o limite escolhido. Funciona na marcha 3. Trocar de marcha com o patinete andando só muda a marcha
+- **Novidade · Curva de aceleração**: suaviza a arrancada. Os modos são Total, Suave e Mediana
 - **Velocidade máxima**: define a velocidade máxima do patinete. O seletor pode descer até 1 km/h, mesmo que o controlador informe um mínimo maior. Só aplica com o patinete parado e conectado
 - **Telemetria e logs**: abre os quadros recebidos, o inspetor de pacotes, os eventos de segurança e os painéis do controlador e do aparelho
 

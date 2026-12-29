@@ -138,7 +138,7 @@ In real rides (validated model: **GT4 Dual**), the controller did not apply conf
 - **Energy recovery**: panel visible; locked on GT4 Dual; on other Club models it unlocks after real regeneration
 - **Zero start**, stopped only
 - **Distance smart lock**: locks when the phone moves away, stopped only
-- **New · Acceleration curve**: choose Full, Smooth (3, 7 and 15 km/h) or Medium (7, 14 and 21 km/h). After a stop, on launch, it limits speed in steps and then restores the chosen limit. It works in gear 3. Changing gear while the scooter is moving only changes the gear
+- **New · Acceleration curve**: softens the start. The modes are Full, Smooth and Medium
 - **Speed limit**: sets the scooter maximum speed. The selector can go down to 1 km/h, even if the controller reports a higher minimum. Applies only while stopped and connected
 - **Telemetry and logs**: opens received frames, the packet inspector, safety events and the controller and device panels
 
