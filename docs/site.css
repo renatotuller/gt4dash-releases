@@ -1164,3 +1164,29 @@ noscript .fallback {
   .social-beta-notice { gap: 10px; padding: 12px; }
   .social-beta-icon { width: 34px; height: 34px; }
 }
+
+.release-notice {
+  width: 100%;
+  max-width: 42rem;
+  margin: 16px 0 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 122, 0, .45);
+  border-radius: 14px;
+  background: linear-gradient(110deg, rgba(255, 122, 0, .16), rgba(255, 122, 0, .04) 62%, rgba(25, 211, 240, .1));
+  text-align: left;
+}
+.release-notice strong {
+  display: block;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.release-notice p {
+  margin: 6px 0 0;
+  color: #d5e2ee;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+@media (max-width: 600px) {
+  .release-notice { padding: 12px; }
+}

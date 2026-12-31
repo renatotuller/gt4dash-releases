@@ -30,6 +30,8 @@ Get the latest APK from **[Releases](https://github.com/renatotuller/gt4dash-rel
 
 Current version: **0.2.85** (build 186).
 
+> **Important notice:** earlier versions were test versions. On 31 December 2026, those versions started asking for a password to continue. That lock has been removed. Version 0.2.85 is already the final production version. If the app is asking for a password, download and install this new version.
+
 ### Promo videos
 
 - **Portuguese (Brazil):** [YouTube](https://www.youtube.com/watch?v=U1q97cLfSyc)

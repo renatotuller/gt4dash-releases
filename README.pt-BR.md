@@ -30,6 +30,8 @@ Baixe o APK mais recente em **[Releases](https://github.com/renatotuller/gt4dash
 
 Versão atual: **0.2.85** (build 186).
 
+> **Aviso importante:** as versões anteriores eram de teste. No dia 31/12/2026, elas passaram a pedir uma senha para continuar. Essa trava foi removida. A versão 0.2.85 já é a versão final de produção. Se o aplicativo estiver pedindo senha, baixe e instale esta versão nova.
+
 ### Vídeos de divulgação
 
 - **Português (Brasil):** [YouTube](https://www.youtube.com/watch?v=U1q97cLfSyc)
